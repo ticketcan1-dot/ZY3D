@@ -11,7 +11,7 @@ Tout ce qui appartient à ZY3D est préfixé `zy3d_` :
 | `zy3d_services` | services affichés sur le site et dans le formulaire |
 | `zy3d_collections` | collections du catalogue « Ce que nous imprimons » |
 | `zy3d_products` | pièces du catalogue (image, prix, matériau…) |
-| `zy3d_media` | images remplaçables du site (hero, estimateur, matériaux) |
+| `zy3d_media` | image d'accueil remplaçable (hero) |
 | `zy3d_orders` | demandes envoyées par les visiteurs |
 | `zy3d_is_admin()` | fonction utilisée par les règles RLS |
 | bucket `zy3d` | stockage des images |

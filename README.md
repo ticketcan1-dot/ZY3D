@@ -7,8 +7,7 @@ Site one-page moderne, animé et responsive pour **ZY3D**, atelier d'impression 
 - Hero avec visuel 3D, ligne laser animée, parallaxe souris/scroll, titres animés (GSAP + SplitType)
 - Défilement fluide (Lenis), barre de progression, navbar compacte, curseur personnalisé et boutons magnétiques (desktop)
 - Services avec imprimante 3D animée (SVG) qui imprime un objet différent par service
-- Processus en 4 étapes, matériaux comparés (cartes 3D tilt), réalisations en bento
-- **Estimateur de prix interactif** (matériau, taille, remplissage, finition, quantité, délai) qui pré-remplit le formulaire
+- Processus en 4 étapes, catalogue « Ce que nous imprimons » géré depuis l'admin
 - FAQ en accordéon, formulaire de demande enregistré dans Supabase (téléphone, service ou pièce et description obligatoires)
 - 100 % responsive : menu plein écran, CTA fixe sur mobile, respect de `prefers-reduced-motion`
 
@@ -20,14 +19,13 @@ Accessible en ajoutant `/admin` à l'adresse du site (ex. `https://…/ZY3D/admi
 - **Clients** et **Notifications** : alerte en temps réel avec son et notification du navigateur à chaque nouvelle demande.
 - **Produits** et **Collections** : le catalogue « Ce que nous imprimons » (la section n'apparaît que s'il y a au moins un produit).
 - **Services** : la liste affichée sur le site et proposée dans le formulaire ; une image de service remplace l'animation de l'imprimante.
-- **Images** : remplacer le visuel du hero, de l'estimateur et des matériaux.
+- **Images** : remplacer l'image d'accueil (hero).
 
 Les données sont dans Supabase (tables `zy3d_*`, voir `supabase/README.md`).
 
 ## Personnalisation
 Tout se règle en haut du `<script>` de `index.html` :
 - `CONFIG` : e-mail et téléphone / WhatsApp affichés sur le site
-- `PRICING` : grille tarifaire de l'estimateur (frais fixes, prix au gramme, coût horaire, finitions, express)
 
 
 ## Lancer en local

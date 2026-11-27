@@ -500,38 +500,6 @@
     .proc-meta { margin-top: 16px; font-family: var(--font-mono); font-size: 11.5px; color: var(--orange); letter-spacing: .05em; }
 
     /* ─────────────────────────────────────────────
-       MATERIALS
-    ───────────────────────────────────────────── */
-    .mat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .mat-card {
-      position: relative; border-radius: var(--radius); padding: 28px; overflow: hidden;
-      background: #fff; border: 1px solid var(--line);
-      transform-style: preserve-3d; will-change: transform;
-      transition: box-shadow .5s, border-color .5s;
-    }
-    .mat-card:hover { box-shadow: 0 40px 70px -40px rgba(10, 27, 77, .4); border-color: rgba(255, 106, 0, .3); }
-    .mat-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 26px; }
-    .mat-sphere {
-      width: 64px; height: 64px; border-radius: 50%;
-      background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, .95) 0 6%, var(--c1) 30%, var(--c2) 80%);
-      box-shadow: inset -8px -10px 18px rgba(0, 0, 0, .18), 0 16px 28px -14px var(--c2);
-      transition: transform .8s var(--ease);
-    }
-    .mat-card:hover .mat-sphere { transform: scale(1.12) rotate(-20deg); }
-    .mat-type { font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; padding: 5px 10px; border-radius: 100px; background: var(--bg-1); color: var(--orange-deep); }
-    .mat-name { font-family: var(--font-head); font-size: 30px; font-weight: 700; color: var(--navy); letter-spacing: -0.02em; line-height: 1; }
-    .mat-desc { color: var(--gray); font-size: 14.5px; margin: 10px 0 22px; min-height: 46px; }
-    .mat-bars { display: grid; gap: 10px; }
-    .mat-bar { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: 12px; font-size: 12.5px; color: var(--gray); }
-    .mat-bar .bar { height: 6px; border-radius: 6px; background: var(--bg-1); overflow: hidden; }
-    .mat-bar .bar span { display: block; height: 100%; width: var(--v); border-radius: inherit; background: linear-gradient(90deg, var(--orange), var(--orange-2)); }
-    .mat-card.dark { background: var(--navy); border-color: var(--navy); }
-    .mat-card.dark .mat-name { color: #fff; }
-    .mat-card.dark .mat-desc, .mat-card.dark .mat-bar { color: rgba(255, 255, 255, .6); }
-    .mat-card.dark .mat-bar .bar { background: rgba(255, 255, 255, .1); }
-    .mat-card.dark .mat-type { background: rgba(255, 255, 255, .08); color: var(--orange-2); }
-
-    /* ─────────────────────────────────────────────
        CATALOGUE — « Ce que nous imprimons » (géré depuis /admin)
     ───────────────────────────────────────────── */
     #apps { background: var(--navy-deep); color: #fff; overflow: hidden; }
@@ -577,90 +545,10 @@
     .svc-visual.has-photo .svc-photo { opacity: 1; }
     .svc-visual.has-photo .svc-status, .svc-visual.has-photo .svc-pct { display: none; }
     .svc-overlay { z-index: 2; }
-    .mat-photo { width: calc(100% + 56px); margin: -28px -28px 22px; aspect-ratio: 16 / 9; overflow: hidden; background: var(--bg-1); position: relative; }
-    .mat-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
-    .mat-card:hover .mat-photo img { transform: scale(1.05); }
-    .mat-card.has-photo .mat-top { position: absolute; top: 16px; right: 16px; margin: 0; z-index: 1; }
-    .mat-card.has-photo .mat-sphere { display: none; }
-    .est-photo { max-width: 78%; max-height: 200px; object-fit: contain; position: relative; z-index: 1; filter: drop-shadow(0 20px 30px rgba(0, 0, 0, .35)); }
     .form .err-msg { grid-column: 1 / -1; color: #b3261e; font-size: 13.5px; text-align: center; }
     .field .req { color: var(--orange); }
     .field input.bad, .field select.bad, .field textarea.bad { border-color: #ef4444; }
 
-    @keyframes cubeSpin { from { transform: rotateX(-24deg) rotateY(0deg); } to { transform: rotateX(-24deg) rotateY(360deg); } }
-
-    /* ─────────────────────────────────────────────
-       QUOTE ESTIMATOR
-    ───────────────────────────────────────────── */
-    #devis { background: var(--bg); }
-    .est {
-      display: grid; grid-template-columns: 1.25fr 1fr; gap: 0;
-      border-radius: 30px; overflow: hidden; border: 1px solid var(--line);
-      box-shadow: 0 50px 100px -60px rgba(10, 27, 77, .45);
-    }
-    .est-form { padding: clamp(26px, 4vw, 48px); display: grid; gap: 30px; background: #fff; }
-    .est-group > label, .est-label {
-      display: flex; justify-content: space-between; align-items: baseline;
-      font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 12px; letter-spacing: .01em;
-    }
-    .est-label output, .est-group > label output { font-family: var(--font-mono); font-weight: 500; color: var(--orange); }
-    .seg { display: flex; flex-wrap: wrap; gap: 8px; }
-    .seg button {
-      padding: 10px 16px; border-radius: 100px; font-size: 14px; font-weight: 500;
-      border: 1.5px solid var(--line-2); color: var(--navy); background: #fff;
-      transition: background .3s, color .3s, border-color .3s, transform .3s var(--ease);
-    }
-    .seg button:hover { border-color: var(--orange); }
-    .seg button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .seg button:active { transform: scale(.96); }
-    .seg button:disabled { opacity: .35; pointer-events: none; }
-    .est-hint { font-size: 12px; color: var(--muted); margin-top: 8px; }
-    input[type=range] {
-      -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 6px; outline: none;
-      background: linear-gradient(90deg, var(--orange) var(--p, 30%), var(--bg-2) var(--p, 30%));
-    }
-    input[type=range]::-webkit-slider-thumb {
-      -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%;
-      background: #fff; border: 6px solid var(--orange); box-shadow: 0 6px 16px -4px rgba(255, 106, 0, .6);
-    }
-    input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 6px solid var(--orange); }
-    .stepper { display: inline-flex; align-items: center; border: 1.5px solid var(--line-2); border-radius: 100px; overflow: hidden; }
-    .stepper button { width: 46px; height: 46px; font-size: 20px; color: var(--navy); transition: background .3s; }
-    .stepper button:hover { background: var(--bg-1); }
-    .stepper input { width: 60px; text-align: center; border: none; outline: none; font-family: var(--font-mono); font-size: 16px; background: transparent; -moz-appearance: textfield; }
-    .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; }
-    .est-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-
-    .est-result {
-      position: relative; padding: clamp(26px, 4vw, 48px); color: #fff; overflow: hidden;
-      background: radial-gradient(120% 80% at 100% 0%, var(--navy-2) 0%, var(--navy) 50%, var(--navy-deep) 100%);
-      display: flex; flex-direction: column;
-    }
-    .est-stage { position: relative; height: 220px; perspective: 800px; display: grid; place-items: center; margin-bottom: 10px; }
-    .est-stage::after { content: ''; position: absolute; bottom: 14px; width: 170px; height: 26px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 106, 0, .45), transparent); filter: blur(4px); }
-    .est-cube-scale { width: 110px; height: 110px; transition: transform .7s var(--ease); transform: scale(var(--s, 1)); }
-    .est-cube { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; animation: cubeSpin 12s linear infinite; }
-    .est-cube .f {
-      position: absolute; inset: 0; border: 1.5px solid rgba(var(--m), .95);
-      background: rgba(var(--m), .28);
-      background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, .22) 0 1px, transparent 1px 6px);
-      transition: background-color .6s, border-color .6s;
-    }
-    .est-cube .f1 { transform: translateZ(55px); } .est-cube .f2 { transform: rotateY(180deg) translateZ(55px); }
-    .est-cube .f3 { transform: rotateY(90deg) translateZ(55px); } .est-cube .f4 { transform: rotateY(-90deg) translateZ(55px); }
-    .est-cube .f5 { transform: rotateX(90deg) translateZ(55px); } .est-cube .f6 { transform: rotateX(-90deg) translateZ(55px); }
-    .est-k { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .55); }
-    .est-price { font-family: var(--font-head); font-weight: 800; font-size: clamp(40px, 5vw, 62px); letter-spacing: -0.03em; line-height: 1.05; margin: 6px 0 4px; }
-    .est-price small { font-size: .38em; font-weight: 600; color: var(--orange-2); margin-left: 6px; letter-spacing: 0; }
-    .est-unit { font-size: 13.5px; color: rgba(255, 255, 255, .6); }
-    .est-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 22px 0; }
-    .est-meta div { padding: 14px 16px; border-radius: 14px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .08); }
-    .est-meta b { display: block; font-family: var(--font-head); font-size: 20px; font-weight: 600; }
-    .est-meta span { font-size: 12px; color: rgba(255, 255, 255, .55); }
-    .est-result .btn-fill { width: 100%; margin-top: auto; }
-    .est-result .btn-fill::before { background: #fff; }
-    .est-result .btn-fill:hover { color: var(--navy); }
-    .est-note { font-size: 11.5px; color: rgba(255, 255, 255, .45); margin-top: 14px; text-align: center; }
 
     /* ─────────────────────────────────────────────
        FAQ
@@ -753,11 +641,9 @@
       .services-layout, .faq-layout, .contact-layout { grid-template-columns: 1fr; }
       .svc-visual { position: relative; top: 0; max-width: 560px; width: 100%; margin-inline: auto; order: -1; aspect-ratio: 4 / 3.6; }
       .faq-side { position: static; }
-      .mat-grid { grid-template-columns: repeat(2, 1fr); }
       .cat-grid { grid-template-columns: repeat(3, 1fr); }
       .proc-grid { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
       .proc-line { display: none; }
-      .est { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 760px) {
@@ -797,16 +683,12 @@
       .proc-item:not(:last-child)::before { content: ''; position: absolute; left: 25px; top: 52px; bottom: 0; width: 2px; background: var(--bg-2); }
       .proc-dot { width: 52px; height: 52px; margin: 0; font-size: 13px; }
       .proc-card { height: auto; padding: 22px 20px; }
-      .mat-grid { grid-template-columns: 1fr; }
       .cat-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
       .prod-body { padding: 12px 12px 14px; }
       .prod-body h3 { font-size: 16px; }
       .prod-body p { display: none; }
       .prod-foot { flex-direction: column; align-items: stretch; gap: 10px; }
       .prod-btn { text-align: center; }
-      .est { border-radius: 24px; }
-      .est-row { grid-template-columns: 1fr; }
-      .est-stage { height: 180px; }
       .form { grid-template-columns: 1fr; border-radius: 22px; }
       .faq-q { font-size: 16.5px; padding: 18px 18px; }
       .faq-a p { padding: 0 18px 18px; }
@@ -861,14 +743,12 @@
         <ul class="nav-center">
           <li><a href="#services">Services</a></li>
           <li><a href="#process">Processus</a></li>
-          <li><a href="#materiaux">Matériaux</a></li>
           <li class="js-cat-link" hidden><a href="#apps">Réalisations</a></li>
-          <li><a href="#devis">Devis</a></li>
           <li><a href="#faq">FAQ</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
 
-        <a href="#devis" class="nav-cta magnetic">
+        <a href="#contact" class="nav-cta magnetic">
           <span>Devis gratuit</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7v10" /></svg>
         </a>
@@ -888,11 +768,9 @@
     <button class="mob-close" id="mobClose" aria-label="Fermer le menu">✕</button>
     <a class="mlink" href="#services"><small>01</small>Services</a>
     <a class="mlink" href="#process"><small>02</small>Processus</a>
-    <a class="mlink" href="#materiaux"><small>03</small>Matériaux</a>
     <a class="mlink js-cat-link" href="#apps" hidden><small>↳</small>Réalisations</a>
-    <a class="mlink" href="#devis"><small>04</small>Devis</a>
-    <a class="mlink" href="#faq"><small>05</small>FAQ</a>
-    <a class="mlink" href="#contact"><small>06</small>Contact</a>
+    <a class="mlink" href="#faq"><small>03</small>FAQ</a>
+    <a class="mlink" href="#contact"><small>04</small>Contact</a>
     <div class="mob-foot">Une idée à imprimer ?<br /><a href="#contact" class="js-mail">Écrivez-nous →</a></div>
   </div>
 
@@ -922,8 +800,8 @@
       </p>
 
       <div class="hero-actions">
-        <a href="#devis" class="btn-fill magnetic">
-          <span>Estimer mon prix</span>
+        <a href="#contact" class="btn-fill magnetic">
+          <span>Demander un devis</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7v10" /></svg>
         </a>
         <a href="#services" class="btn-ghost magnetic">
@@ -949,7 +827,7 @@
           </div>
         </div>
 
-        <a href="#devis" class="hero-circle-badge magnetic" aria-label="Demander un devis">
+        <a href="#contact" class="hero-circle-badge magnetic" aria-label="Demander un devis">
           <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
             <defs><path id="circle-path" d="M 50,50 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" /></defs>
             <text fill="rgba(255,255,255,0.75)" font-size="8.4" font-family="'JetBrains Mono', monospace" textLength="228" lengthAdjust="spacing">
@@ -1211,83 +1089,6 @@
   </section>
 
 
-  <!-- ══════════════════════════════════════
-       MATERIALS
-  ══════════════════════════════════════ -->
-  <section id="materiaux" class="section-pad">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <div class="sec-label">03 · Matériaux</div>
-          <h2 class="sec-title">Le bon matériau<br />pour <em>chaque usage</em></h2>
-        </div>
-        <p class="sec-sub">Rigide, flexible, résistant à la chaleur ou ultra-détaillé : comparez et choisissez, on vous conseille si besoin.</p>
-      </div>
-
-      <div class="mat-grid">
-        <article data-mat="pla" class="mat-card tilt-card">
-          <div class="mat-top"><div class="mat-sphere" style="--c1:#ff8a1f;--c2:#e84e0a"></div><span class="mat-type">FDM</span></div>
-          <h3 class="mat-name">PLA</h3>
-          <p class="mat-desc">Le plus polyvalent. Idéal pour prototypes, déco et objets du quotidien.</p>
-          <div class="mat-bars">
-            <div class="mat-bar">Résistance<div class="bar"><span style="--v:60%"></span></div></div>
-            <div class="mat-bar">Flexibilité<div class="bar"><span style="--v:20%"></span></div></div>
-            <div class="mat-bar">Détails<div class="bar"><span style="--v:70%"></span></div></div>
-          </div>
-        </article>
-        <article data-mat="petg" class="mat-card tilt-card">
-          <div class="mat-top"><div class="mat-sphere" style="--c1:#5b8cff;--c2:#1d3a8a"></div><span class="mat-type">FDM</span></div>
-          <h3 class="mat-name">PETG</h3>
-          <p class="mat-desc">Solide, légèrement souple et résistant à l'humidité. Parfait pour pièces fonctionnelles.</p>
-          <div class="mat-bars">
-            <div class="mat-bar">Résistance<div class="bar"><span style="--v:78%"></span></div></div>
-            <div class="mat-bar">Flexibilité<div class="bar"><span style="--v:45%"></span></div></div>
-            <div class="mat-bar">Détails<div class="bar"><span style="--v:62%"></span></div></div>
-          </div>
-        </article>
-        <article data-mat="abs" class="mat-card tilt-card dark">
-          <div class="mat-top"><div class="mat-sphere" style="--c1:#3a3f55;--c2:#0b0f22"></div><span class="mat-type">FDM</span></div>
-          <h3 class="mat-name">ABS</h3>
-          <p class="mat-desc">Résiste aux chocs et à la chaleur. Pour pièces mécaniques et automobile.</p>
-          <div class="mat-bars">
-            <div class="mat-bar">Résistance<div class="bar"><span style="--v:85%"></span></div></div>
-            <div class="mat-bar">Flexibilité<div class="bar"><span style="--v:38%"></span></div></div>
-            <div class="mat-bar">Détails<div class="bar"><span style="--v:58%"></span></div></div>
-          </div>
-        </article>
-        <article data-mat="tpu" class="mat-card tilt-card">
-          <div class="mat-top"><div class="mat-sphere" style="--c1:#34d399;--c2:#047857"></div><span class="mat-type">FDM</span></div>
-          <h3 class="mat-name">TPU</h3>
-          <p class="mat-desc">Matériau caoutchouteux et flexible : joints, coques, semelles, amortisseurs.</p>
-          <div class="mat-bars">
-            <div class="mat-bar">Résistance<div class="bar"><span style="--v:70%"></span></div></div>
-            <div class="mat-bar">Flexibilité<div class="bar"><span style="--v:95%"></span></div></div>
-            <div class="mat-bar">Détails<div class="bar"><span style="--v:45%"></span></div></div>
-          </div>
-        </article>
-        <article data-mat="resin" class="mat-card tilt-card">
-          <div class="mat-top"><div class="mat-sphere" style="--c1:#ffd0a8;--c2:#ff8a1f"></div><span class="mat-type">Résine</span></div>
-          <h3 class="mat-name">Résine standard</h3>
-          <p class="mat-desc">Surface lisse et détails exceptionnels pour figurines, bijoux et maquettes.</p>
-          <div class="mat-bars">
-            <div class="mat-bar">Résistance<div class="bar"><span style="--v:50%"></span></div></div>
-            <div class="mat-bar">Flexibilité<div class="bar"><span style="--v:15%"></span></div></div>
-            <div class="mat-bar">Détails<div class="bar"><span style="--v:98%"></span></div></div>
-          </div>
-        </article>
-        <article data-mat="tough" class="mat-card tilt-card">
-          <div class="mat-top"><div class="mat-sphere" style="--c1:#9aa7c7;--c2:#3d4a6e"></div><span class="mat-type">Résine</span></div>
-          <h3 class="mat-name">Résine tough</h3>
-          <p class="mat-desc">La précision de la résine avec une résistance proche de l'ABS. Pour pièces techniques fines.</p>
-          <div class="mat-bars">
-            <div class="mat-bar">Résistance<div class="bar"><span style="--v:80%"></span></div></div>
-            <div class="mat-bar">Flexibilité<div class="bar"><span style="--v:35%"></span></div></div>
-            <div class="mat-bar">Détails<div class="bar"><span style="--v:92%"></span></div></div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
 
 
   <!-- ══════════════════════════════════════
@@ -1297,7 +1098,7 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <div class="sec-label">04 · Réalisations</div>
+          <div class="sec-label">03 · Réalisations</div>
           <h2 class="sec-title">Ce que nous<br /><em>imprimons</em></h2>
         </div>
         <p class="sec-sub">Des pièces déjà conçues et testées dans notre atelier. Choisissez un modèle, on l'imprime pour vous — ou on l'adapte à vos dimensions.</p>
@@ -1309,100 +1110,6 @@
   </section>
 
 
-  <!-- ══════════════════════════════════════
-       DEVIS — ESTIMATEUR
-  ══════════════════════════════════════ -->
-  <section id="devis" class="section-pad">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <div class="sec-label">05 · Devis</div>
-          <h2 class="sec-title">Estimez votre prix<br /><em>en 10 secondes</em></h2>
-        </div>
-        <p class="sec-sub">Choisissez vos options et obtenez une estimation instantanée. Envoyez-la ensuite pour recevoir votre devis définitif.</p>
-      </div>
-
-      <div class="est">
-        <div class="est-form">
-          <div class="est-group">
-            <div class="est-label">Matériau</div>
-            <div class="seg" id="segMat" role="group" aria-label="Matériau">
-              <button type="button" data-v="pla" class="on">PLA</button>
-              <button type="button" data-v="petg">PETG</button>
-              <button type="button" data-v="abs">ABS</button>
-              <button type="button" data-v="tpu">TPU</button>
-              <button type="button" data-v="resin">Résine</button>
-            </div>
-          </div>
-
-          <div class="est-group">
-            <label for="estSize">Taille (plus grande dimension) <output id="estSizeOut">10 cm</output></label>
-            <input type="range" id="estSize" min="2" max="30" value="10" step="1" />
-            <div class="est-hint">Ex. : figurine ≈ 8 cm · boîtier ≈ 12 cm · pièce de rechange ≈ 5 cm</div>
-          </div>
-
-          <div class="est-group">
-            <div class="est-label">Remplissage <output id="infillOut">20 %</output></div>
-            <div class="seg" id="segInfill" role="group" aria-label="Remplissage">
-              <button type="button" data-v="0.15">Léger</button>
-              <button type="button" data-v="0.2" class="on">Standard</button>
-              <button type="button" data-v="0.5">Renforcé</button>
-              <button type="button" data-v="1">Plein</button>
-            </div>
-          </div>
-
-          <div class="est-row">
-            <div class="est-group">
-              <div class="est-label">Finition</div>
-              <div class="seg" id="segFinish" role="group" aria-label="Finition">
-                <button type="button" data-v="raw" class="on">Brute</button>
-                <button type="button" data-v="sanded">Poncée</button>
-                <button type="button" data-v="painted">Peinte</button>
-              </div>
-            </div>
-            <div class="est-group">
-              <label for="estQty">Quantité</label>
-              <div class="stepper">
-                <button type="button" id="qtyMinus" aria-label="Moins">−</button>
-                <input type="number" id="estQty" value="1" min="1" max="500" inputmode="numeric" />
-                <button type="button" id="qtyPlus" aria-label="Plus">+</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="est-group">
-            <div class="est-label">Délai</div>
-            <div class="seg" id="segSpeed" role="group" aria-label="Délai">
-              <button type="button" data-v="std" class="on">Standard · 3–5 jours</button>
-              <button type="button" data-v="express">Express · 24–48 h</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="est-result">
-          <div class="est-stage" aria-hidden="true">
-            <div class="est-cube-scale" id="estCubeScale">
-              <div class="est-cube" id="estCube" style="--m:255,106,0">
-                <div class="f f1"></div><div class="f f2"></div><div class="f f3"></div><div class="f f4"></div><div class="f f5"></div><div class="f f6"></div>
-              </div>
-            </div>
-          </div>
-          <div class="est-k">Estimation</div>
-          <div class="est-price" aria-live="polite"><span id="estPrice">—</span><small id="estCur">DH</small></div>
-          <div class="est-unit" id="estUnit">&nbsp;</div>
-          <div class="est-meta">
-            <div><b id="estWeight">—</b><span>Matière estimée</span></div>
-            <div><b id="estTime">—</b><span>Temps machine</span></div>
-          </div>
-          <a href="#contact" class="btn-fill" id="estSend">
-            <span>Recevoir mon devis exact</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7v10" /></svg>
-          </a>
-          <p class="est-note">Estimation indicative. Le prix final dépend de la géométrie réelle de votre fichier.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
 
   <!-- ══════════════════════════════════════
@@ -1412,7 +1119,7 @@
     <div class="wrap">
       <div class="faq-layout">
         <div class="faq-side">
-          <div class="sec-label">06 · FAQ</div>
+          <div class="sec-label">04 · FAQ</div>
           <h2 class="sec-title">Questions<br /><em>fréquentes</em></h2>
           <p class="sec-sub">Vous ne trouvez pas votre réponse ? Écrivez-nous, on répond rapidement.</p>
           <a href="#contact" class="btn-ghost magnetic" style="margin-top:30px"><span>Poser une question</span></a>
@@ -1455,7 +1162,7 @@
     <div class="wrap">
       <div class="contact-layout">
         <div>
-          <div class="sec-label">07 · Contact</div>
+          <div class="sec-label">05 · Contact</div>
           <h2 class="sec-title">Parlons de<br /><em>votre projet</em></h2>
           <p class="sec-sub">Décrivez votre idée, joignez un lien vers votre fichier, et recevez un devis personnalisé sous 24 h.</p>
 
@@ -1525,7 +1232,7 @@
     <div class="wrap">
       <div class="footer-cta">
         <h2>Prêt à donner<br /><em>forme</em> à votre idée ?</h2>
-        <a href="#devis" class="btn-fill magnetic"><span>Démarrer mon projet</span>
+        <a href="#contact" class="btn-fill magnetic"><span>Démarrer mon projet</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7v10" /></svg>
         </a>
       </div>
@@ -1547,9 +1254,9 @@
           <h4>Navigation</h4>
           <ul>
             <li><a href="#process">Processus</a></li>
-            <li><a href="#materiaux">Matériaux</a></li>
-            <li><a href="#devis">Devis</a></li>
+            <li><a href="#apps" class="js-cat-link" hidden>Réalisations</a></li>
             <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
           </ul>
         </div>
         <div>
@@ -1570,7 +1277,7 @@
 
   <!-- CTA mobile -->
   <div class="mob-cta" id="mobCta">
-    <a href="#devis" class="btn-fill"><span>Estimer mon prix</span></a>
+    <a href="#contact" class="btn-fill"><span>Demander un devis</span></a>
     <a href="#" class="btn-ghost js-phone" aria-label="Appeler"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" /></svg></a>
   </div>
 
@@ -1588,21 +1295,7 @@
       phoneLabel: '+212 6 00 00 00 00',
     };
 
-    /* Grille tarifaire de l'estimateur (en DH) — ajustez selon vos prix */
-    const PRICING = {
-      currency: 'DH',
-      setup: 40,             // frais fixes par commande
-      hourRate: 8,           // coût par heure machine
-      materials: {
-        pla:   { density: 1.24, perGram: 0.9, gph: 12, rgb: '255,106,0' },
-        petg:  { density: 1.27, perGram: 1.1, gph: 11, rgb: '91,140,255' },
-        abs:   { density: 1.04, perGram: 1.2, gph: 11, rgb: '120,128,160' },
-        tpu:   { density: 1.21, perGram: 1.8, gph: 6,  rgb: '52,211,153' },
-        resin: { density: 1.15, perGram: 1.8, resin: true, rgb: '255,190,140' },
-      },
-      finish: { raw: 1, sanded: 1.25, painted: 1.7 },
-      express: 1.35,
-    };
+    const $ = id => document.getElementById(id);
 
     /* ═══════════════════════════════════════
        ENV
@@ -1821,99 +1514,6 @@
     });
 
     /* ═══════════════════════════════════════
-       ESTIMATEUR DE PRIX
-    ═══════════════════════════════════════ */
-    const est = { mat: 'pla', size: 10, infill: 0.2, finish: 'raw', qty: 1, speed: 'std' };
-    const $ = id => document.getElementById(id);
-    const sizeInput = $('estSize'), qtyInput = $('estQty');
-    const fmt = n => Math.round(n).toLocaleString('fr-FR');
-    let shownPrice = 0;
-
-    function bindSeg(id, key, cast = v => v) {
-      const seg = $(id);
-      seg.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
-        seg.querySelectorAll('button').forEach(x => x.classList.remove('on'));
-        b.classList.add('on');
-        est[key] = cast(b.dataset.v);
-        computeEstimate();
-      }));
-    }
-    bindSeg('segMat', 'mat');
-    bindSeg('segInfill', 'infill', parseFloat);
-    bindSeg('segFinish', 'finish');
-    bindSeg('segSpeed', 'speed');
-    sizeInput.addEventListener('input', () => { est.size = +sizeInput.value; computeEstimate(); });
-    function setQty(v) { est.qty = Math.max(1, Math.min(500, Math.round(v) || 1)); qtyInput.value = est.qty; computeEstimate(); }
-    $('qtyMinus').addEventListener('click', () => setQty(est.qty - 1));
-    $('qtyPlus').addEventListener('click', () => setQty(est.qty + 1));
-    qtyInput.addEventListener('change', () => setQty(+qtyInput.value));
-
-    function formatHours(h) {
-      if (h < 1) return Math.max(5, Math.round(h * 60 / 5) * 5) + ' min';
-      const hh = Math.floor(h), mm = Math.round((h - hh) * 60 / 5) * 5;
-      return hh + ' h' + (mm ? ' ' + String(mm).padStart(2, '0') : '');
-    }
-
-    function computeEstimate() {
-      const m = PRICING.materials[est.mat];
-      const isResin = !!m.resin;
-      // Remplissage non applicable à la résine
-      $('segInfill').querySelectorAll('button').forEach(b => b.disabled = isResin);
-      $('infillOut').textContent = isResin ? 'n/a (résine)' : Math.round(est.infill * 100) + ' %';
-      $('estSizeOut').textContent = est.size + ' cm';
-      sizeInput.style.setProperty('--p', ((est.size - 2) / 28 * 100) + '%');
-
-      const volume = Math.pow(est.size, 3) * 0.28;                 // cm³ de matière « pleine » moyenne
-      const fill = isResin ? 0.65 : 0.22 + est.infill * 0.78;       // coques + remplissage
-      const grams = volume * m.density * fill;
-      const hours = isResin ? est.size * 0.45 : grams / m.gph;      // résine : dépend surtout de la hauteur
-      let unit = (grams * m.perGram + hours * PRICING.hourRate) * PRICING.finish[est.finish];
-      const discount = 1 - Math.min(0.3, (est.qty - 1) * 0.015);   // dégressif jusqu'à -30 %
-      let total = PRICING.setup + unit * est.qty * discount;
-      if (est.speed === 'express') total *= PRICING.express;
-      const low = Math.max(30, Math.round(total * 0.9 / 5) * 5);
-      const high = Math.round(total * 1.15 / 5) * 5;
-
-      $('estWeight').textContent = '≈ ' + (grams * est.qty >= 1000 ? (grams * est.qty / 1000).toFixed(1).replace('.', ',') + ' kg' : fmt(grams * est.qty) + ' g');
-      $('estTime').textContent = '≈ ' + formatHours(hours * est.qty);
-      $('estUnit').textContent = est.qty > 1 ? `soit ≈ ${fmt(total / est.qty)} ${PRICING.currency} / pièce · jusqu'à ${fmt(high)} ${PRICING.currency}` : `fourchette : ${fmt(low)} – ${fmt(high)} ${PRICING.currency}`;
-      $('estCur').textContent = PRICING.currency;
-
-      // Cube 3D : taille + couleur du matériau
-      $('estCubeScale').style.setProperty('--s', (0.55 + (est.size - 2) / 28 * 0.75).toFixed(2));
-      $('estCube').style.setProperty('--m', m.rgb);
-
-      const target = Math.round(total / 5) * 5;
-      const priceEl = $('estPrice');
-      if (HAS_GSAP && !REDUCED) {
-        const o = { v: shownPrice };
-        gsap.to(o, { v: target, duration: .6, ease: 'power3.out', onUpdate: () => priceEl.textContent = '≈ ' + fmt(o.v) });
-      } else priceEl.textContent = '≈ ' + fmt(target);
-      shownPrice = target;
-      est.lastPrice = target;
-    }
-    computeEstimate();
-
-    // Envoyer la configuration dans le formulaire de contact
-    $('estSend').addEventListener('click', () => {
-      const matLabel = $('segMat').querySelector('.on').textContent;
-      const finLabel = $('segFinish').querySelector('.on').textContent;
-      const spdLabel = $('segSpeed').querySelector('.on').textContent;
-      const infill = PRICING.materials[est.mat].resin ? '' : `, remplissage ${Math.round(est.infill * 100)} %`;
-      $('fMsg').value = `Bonjour, je souhaite un devis pour : ${est.qty} pièce(s) en ${matLabel}, taille ≈ ${est.size} cm${infill}, finition ${finLabel.toLowerCase()}, délai ${spdLabel.toLowerCase()}. Estimation affichée : ≈ ${fmt(est.lastPrice)} ${PRICING.currency}.\n\nDescription de la pièce : `;
-      window.lastEstimate = {
-        price: fmt(est.lastPrice), material: matLabel, size: est.size, qty: est.qty,
-        infill: infill ? Math.round(est.infill * 100) + ' %' : null, finish: finLabel, speed: spdLabel,
-      };
-      $('fQty').value = est.qty;
-      // Pré-sélection du service le plus proche
-      const want = PRICING.materials[est.mat].resin ? /r[ée]sine/i : (est.qty > 10 ? /prototyp|s[ée]rie/i : /fdm/i);
-      const opt = [...$('fChoice').querySelectorAll('option[value^="s:"]')].find(o => want.test(o.textContent));
-      if (opt) $('fChoice').value = opt.value;
-      setTimeout(() => $('fName').focus({ preventScroll: true }), 1300);
-    });
-
-    /* ═══════════════════════════════════════
        FORMULAIRE DE CONTACT
     ═══════════════════════════════════════ */
     const form = $('contactForm');
@@ -1957,7 +1557,6 @@
         quantity: Math.max(1, Math.min(10000, parseInt($('fQty').value) || 1)),
         file_url: $('fFile').value.trim() || null,
         description: $('fMsg').value.trim(),
-        estimate: window.lastEstimate || null,
       };
       submitLabel.textContent = 'Envoi en cours…';
       submitBtn.disabled = true;
@@ -1972,7 +1571,6 @@
       submitBtn.classList.add('sent');
       $('formNote').textContent = 'Merci ' + row.name.split(' ')[0] + ' ! Nous vous rappelons au ' + row.phone + ' sous 24 h.';
       form.reset();
-      window.lastEstimate = null;
       setTimeout(() => { submitLabel.textContent = 'Envoyer ma demande'; submitBtn.classList.remove('sent'); }, 5000);
     });
 
@@ -2022,28 +1620,11 @@
       if (!p) return;
       $('fChoice').value = 'p:' + id;
       if (!$('fMsg').value.trim()) $('fMsg').value = `Je souhaite commander « ${p.name} ».\nCouleur / dimensions souhaitées : `;
-      window.lastEstimate = null;
       scrollToTarget('#contact');
       setTimeout(() => $('fName').focus({ preventScroll: true }), 1300);
     }
     function applyMedia(media) {
       if (media.hero) document.querySelector('#heroMedia img').src = media.hero;
-      if (media.estimator) {
-        const stage = document.querySelector('.est-stage');
-        stage.querySelector('.est-cube-scale').style.display = 'none';
-        const img = document.createElement('img');
-        img.className = 'est-photo'; img.alt = ''; img.src = media.estimator;
-        stage.appendChild(img);
-      }
-      document.querySelectorAll('.mat-card[data-mat]').forEach(card => {
-        const url = media['mat_' + card.dataset.mat];
-        if (!url) return;
-        const box = document.createElement('div');
-        box.className = 'mat-photo';
-        box.innerHTML = `<img src="${escHtml(url)}" alt="" loading="lazy" />`;
-        card.prepend(box);
-        card.classList.add('has-photo');
-      });
     }
     async function loadContent() {
       const C = window.ZY3D_CONFIG;
@@ -2091,7 +1672,7 @@
       })();
       cursor.style.transform = 'translate(-50%,-50%)';
       gsap.set(cursor, { xPercent: -50, yPercent: -50 });
-      document.querySelectorAll('a, button, input, select, textarea, .mat-card').forEach(el => {
+      document.querySelectorAll('a, button, input, select, textarea').forEach(el => {
         el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
         el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
       });
@@ -2193,18 +1774,6 @@
         gsap.from(item, { scrollTrigger: { trigger: item, start: 'top 88%' }, opacity: 0, y: 50, duration: .9, delay: (i % 4) * .08, ease: 'power3.out' });
         ScrollTrigger.create({ trigger: item, start: 'top 70%', onEnter: () => item.classList.add('on'), onLeaveBack: () => item.classList.remove('on') });
       });
-
-      // Matériaux
-      gsap.utils.toArray('.mat-card').forEach((card, i) => {
-        gsap.from(card, { scrollTrigger: { trigger: card, start: 'top 90%' }, opacity: 0, y: 60, duration: .9, delay: (i % 3) * .1, ease: 'power3.out' });
-        gsap.from(card.querySelectorAll('.bar span'), { scrollTrigger: { trigger: card, start: 'top 80%' }, width: 0, duration: 1.4, stagger: .12, ease: 'power3.out', delay: .3 });
-      });
-
-      // Bento
-
-      // Estimateur
-      gsap.from('.est', { scrollTrigger: { trigger: '.est', start: 'top 85%' }, opacity: 0, y: 70, duration: 1.1, ease: 'power3.out' });
-      gsap.from('.est-group', { scrollTrigger: { trigger: '.est', start: 'top 75%' }, opacity: 0, x: -30, duration: .8, stagger: .08, ease: 'power3.out' });
 
       // FAQ & contact
       gsap.from('.faq-item', { scrollTrigger: { trigger: '.faq-list', start: 'top 82%' }, opacity: 0, y: 30, duration: .7, stagger: .07, ease: 'power3.out' });
