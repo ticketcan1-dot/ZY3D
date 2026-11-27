@@ -28,6 +28,9 @@
   <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
   <!-- SplitType -->
   <script src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js"></script>
+  <!-- Supabase (contenus gérés depuis /admin) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="assets/config.js"></script>
 
   <style>
     /* ─────────────────────────────────────────────
@@ -84,6 +87,7 @@
     button { border: none; background: none; font: inherit; color: inherit; cursor: pointer; }
     input, select, textarea { font: inherit; color: inherit; }
     ::selection { background: var(--orange); color: #fff; }
+    [hidden] { display: none !important; }
 
     /* Le curseur custom n'existe que sur les appareils avec souris */
     html.has-cursor body, html.has-cursor a, html.has-cursor button,
@@ -528,40 +532,61 @@
     .mat-card.dark .mat-type { background: rgba(255, 255, 255, .08); color: var(--orange-2); }
 
     /* ─────────────────────────────────────────────
-       APPLICATIONS (bento)
+       CATALOGUE — « Ce que nous imprimons » (géré depuis /admin)
     ───────────────────────────────────────────── */
     #apps { background: var(--navy-deep); color: #fff; overflow: hidden; }
     #apps .sec-title { color: #fff; }
     #apps .sec-sub { color: rgba(255, 255, 255, .6); }
-    .bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(220px, auto); gap: 18px; }
-    .bento-card {
-      position: relative; border-radius: var(--radius); padding: 28px; overflow: hidden;
-      background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .09);
-      display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
-      transition: border-color .5s, background .5s;
+    .cat-tabs { display: flex; gap: 28px; border-bottom: 1px solid rgba(255, 255, 255, .12); margin-bottom: 34px; overflow-x: auto; scrollbar-width: none; }
+    .cat-tabs::-webkit-scrollbar { display: none; }
+    .cat-tabs button {
+      padding: 0 0 14px; font-size: 15px; font-weight: 500; color: rgba(255, 255, 255, .55); white-space: nowrap;
+      border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color .25s, border-color .25s;
     }
-    .bento-card::before {
-      content: ''; position: absolute; inset: 0; opacity: 0; transition: opacity .5s;
-      background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 106, 0, .18), transparent 60%);
+    .cat-tabs button sup { font-family: var(--font-mono); font-size: 10px; margin-left: 4px; color: rgba(255, 255, 255, .4); }
+    .cat-tabs button:hover { color: #fff; }
+    .cat-tabs button.on { color: #fff; border-color: var(--orange); }
+    .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .prod {
+      display: flex; flex-direction: column; background: #0c1a47; border: 1px solid rgba(255, 255, 255, .08); border-radius: 14px; overflow: hidden;
+      transition: border-color .35s, transform .5s var(--ease); animation: prodIn .6s var(--ease-out) both;
     }
-    .bento-card:hover { border-color: rgba(255, 106, 0, .4); }
-    .bento-card:hover::before { opacity: 1; }
-    .bento-card > * { position: relative; }
-    .bento-card.big { grid-column: span 2; grid-row: span 2; background: linear-gradient(150deg, var(--orange) 0%, var(--orange-deep) 100%); border: none; }
-    .bento-card.wide { grid-column: span 2; }
-    .bento-icon { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; background: rgba(255, 255, 255, .08); color: var(--orange-2); }
-    .bento-card.big .bento-icon { background: rgba(255, 255, 255, .2); color: #fff; }
-    .bento-card h3 { font-family: var(--font-head); font-size: 24px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.15; }
-    .bento-card.big h3 { font-size: clamp(30px, 3.4vw, 46px); font-weight: 700; letter-spacing: -0.03em; }
-    .bento-card p { color: rgba(255, 255, 255, .6); font-size: 14.5px; margin-top: 8px; }
-    .bento-card.big p { color: rgba(255, 255, 255, .85); font-size: 16px; max-width: 400px; }
-    .bento-cube-wrap { position: absolute; right: 8%; top: 12%; width: 180px; height: 180px; perspective: 700px; opacity: .95; }
-    .bento-cube { position: absolute; inset: 0; transform-style: preserve-3d; animation: cubeSpin 14s linear infinite; }
-    .bento-cube .f { position: absolute; inset: 0; border: 2px solid rgba(255, 255, 255, .8); background: rgba(255, 255, 255, .07);
-      background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, .22) 0 1px, transparent 1px 9px); }
-    .bento-cube .f1 { transform: translateZ(90px); } .bento-cube .f2 { transform: rotateY(180deg) translateZ(90px); }
-    .bento-cube .f3 { transform: rotateY(90deg) translateZ(90px); } .bento-cube .f4 { transform: rotateY(-90deg) translateZ(90px); }
-    .bento-cube .f5 { transform: rotateX(90deg) translateZ(90px); } .bento-cube .f6 { transform: rotateX(-90deg) translateZ(90px); }
+    @keyframes prodIn { from { opacity: 0; transform: translateY(24px); } }
+    .prod:hover { border-color: rgba(255, 106, 0, .55); transform: translateY(-4px); }
+    .prod-img { aspect-ratio: 1; background: #e9e6df; overflow: hidden; position: relative; }
+    .prod-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+    .prod:hover .prod-img img { transform: scale(1.05); }
+    .prod-img .ph { position: absolute; inset: 0; display: grid; place-items: center; color: rgba(10, 27, 77, .35); font-family: var(--font-head); font-weight: 800; font-size: 54px; letter-spacing: -0.04em;
+      background: repeating-linear-gradient(0deg, #f1eee7 0 5px, #e8e4db 5px 6px); }
+    .prod-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .prod-ref { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--orange-2); }
+    .prod-body h3 { font-family: var(--font-head); font-size: 19px; font-weight: 600; line-height: 1.2; }
+    .prod-body p { font-size: 13.5px; color: rgba(255, 255, 255, .55); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .prod-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding-top: 14px; }
+    .prod-price { font-family: var(--font-mono); font-size: 13px; color: #fff; }
+    .prod-price small { display: block; font-size: 10px; color: rgba(255, 255, 255, .45); letter-spacing: .06em; text-transform: uppercase; }
+    .prod-btn { padding: 9px 14px; border-radius: 8px; background: #fff; color: var(--navy); font-size: 13px; font-weight: 600; transition: background .25s, color .25s; }
+    .prod-btn:hover { background: var(--orange); color: #fff; }
+    .cat-more { margin-top: 28px; text-align: center; }
+    .cat-more button { color: #fff; border: 1px solid rgba(255, 255, 255, .25); padding: 12px 22px; border-radius: 10px; font-size: 14px; }
+    .cat-more button:hover { border-color: var(--orange); color: var(--orange-2); }
+
+    /* Images remplaçables depuis l'admin */
+    .svc-photo { position: absolute; inset: 0; z-index: 1; opacity: 0; transition: opacity .5s; background: #fff; }
+    .svc-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .svc-visual.has-photo .svc-photo { opacity: 1; }
+    .svc-visual.has-photo .svc-status, .svc-visual.has-photo .svc-pct { display: none; }
+    .svc-overlay { z-index: 2; }
+    .mat-photo { width: calc(100% + 56px); margin: -28px -28px 22px; aspect-ratio: 16 / 9; overflow: hidden; background: var(--bg-1); position: relative; }
+    .mat-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+    .mat-card:hover .mat-photo img { transform: scale(1.05); }
+    .mat-card.has-photo .mat-top { position: absolute; top: 16px; right: 16px; margin: 0; z-index: 1; }
+    .mat-card.has-photo .mat-sphere { display: none; }
+    .est-photo { max-width: 78%; max-height: 200px; object-fit: contain; position: relative; z-index: 1; filter: drop-shadow(0 20px 30px rgba(0, 0, 0, .35)); }
+    .form .err-msg { grid-column: 1 / -1; color: #b3261e; font-size: 13.5px; text-align: center; }
+    .field .req { color: var(--orange); }
+    .field input.bad, .field select.bad, .field textarea.bad { border-color: #ef4444; }
+
     @keyframes cubeSpin { from { transform: rotateX(-24deg) rotateY(0deg); } to { transform: rotateX(-24deg) rotateY(360deg); } }
 
     /* ─────────────────────────────────────────────
@@ -729,7 +754,7 @@
       .svc-visual { position: relative; top: 0; max-width: 560px; width: 100%; margin-inline: auto; order: -1; aspect-ratio: 4 / 3.6; }
       .faq-side { position: static; }
       .mat-grid { grid-template-columns: repeat(2, 1fr); }
-      .bento { grid-template-columns: repeat(2, 1fr); }
+      .cat-grid { grid-template-columns: repeat(3, 1fr); }
       .proc-grid { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
       .proc-line { display: none; }
       .est { grid-template-columns: 1fr; }
@@ -772,13 +797,13 @@
       .proc-item:not(:last-child)::before { content: ''; position: absolute; left: 25px; top: 52px; bottom: 0; width: 2px; background: var(--bg-2); }
       .proc-dot { width: 52px; height: 52px; margin: 0; font-size: 13px; }
       .proc-card { height: auto; padding: 22px 20px; }
-      .mat-grid, .bento { grid-template-columns: 1fr; }
-      .bento-card.big, .bento-card.wide { grid-column: auto; grid-row: auto; }
-      .bento-card.big { min-height: 380px; }
-      .bento-cube-wrap { width: 120px; height: 120px; right: 24px; top: 24px; }
-      .bento-cube .f1 { transform: translateZ(60px); } .bento-cube .f2 { transform: rotateY(180deg) translateZ(60px); }
-      .bento-cube .f3 { transform: rotateY(90deg) translateZ(60px); } .bento-cube .f4 { transform: rotateY(-90deg) translateZ(60px); }
-      .bento-cube .f5 { transform: rotateX(90deg) translateZ(60px); } .bento-cube .f6 { transform: rotateX(-90deg) translateZ(60px); }
+      .mat-grid { grid-template-columns: 1fr; }
+      .cat-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .prod-body { padding: 12px 12px 14px; }
+      .prod-body h3 { font-size: 16px; }
+      .prod-body p { display: none; }
+      .prod-foot { flex-direction: column; align-items: stretch; gap: 10px; }
+      .prod-btn { text-align: center; }
       .est { border-radius: 24px; }
       .est-row { grid-template-columns: 1fr; }
       .est-stage { height: 180px; }
@@ -837,6 +862,7 @@
           <li><a href="#services">Services</a></li>
           <li><a href="#process">Processus</a></li>
           <li><a href="#materiaux">Matériaux</a></li>
+          <li class="js-cat-link" hidden><a href="#apps">Réalisations</a></li>
           <li><a href="#devis">Devis</a></li>
           <li><a href="#faq">FAQ</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -863,6 +889,7 @@
     <a class="mlink" href="#services"><small>01</small>Services</a>
     <a class="mlink" href="#process"><small>02</small>Processus</a>
     <a class="mlink" href="#materiaux"><small>03</small>Matériaux</a>
+    <a class="mlink js-cat-link" href="#apps" hidden><small>↳</small>Réalisations</a>
     <a class="mlink" href="#devis"><small>04</small>Devis</a>
     <a class="mlink" href="#faq"><small>05</small>FAQ</a>
     <a class="mlink" href="#contact"><small>06</small>Contact</a>
@@ -991,7 +1018,7 @@
       </div>
 
       <div class="services-layout">
-        <div class="svc-list">
+        <div class="svc-list" id="svcList">
           <div class="svc-item" data-svc="0">
             <button class="svc-header" aria-expanded="false">
               <span class="svc-num">01</span>
@@ -1051,6 +1078,7 @@
 
         <!-- Visuel : imprimante 3D animée -->
         <div class="svc-visual" aria-hidden="true">
+          <div class="svc-photo" id="svcPhoto"><img alt="" id="svcPhotoImg" /></div>
           <div class="svc-status"><i></i>En impression</div>
           <div class="svc-pct" id="svcPct">0%</div>
           <svg class="printer" id="printer" viewBox="0 0 400 440" xmlns="http://www.w3.org/2000/svg">
@@ -1197,7 +1225,7 @@
       </div>
 
       <div class="mat-grid">
-        <article class="mat-card tilt-card">
+        <article data-mat="pla" class="mat-card tilt-card">
           <div class="mat-top"><div class="mat-sphere" style="--c1:#ff8a1f;--c2:#e84e0a"></div><span class="mat-type">FDM</span></div>
           <h3 class="mat-name">PLA</h3>
           <p class="mat-desc">Le plus polyvalent. Idéal pour prototypes, déco et objets du quotidien.</p>
@@ -1207,7 +1235,7 @@
             <div class="mat-bar">Détails<div class="bar"><span style="--v:70%"></span></div></div>
           </div>
         </article>
-        <article class="mat-card tilt-card">
+        <article data-mat="petg" class="mat-card tilt-card">
           <div class="mat-top"><div class="mat-sphere" style="--c1:#5b8cff;--c2:#1d3a8a"></div><span class="mat-type">FDM</span></div>
           <h3 class="mat-name">PETG</h3>
           <p class="mat-desc">Solide, légèrement souple et résistant à l'humidité. Parfait pour pièces fonctionnelles.</p>
@@ -1217,7 +1245,7 @@
             <div class="mat-bar">Détails<div class="bar"><span style="--v:62%"></span></div></div>
           </div>
         </article>
-        <article class="mat-card tilt-card dark">
+        <article data-mat="abs" class="mat-card tilt-card dark">
           <div class="mat-top"><div class="mat-sphere" style="--c1:#3a3f55;--c2:#0b0f22"></div><span class="mat-type">FDM</span></div>
           <h3 class="mat-name">ABS</h3>
           <p class="mat-desc">Résiste aux chocs et à la chaleur. Pour pièces mécaniques et automobile.</p>
@@ -1227,7 +1255,7 @@
             <div class="mat-bar">Détails<div class="bar"><span style="--v:58%"></span></div></div>
           </div>
         </article>
-        <article class="mat-card tilt-card">
+        <article data-mat="tpu" class="mat-card tilt-card">
           <div class="mat-top"><div class="mat-sphere" style="--c1:#34d399;--c2:#047857"></div><span class="mat-type">FDM</span></div>
           <h3 class="mat-name">TPU</h3>
           <p class="mat-desc">Matériau caoutchouteux et flexible : joints, coques, semelles, amortisseurs.</p>
@@ -1237,7 +1265,7 @@
             <div class="mat-bar">Détails<div class="bar"><span style="--v:45%"></span></div></div>
           </div>
         </article>
-        <article class="mat-card tilt-card">
+        <article data-mat="resin" class="mat-card tilt-card">
           <div class="mat-top"><div class="mat-sphere" style="--c1:#ffd0a8;--c2:#ff8a1f"></div><span class="mat-type">Résine</span></div>
           <h3 class="mat-name">Résine standard</h3>
           <p class="mat-desc">Surface lisse et détails exceptionnels pour figurines, bijoux et maquettes.</p>
@@ -1247,7 +1275,7 @@
             <div class="mat-bar">Détails<div class="bar"><span style="--v:98%"></span></div></div>
           </div>
         </article>
-        <article class="mat-card tilt-card">
+        <article data-mat="tough" class="mat-card tilt-card">
           <div class="mat-top"><div class="mat-sphere" style="--c1:#9aa7c7;--c2:#3d4a6e"></div><span class="mat-type">Résine</span></div>
           <h3 class="mat-name">Résine tough</h3>
           <p class="mat-desc">La précision de la résine avec une résistance proche de l'ABS. Pour pièces techniques fines.</p>
@@ -1265,46 +1293,18 @@
   <!-- ══════════════════════════════════════
        APPLICATIONS
   ══════════════════════════════════════ -->
-  <section id="apps" class="section-pad">
+  <section id="apps" class="section-pad" hidden>
     <div class="wrap">
       <div class="sec-head">
         <div>
           <div class="sec-label">04 · Réalisations</div>
           <h2 class="sec-title">Ce que nous<br /><em>imprimons</em></h2>
         </div>
-        <p class="sec-sub">Particuliers, étudiants, artisans, architectes ou industriels : si ça se dessine, ça s'imprime.</p>
+        <p class="sec-sub">Des pièces déjà conçues et testées dans notre atelier. Choisissez un modèle, on l'imprime pour vous — ou on l'adapte à vos dimensions.</p>
       </div>
-
-      <div class="bento">
-        <div class="bento-card big">
-          <div class="bento-cube-wrap" aria-hidden="true"><div class="bento-cube"><div class="f f1"></div><div class="f f2"></div><div class="f f3"></div><div class="f f4"></div><div class="f f5"></div><div class="f f6"></div></div></div>
-          <div class="bento-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" /><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12" /></svg></div>
-          <div>
-            <h3>Prototypes<br />industriels</h3>
-            <p>Validez la forme, l'ergonomie et l'assemblage de vos produits avant la production en série.</p>
-          </div>
-        </div>
-        <div class="bento-card">
-          <div class="bento-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg></div>
-          <div><h3>Pièces de rechange</h3><p>Clips, engrenages, supports introuvables : on les reproduit.</p></div>
-        </div>
-        <div class="bento-card">
-          <div class="bento-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6" /></svg></div>
-          <div><h3>Maquettes d'architecture</h3><p>Volumes, terrains et détails à l'échelle pour vos présentations.</p></div>
-        </div>
-        <div class="bento-card">
-          <div class="bento-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5L12 16.5 5.5 21l2-7.5L2 9h7z" /></svg></div>
-          <div><h3>Figurines & déco</h3><p>Personnages, trophées, lampes et objets design en résine ou PLA.</p></div>
-        </div>
-        <div class="bento-card">
-          <div class="bento-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" /></svg></div>
-          <div><h3>Cadeaux personnalisés</h3><p>Porte-clés, prénoms, logos en relief : uniques et sur mesure.</p></div>
-        </div>
-        <div class="bento-card wide">
-          <div class="bento-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z" /><path d="M6 12v5c3 3 9 3 12 0v-5" /></svg></div>
-          <div><h3>Étudiants & écoles</h3><p>Projets de fin d'études, robotique, ingénierie et design : tarifs adaptés et accompagnement technique.</p></div>
-        </div>
-      </div>
+      <div class="cat-tabs" id="catTabs" role="tablist"></div>
+      <div class="cat-grid" id="catGrid"></div>
+      <div class="cat-more" id="catMore" hidden><button type="button">Voir plus de pièces</button></div>
     </div>
   </section>
 
@@ -1476,43 +1476,41 @@
         </div>
 
         <form class="form" id="contactForm" novalidate>
-          <input type="hidden" name="_subject" value="Nouvelle demande de devis — ZY3D" />
-          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
           <div class="field">
-            <label for="fName">Nom complet *</label>
-            <input id="fName" name="nom" type="text" autocomplete="name" required placeholder="Votre nom" />
+            <label for="fName">Nom complet <span class="req">*</span></label>
+            <input id="fName" name="name" type="text" autocomplete="name" required maxlength="120" placeholder="Votre nom" />
           </div>
           <div class="field">
-            <label for="fPhone">Téléphone</label>
-            <input id="fPhone" name="telephone" type="tel" autocomplete="tel" placeholder="06 …" />
+            <label for="fPhone">Téléphone <span class="req">*</span></label>
+            <input id="fPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30" placeholder="06 12 34 56 78" />
           </div>
           <div class="field full">
-            <label for="fEmail">E-mail *</label>
-            <input id="fEmail" name="email" type="email" autocomplete="email" required placeholder="vous@exemple.com" />
-          </div>
-          <div class="field">
-            <label for="fService">Service</label>
-            <select id="fService" name="service">
-              <option>Impression FDM</option>
-              <option>Impression résine</option>
-              <option>Modélisation 3D</option>
-              <option>Prototypage / petite série</option>
-              <option>Finition & peinture</option>
-              <option>Je ne sais pas encore</option>
+            <label for="fChoice">Service ou produit <span class="req">*</span></label>
+            <select id="fChoice" name="choice" required>
+              <option value="" disabled selected>— Choisissez un service ou une pièce —</option>
             </select>
           </div>
           <div class="field">
-            <label for="fFile">Lien vers votre fichier</label>
-            <input id="fFile" name="fichier" type="url" placeholder="Drive, WeTransfer…" />
+            <label for="fEmail">E-mail</label>
+            <input id="fEmail" name="email" type="email" autocomplete="email" maxlength="160" placeholder="vous@exemple.com" />
+          </div>
+          <div class="field">
+            <label for="fQty">Quantité</label>
+            <input id="fQty" name="quantity" type="number" min="1" max="10000" value="1" inputmode="numeric" />
           </div>
           <div class="field full">
-            <label for="fMsg">Votre projet *</label>
-            <textarea id="fMsg" name="message" required placeholder="Décrivez votre pièce : usage, dimensions, couleur, quantité…"></textarea>
+            <label for="fFile">Lien vers votre fichier 3D ou vos photos</label>
+            <input id="fFile" name="file" type="url" maxlength="600" placeholder="Google Drive, WeTransfer…" />
           </div>
+          <div class="field full">
+            <label for="fMsg">Description du projet <span class="req">*</span></label>
+            <textarea id="fMsg" name="description" required maxlength="4000" placeholder="Usage de la pièce, dimensions, couleur, délai souhaité…"></textarea>
+          </div>
+          <p class="err-msg" id="formErr" hidden></p>
           <button type="submit" class="btn-fill" id="formSubmit"><span>Envoyer ma demande</span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7v10" /></svg>
           </button>
-          <p class="form-note" id="formNote">Réponse sous 24 h · Vos données restent confidentielles</p>
+          <p class="form-note" id="formNote">Les champs marqués <span style="color:var(--orange)">*</span> sont obligatoires · Réponse sous 24 h</p>
         </form>
       </div>
     </div>
@@ -1585,7 +1583,7 @@
        ⚙️ CONFIGURATION — à personnaliser
     ═══════════════════════════════════════ */
     const CONFIG = {
-      email: 'contact@zy3d.com',        // reçoit les demandes du formulaire (via formsubmit.co)
+      email: 'contact@zy3d.com',        // affiché sur le site (les demandes arrivent dans /admin)
       phone: '+212600000000',           // téléphone / WhatsApp (format international, sans espaces)
       phoneLabel: '+212 6 00 00 00 00',
     };
@@ -1746,14 +1744,23 @@
     const svcOvSpec = document.getElementById('svcOvSpec');
     const svcPct = document.getElementById('svcPct');
     let currentSvc = -1;
+    const svcVisual = document.querySelector('.svc-visual');
+    const svcPhotoImg = document.getElementById('svcPhotoImg');
+    // Services affichés : remplacés par ceux de la base (onglet « Services » de /admin)
+    let SERVICES = [...document.querySelectorAll('.svc-item')].map((it, i) => ({
+      id: null, name: it.querySelector('.svc-name').textContent, image_url: null,
+      tags: [...it.querySelectorAll('.svc-tags span')].map(t => t.textContent),
+    }));
     function setShape(idx) {
       if (idx === currentSvc) return;
       currentSvc = idx;
-      const s = SHAPES[idx];
+      const s = SHAPES[idx % SHAPES.length], svc = SERVICES[idx] || {};
       objShape.setAttribute('d', s.d); objShade.setAttribute('d', s.d); objEdges.setAttribute('d', s.edges);
       svcOvNum.textContent = String(idx + 1).padStart(2, '0');
-      svcOvLabel.textContent = s.label;
-      svcOvSpec.textContent = s.spec;
+      svcOvLabel.textContent = svc.name || s.label;
+      svcOvSpec.textContent = (svc.tags && svc.tags.length) ? svc.tags.join(' · ') : s.spec;
+      if (svc.image_url) { svcPhotoImg.src = svc.image_url; svcVisual.classList.add('has-photo'); }
+      else svcVisual.classList.remove('has-photo');
       try { printer.setCurrentTime(0); } catch (e) { }
       if (HAS_GSAP && !REDUCED) gsap.fromTo('.svc-overlay', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .5, ease: 'power3.out' });
     }
@@ -1766,17 +1773,39 @@
       requestAnimationFrame(pct);
     })();
 
-    const svcItems = [...document.querySelectorAll('.svc-item')];
+    const escHtml = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    let svcItems = [];
     function openSvc(item) {
       svcItems.forEach(i => { i.classList.toggle('open', i === item); i.querySelector('.svc-header').setAttribute('aria-expanded', i === item); });
       setShape(parseInt(item.dataset.svc));
     }
-    svcItems.forEach(item => {
-      item.querySelector('.svc-header').addEventListener('click', () => openSvc(item));
-      // Au survol (souris), on change seulement l'objet imprimé — pas de saut de mise en page
-      if (FINE) item.addEventListener('mouseenter', () => setShape(parseInt(item.dataset.svc)));
-    });
-    openSvc(svcItems[0]);
+    function bindServices() {
+      svcItems = [...document.querySelectorAll('.svc-item')];
+      svcItems.forEach(item => {
+        item.querySelector('.svc-header').addEventListener('click', () => openSvc(item));
+        // Au survol (souris), on change seulement l'objet imprimé — pas de saut de mise en page
+        if (FINE) item.addEventListener('mouseenter', () => setShape(parseInt(item.dataset.svc)));
+      });
+      currentSvc = -1;
+      if (svcItems[0]) openSvc(svcItems[0]);
+    }
+    function renderServices(list) {
+      SERVICES = list;
+      document.getElementById('svcList').innerHTML = list.map((sv, i) => `
+          <div class="svc-item" data-svc="${i}">
+            <button class="svc-header" aria-expanded="false">
+              <span class="svc-num">${String(i + 1).padStart(2, '0')}</span>
+              <span class="svc-name">${escHtml(sv.name)}</span>
+              <span class="svc-toggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14" /></svg></span>
+            </button>
+            <div class="svc-body"><div>
+              ${sv.description ? `<p>${escHtml(sv.description)}</p>` : ''}
+              ${(sv.tags || []).length ? `<div class="svc-tags">${sv.tags.map(t => `<span>${escHtml(t)}</span>`).join('')}</div>` : '<div style="height:12px"></div>'}
+            </div></div>
+          </div>`).join('');
+      bindServices();
+    }
+    bindServices();
 
     /* ═══════════════════════════════════════
        FAQ
@@ -1872,8 +1901,15 @@
       const spdLabel = $('segSpeed').querySelector('.on').textContent;
       const infill = PRICING.materials[est.mat].resin ? '' : `, remplissage ${Math.round(est.infill * 100)} %`;
       $('fMsg').value = `Bonjour, je souhaite un devis pour : ${est.qty} pièce(s) en ${matLabel}, taille ≈ ${est.size} cm${infill}, finition ${finLabel.toLowerCase()}, délai ${spdLabel.toLowerCase()}. Estimation affichée : ≈ ${fmt(est.lastPrice)} ${PRICING.currency}.\n\nDescription de la pièce : `;
-      const sel = $('fService');
-      sel.value = PRICING.materials[est.mat].resin ? 'Impression résine' : (est.qty > 10 ? 'Prototypage / petite série' : 'Impression FDM');
+      window.lastEstimate = {
+        price: fmt(est.lastPrice), material: matLabel, size: est.size, qty: est.qty,
+        infill: infill ? Math.round(est.infill * 100) + ' %' : null, finish: finLabel, speed: spdLabel,
+      };
+      $('fQty').value = est.qty;
+      // Pré-sélection du service le plus proche
+      const want = PRICING.materials[est.mat].resin ? /r[ée]sine/i : (est.qty > 10 ? /prototyp|s[ée]rie/i : /fdm/i);
+      const opt = [...$('fChoice').querySelectorAll('option[value^="s:"]')].find(o => want.test(o.textContent));
+      if (opt) $('fChoice').value = opt.value;
       setTimeout(() => $('fName').focus({ preventScroll: true }), 1300);
     });
 
@@ -1883,39 +1919,160 @@
     const form = $('contactForm');
     const submitBtn = $('formSubmit');
     const submitLabel = submitBtn.querySelector('span');
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-      let ok = true;
-      form.querySelectorAll('[required]').forEach(f => {
-        const bad = !f.value.trim() || (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(f.value));
-        f.style.borderColor = bad ? '#ef4444' : '';
-        if (bad && ok) { f.focus(); ok = false; }
-      });
-      if (!ok) { $('formNote').textContent = 'Merci de remplir les champs obligatoires (*).'; return; }
+    const formErr = $('formErr');
+    const showErr = msg => { formErr.textContent = msg; formErr.hidden = !msg; };
 
+    function validateForm() {
+      const checks = [
+        [$('fName'), v => v.length >= 2, 'Indiquez votre nom.'],
+        [$('fPhone'), v => (v.match(/\d/g) || []).length >= 8 && /^[+\d][\d\s().-]*$/.test(v), 'Indiquez un numéro de téléphone valide.'],
+        [$('fChoice'), v => !!v, 'Choisissez un service ou une pièce.'],
+        [$('fEmail'), v => !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), 'L\'adresse e-mail n\'est pas valide.'],
+        [$('fFile'), v => !v || /^https?:\/\//i.test(v), 'Le lien du fichier doit commencer par http(s)://'],
+        [$('fMsg'), v => v.length >= 5, 'Décrivez votre projet en quelques mots.'],
+      ];
+      form.querySelectorAll('.bad').forEach(el => el.classList.remove('bad'));
+      for (const [el, test, msg] of checks) {
+        if (!test(el.value.trim())) { el.classList.add('bad'); el.focus(); showErr(msg); return false; }
+      }
+      showErr('');
+      return true;
+    }
+    form.querySelectorAll('input, select, textarea').forEach(el => el.addEventListener('input', () => el.classList.remove('bad')));
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!validateForm()) return;
+      if (!window.zy3dDb) { showErr('Service momentanément indisponible. Appelez-nous au ' + CONFIG.phoneLabel + '.'); return; }
+      const choice = $('fChoice').value;
+      const opt = $('fChoice').selectedOptions[0];
+      const [kind, id] = [choice.slice(0, 1), choice.slice(2)];
+      const row = {
+        name: $('fName').value.trim(),
+        phone: $('fPhone').value.trim(),
+        email: $('fEmail').value.trim() || null,
+        service_id: kind === 's' ? id : null,
+        product_id: kind === 'p' ? id : null,
+        item_label: opt.dataset.label || opt.textContent.trim(),
+        quantity: Math.max(1, Math.min(10000, parseInt($('fQty').value) || 1)),
+        file_url: $('fFile').value.trim() || null,
+        description: $('fMsg').value.trim(),
+        estimate: window.lastEstimate || null,
+      };
       submitLabel.textContent = 'Envoi en cours…';
       submitBtn.disabled = true;
-      fetch('https://formsubmit.co/ajax/' + CONFIG.email, {
-        method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form)
-      })
-        .then(r => r.json())
-        .then(data => {
-          if (data && (data.success === true || data.success === 'true')) {
-            submitLabel.textContent = '✓ Demande envoyée !';
-            submitBtn.classList.add('sent');
-            $('formNote').textContent = 'Merci ! Nous vous répondons sous 24 h.';
-            form.reset();
-          } else throw new Error(data && data.message);
-        })
-        .catch(() => {
-          submitLabel.textContent = 'Envoyer par e-mail';
-          $('formNote').innerHTML = 'Envoi impossible pour le moment. <a style="color:var(--orange);text-decoration:underline" href="mailto:' + CONFIG.email + '?subject=Demande%20de%20devis%20ZY3D&body=' + encodeURIComponent($('fMsg').value) + '">Ouvrir votre messagerie</a>';
-        })
-        .finally(() => {
-          submitBtn.disabled = false;
-          setTimeout(() => { submitLabel.textContent = 'Envoyer ma demande'; submitBtn.classList.remove('sent'); }, 5000);
-        });
+      const { error } = await window.zy3dDb.from('zy3d_orders').insert(row);
+      submitBtn.disabled = false;
+      if (error) {
+        submitLabel.textContent = 'Envoyer ma demande';
+        showErr('L\'envoi a échoué. Réessayez ou appelez-nous au ' + CONFIG.phoneLabel + '.');
+        return;
+      }
+      submitLabel.textContent = '✓ Demande envoyée !';
+      submitBtn.classList.add('sent');
+      $('formNote').textContent = 'Merci ' + row.name.split(' ')[0] + ' ! Nous vous rappelons au ' + row.phone + ' sous 24 h.';
+      form.reset();
+      window.lastEstimate = null;
+      setTimeout(() => { submitLabel.textContent = 'Envoyer ma demande'; submitBtn.classList.remove('sent'); }, 5000);
     });
+
+    /* ═══════════════════════════════════════
+       CONTENUS DYNAMIQUES (Supabase — tables zy3d_*)
+    ═══════════════════════════════════════ */
+    const CAT_PAGE = 8;
+    const cat = { products: [], collections: [], filter: 'all', shown: CAT_PAGE };
+    function fillChoices(services, products) {
+      const sel = $('fChoice');
+      const keep = sel.value;
+      const sOpts = services.map(sv => `<option value="s:${sv.id}" data-label="${escHtml(sv.name)}">${escHtml(sv.name)}</option>`).join('');
+      const pOpts = products.map(pr => `<option value="p:${pr.id}" data-label="${escHtml(pr.name)}">${escHtml(pr.name)}</option>`).join('');
+      sel.innerHTML = `<option value="" disabled ${keep ? '' : 'selected'}>— Choisissez un service ou une pièce —</option>
+        ${sOpts ? `<optgroup label="Nos services">${sOpts}</optgroup>` : ''}
+        ${pOpts ? `<optgroup label="Pièces du catalogue">${pOpts}</optgroup>` : ''}`;
+      if (keep && sel.querySelector(`option[value="${keep}"]`)) sel.value = keep;
+    }
+    function renderCatalogue() {
+      const cols = cat.collections.filter(c => cat.products.some(p => p.collection_id === c.id));
+      $('catTabs').innerHTML = [`<button class="${cat.filter === 'all' ? 'on' : ''}" data-c="all">Toutes les pièces<sup>${cat.products.length}</sup></button>`,
+        ...cols.map(c => `<button class="${cat.filter === c.id ? 'on' : ''}" data-c="${c.id}">${escHtml(c.name)}<sup>${cat.products.filter(p => p.collection_id === c.id).length}</sup></button>`)].join('');
+      $('catTabs').hidden = cols.length < 1;
+      const list = cat.filter === 'all' ? cat.products : cat.products.filter(p => p.collection_id === cat.filter);
+      const colName = id => (cat.collections.find(c => c.id === id) || {}).name;
+      $('catGrid').innerHTML = list.slice(0, cat.shown).map((p, i) => `
+        <article class="prod" style="animation-delay:${(i % CAT_PAGE) * 60}ms">
+          <div class="prod-img">${p.image_url ? `<img src="${escHtml(p.image_url)}" alt="${escHtml(p.name)}" loading="lazy" />` : `<div class="ph">${escHtml(p.name.slice(0, 2).toUpperCase())}</div>`}</div>
+          <div class="prod-body">
+            <span class="prod-ref">${escHtml([colName(p.collection_id), p.material].filter(Boolean).join(' · ') || 'Pièce ZY3D')}</span>
+            <h3>${escHtml(p.name)}</h3>
+            ${p.description ? `<p>${escHtml(p.description)}</p>` : ''}
+            <div class="prod-foot">
+              <span class="prod-price">${p.price != null ? `<small>à partir de</small>${Number(p.price).toLocaleString('fr-FR')} DH` : '<small>prix</small>sur devis'}</span>
+              <button type="button" class="prod-btn" data-order="${p.id}">Commander</button>
+            </div>
+          </div>
+        </article>`).join('');
+      $('catMore').hidden = list.length <= cat.shown;
+      $('catTabs').querySelectorAll('button').forEach(b => b.onclick = () => { cat.filter = b.dataset.c; cat.shown = CAT_PAGE; renderCatalogue(); });
+      $('catGrid').querySelectorAll('[data-order]').forEach(b => b.onclick = () => orderProduct(b.dataset.order));
+      if (HAS_GSAP) ScrollTrigger.refresh();
+    }
+    $('catMore').querySelector('button').onclick = () => { cat.shown += CAT_PAGE; renderCatalogue(); };
+    function orderProduct(id) {
+      const p = cat.products.find(x => x.id === id);
+      if (!p) return;
+      $('fChoice').value = 'p:' + id;
+      if (!$('fMsg').value.trim()) $('fMsg').value = `Je souhaite commander « ${p.name} ».\nCouleur / dimensions souhaitées : `;
+      window.lastEstimate = null;
+      scrollToTarget('#contact');
+      setTimeout(() => $('fName').focus({ preventScroll: true }), 1300);
+    }
+    function applyMedia(media) {
+      if (media.hero) document.querySelector('#heroMedia img').src = media.hero;
+      if (media.estimator) {
+        const stage = document.querySelector('.est-stage');
+        stage.querySelector('.est-cube-scale').style.display = 'none';
+        const img = document.createElement('img');
+        img.className = 'est-photo'; img.alt = ''; img.src = media.estimator;
+        stage.appendChild(img);
+      }
+      document.querySelectorAll('.mat-card[data-mat]').forEach(card => {
+        const url = media['mat_' + card.dataset.mat];
+        if (!url) return;
+        const box = document.createElement('div');
+        box.className = 'mat-photo';
+        box.innerHTML = `<img src="${escHtml(url)}" alt="" loading="lazy" />`;
+        card.prepend(box);
+        card.classList.add('has-photo');
+      });
+    }
+    async function loadContent() {
+      const C = window.ZY3D_CONFIG;
+      if (!window.supabase || !C) return;
+      const db = window.supabase.createClient(C.supabaseUrl, C.supabaseKey, { auth: { persistSession: false } });
+      window.zy3dDb = db;
+      const [sv, pr, co, me] = await Promise.all([
+        db.from('zy3d_services').select('id,name,description,tags,image_url').order('position').order('created_at'),
+        db.from('zy3d_products').select('id,collection_id,name,description,material,price,image_url').order('position').order('created_at'),
+        db.from('zy3d_collections').select('id,name').order('position').order('created_at'),
+        db.from('zy3d_media').select('key,url'),
+      ]);
+      const services = sv.data || [], products = pr.data || [];
+      if (services.length) renderServices(services);
+      fillChoices(services.length ? services : [], products);
+      if (!services.length) {
+        // Hors ligne : liste de secours (l'envoi affichera un message d'erreur)
+        $('fChoice').insertAdjacentHTML('beforeend', SERVICES.map(x => `<option value="s:" data-label="${escHtml(x.name)}">${escHtml(x.name)}</option>`).join(''));
+      }
+      if (products.length) {
+        cat.products = products; cat.collections = co.data || [];
+        $('apps').hidden = false;
+        document.querySelectorAll('.js-cat-link').forEach(el => el.hidden = false);
+        renderCatalogue();
+      }
+      if (me.data) applyMedia(Object.fromEntries(me.data.filter(m => m.url).map(m => [m.key, m.url])));
+      if (HAS_GSAP) ScrollTrigger.refresh();
+    }
+    loadContent().catch(() => { });
 
     /* ═══════════════════════════════════════
        CURSOR + MAGNETIC + TILT + SPOTLIGHT (souris uniquement)
@@ -1934,7 +2091,7 @@
       })();
       cursor.style.transform = 'translate(-50%,-50%)';
       gsap.set(cursor, { xPercent: -50, yPercent: -50 });
-      document.querySelectorAll('a, button, input, select, textarea, .mat-card, .bento-card').forEach(el => {
+      document.querySelectorAll('a, button, input, select, textarea, .mat-card').forEach(el => {
         el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
         el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
       });
@@ -1956,13 +2113,6 @@
         card.addEventListener('mouseleave', () => gsap.to(card, { rotateY: 0, rotateX: 0, duration: 0.8, ease: 'power3.out' }));
       });
 
-      document.querySelectorAll('.bento-card').forEach(card => {
-        card.addEventListener('mousemove', e => {
-          const r = card.getBoundingClientRect();
-          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-        });
-      });
 
       // Parallaxe du hero à la souris
       const heroMedia = $('heroMedia');
@@ -2033,7 +2183,7 @@
       }));
 
       // Services
-      gsap.from('.svc-item', { scrollTrigger: { trigger: '.svc-list', start: 'top 82%' }, opacity: 0, y: 40, duration: .8, stagger: .08, ease: 'power3.out' });
+      gsap.from('.svc-list', { scrollTrigger: { trigger: '.svc-list', start: 'top 82%' }, opacity: 0, y: 40, duration: .8, ease: 'power3.out' });
       gsap.from('.svc-visual', { scrollTrigger: { trigger: '.svc-visual', start: 'top 85%' }, opacity: 0, y: 60, scale: .96, duration: 1.1, ease: 'power3.out' });
 
       // Process : ligne + étapes
@@ -2051,7 +2201,6 @@
       });
 
       // Bento
-      gsap.from('.bento-card', { scrollTrigger: { trigger: '.bento', start: 'top 80%' }, opacity: 0, y: 60, scale: .96, duration: .9, stagger: .08, ease: 'power3.out' });
 
       // Estimateur
       gsap.from('.est', { scrollTrigger: { trigger: '.est', start: 'top 85%' }, opacity: 0, y: 70, duration: 1.1, ease: 'power3.out' });

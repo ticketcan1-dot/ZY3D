@@ -9,15 +9,23 @@ Site one-page moderne, animé et responsive pour **ZY3D**, atelier d'impression 
 - Services avec imprimante 3D animée (SVG) qui imprime un objet différent par service
 - Processus en 4 étapes, matériaux comparés (cartes 3D tilt), réalisations en bento
 - **Estimateur de prix interactif** (matériau, taille, remplissage, finition, quantité, délai) qui pré-remplit le formulaire
-- FAQ en accordéon, formulaire de contact (formsubmit.co) avec repli vers l'e-mail
+- FAQ en accordéon, formulaire de demande enregistré dans Supabase (téléphone, service ou pièce et description obligatoires)
 - 100 % responsive : menu plein écran, CTA fixe sur mobile, respect de `prefers-reduced-motion`
+
+## Espace admin — `/admin`
+Accessible en ajoutant `/admin` à l'adresse du site (ex. `https://…/ZY3D/admin`).
+- **Commandes** : toutes les demandes du formulaire (nom, téléphone, service ou pièce, description, quantité, lien fichier, estimation). Statuts, note interne, appel / WhatsApp / e-mail en un clic.
+- **Produits** et **Collections** : le catalogue « Ce que nous imprimons » (la section n'apparaît que s'il y a au moins un produit).
+- **Services** : la liste affichée sur le site et proposée dans le formulaire ; une image de service remplace l'animation de l'imprimante.
+- **Images** : remplacer le visuel du hero, de l'estimateur et des matériaux.
+
+Les données sont dans Supabase (tables `zy3d_*`, voir `supabase/README.md`).
 
 ## Personnalisation
 Tout se règle en haut du `<script>` de `index.html` :
-- `CONFIG` : e-mail de réception des demandes, téléphone / WhatsApp
+- `CONFIG` : e-mail et téléphone / WhatsApp affichés sur le site
 - `PRICING` : grille tarifaire de l'estimateur (frais fixes, prix au gramme, coût horaire, finitions, express)
 
-> Au premier envoi du formulaire, formsubmit.co envoie un e-mail d'activation à l'adresse `CONFIG.email` : cliquez sur le lien pour activer la réception.
 
 ## Lancer en local
 Ouvrir `index.html` dans un navigateur, ou :
