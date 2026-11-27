@@ -271,6 +271,43 @@
     .loading { padding: 60px; text-align: center; color: var(--taupe); }
     .scrim { position: fixed; inset: 0; background: rgba(6,16,47,.6); z-index: 29; }
 
+    /* ── Éditeur d'image (façon story WhatsApp) ── */
+    .ed { position: fixed; inset: 0; z-index: 80; background: #0b0d12; color: #fff; display: flex; flex-direction: column; animation: lbIn .2s ease-out; }
+    @keyframes lbIn { from { opacity: 0; } }
+    .ed-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; padding-top: calc(12px + env(safe-area-inset-top)); }
+    .ed-top b { font-family: var(--head); font-weight: 500; font-size: 17px; }
+    .ed-round { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.08); color: #fff; }
+    .ed-round:hover { background: rgba(255,255,255,.16); }
+    .ed-ok { background: var(--orange); }
+    .ed-ok:hover { background: var(--orange-700); }
+    .ed-stage-wrap { flex: 1; min-height: 0; display: grid; place-items: center; padding: 8px 16px; }
+    .ed-stage { position: relative; touch-action: none; cursor: grab; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.25), 0 30px 60px -20px rgba(0,0,0,.6); background: #fff; }
+    .ed-stage:active { cursor: grabbing; }
+    .ed-stage canvas { display: block; width: 100%; height: 100%; }
+    .ed-grid { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .2s;
+      background: linear-gradient(90deg, transparent calc(33.33% - .5px), rgba(255,255,255,.7) calc(33.33% - .5px), rgba(255,255,255,.7) calc(33.33% + .5px), transparent calc(33.33% + .5px), transparent calc(66.66% - .5px), rgba(255,255,255,.7) calc(66.66% - .5px), rgba(255,255,255,.7) calc(66.66% + .5px), transparent calc(66.66% + .5px)),
+                  linear-gradient(180deg, transparent calc(33.33% - .5px), rgba(255,255,255,.7) calc(33.33% - .5px), rgba(255,255,255,.7) calc(33.33% + .5px), transparent calc(33.33% + .5px), transparent calc(66.66% - .5px), rgba(255,255,255,.7) calc(66.66% - .5px), rgba(255,255,255,.7) calc(66.66% + .5px), transparent calc(66.66% + .5px)); }
+    .ed-stage.dragging .ed-grid { opacity: 1; }
+    .ed-info { text-align: center; font-size: 12px; color: rgba(255,255,255,.65); padding: 6px 16px 2px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; }
+    .ed-info b { color: #fff; font-weight: 500; }
+    .ed-info .warn { color: #ffb27a; }
+    .ed-panel { padding: 10px 16px 6px; min-height: 108px; display: grid; align-content: center; gap: 10px; max-width: 680px; width: 100%; margin: 0 auto; }
+    .ed-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; align-items: center; }
+    .ed-chip { min-height: 36px; padding: 0 14px; border-radius: 20px; background: rgba(255,255,255,.08); color: #fff; font-size: 13px; }
+    .ed-chip.on { background: #fff; color: var(--encre); }
+    .ed-slider { display: grid; grid-template-columns: 96px 1fr 40px; gap: 10px; align-items: center; font-size: 13px; color: rgba(255,255,255,.8); }
+    .ed-slider input { width: 100%; accent-color: var(--orange); }
+    .ed-slider output { text-align: right; font-variant-numeric: tabular-nums; color: rgba(255,255,255,.6); font-size: 12px; }
+    .ed-text-input { flex: 1; min-width: 180px; min-height: 40px; border-radius: 20px; border: none; padding: 0 16px; background: rgba(255,255,255,.1); color: #fff; outline: none; font-size: 15px; }
+    .ed-sw { width: 30px; height: 30px; border-radius: 50%; border: 2px solid rgba(255,255,255,.3); }
+    .ed-sw.on { border-color: #fff; box-shadow: 0 0 0 2px var(--orange); }
+    .ed-tabs { display: flex; justify-content: center; gap: 6px; padding: 8px 12px; padding-bottom: calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(255,255,255,.08); }
+    .ed-tab { display: grid; justify-items: center; gap: 4px; min-width: 72px; padding: 8px 6px; border-radius: 10px; font-size: 11.5px; color: rgba(255,255,255,.6); }
+    .ed-tab svg.i { width: 22px; height: 22px; }
+    .ed-tab.on { color: #fff; background: rgba(255,255,255,.08); }
+    .spec { font-size: 12px; color: var(--taupe); line-height: 1.5; margin-top: 6px; }
+    .spec b { color: var(--navy-900); font-weight: 500; }
+
     /* ── Responsive ─────────────────────────── */
     @media (max-width: 1100px) {
       .grid4 { grid-template-columns: 1fr 1fr; }
@@ -396,6 +433,7 @@
       chat: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/>',
       link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
       plus: '<path d="M12 5v14M5 12h14"/>',
+      star: '<path d="M11.48 3.5a.56.56 0 0 1 1.04 0l2.13 5.11a.56.56 0 0 0 .48.35l5.52.44c.5.04.7.66.32.99l-4.2 3.6a.56.56 0 0 0-.18.56l1.28 5.39a.56.56 0 0 1-.84.61l-4.72-2.88a.56.56 0 0 0-.59 0l-4.72 2.88a.56.56 0 0 1-.84-.61l1.28-5.39a.56.56 0 0 0-.18-.56l-4.2-3.6a.56.56 0 0 1 .32-.99l5.52-.44a.56.56 0 0 0 .48-.35z"/>',
     };
     const ico = (n, cls = '') => `<svg class="i ${cls}" viewBox="0 0 24 24">${IC[n]}</svg>`;
 
@@ -416,6 +454,7 @@
       { r: 'produits', label: 'Produits', icon: 'pkg' },
       { r: 'collections', label: 'Collections', icon: 'layers' },
       { r: 'services', label: 'Services', icon: 'tool' },
+      { r: 'realisations', label: 'Réalisations', icon: 'star' },
       { r: 'images', label: 'Images du site', icon: 'img' },
       { r: 'clients', label: 'Clients', icon: 'users' },
       { r: 'notifications', label: 'Notifications', icon: 'bell', badge: () => unread().length },
@@ -500,14 +539,16 @@
       S.orders = data;
     }
     async function loadAll() {
-      const [p, c, s, m] = await Promise.all([
+      const [p, c, s, m, r] = await Promise.all([
         sb.from('zy3d_products').select('*').order('position').order('created_at'),
         sb.from('zy3d_collections').select('*').order('position').order('created_at'),
         sb.from('zy3d_services').select('*').order('position').order('created_at'),
         sb.from('zy3d_media').select('*'),
+        sb.from('zy3d_showcase').select('*').order('position').order('created_at'),
         loadOrders(),
       ]);
-      [p, c, s, m].forEach(r => r.error && toast(esc(r.error.message), 'bad'));
+      S.showcase = r.data || [];
+      [p, c, s, m, r].forEach(r => r.error && toast(esc(r.error.message), 'bad'));
       S.products = p.data || []; S.collections = c.data || []; S.services = s.data || [];
       S.media = Object.fromEntries((m.data || []).map(x => [x.key, x.url]));
     }
@@ -551,7 +592,7 @@
     function route() { closeMenu(); $('#bellPanel').hidden = true; render(); window.scrollTo(0, 0); }
     function render() {
       const [r, id] = (location.hash.slice(1) || 'dashboard').split('/');
-      const views = { dashboard: vDashboard, commandes: vOrders, commande: () => vOrder(id), calendrier: vCalendar, produits: vProducts, collections: vCollections, services: vServices, images: vImages, clients: vClients, notifications: vNotifications };
+      const views = { dashboard: vDashboard, commandes: vOrders, commande: () => vOrder(id), calendrier: vCalendar, produits: vProducts, collections: vCollections, services: vServices, images: vImages, realisations: vShowcase, clients: vClients, notifications: vNotifications };
       (views[r] || vDashboard)();
       refreshChrome();
     }
@@ -813,9 +854,9 @@
       const blob = await new Promise(r => c.toBlob(r, 'image/webp', .86));
       return blob && blob.size < file.size ? new File([blob], 'img.webp', { type: 'image/webp' }) : file;
     }
-    async function uploadImage(file, folder) {
+    async function uploadImage(file, folder, raw) {
       if (file.size > 8 * 1024 * 1024) throw new Error('Image trop lourde (8 Mo maximum).');
-      const f = await compress(file);
+      const f = raw ? file : await compress(file);
       const ext = (f.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg');
       const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
       const { error } = await sb.storage.from(CFG.bucket).upload(path, f, { contentType: f.type, cacheControl: '31536000' });
@@ -828,8 +869,231 @@
       await sb.storage.from(CFG.bucket).remove([decodeURIComponent(url.slice(url.indexOf(mk) + mk.length))]);
     }
 
-    /* Formulaire générique (produit, collection, service) */
-    function openForm({ title, fields, values = {}, folder, onSave, after }) {
+    /* ══════════════════════════════════════════════
+       Formats d'image : dimensions d'affichage et d'export
+    ══════════════════════════════════════════════ */
+    const SPECS = {
+      products: { ratio: 1, w: 1200, h: 1200, label: 'Carré 1:1', where: 'Catalogue « Ce que nous imprimons »', display: '≈ 300 × 300 px' },
+      showcase: { ratio: 10 / 9, w: 1000, h: 900, label: '10:9', where: 'Section « Nos réalisations »', display: '≈ 300 × 270 px' },
+      services: { ratio: 10 / 11, w: 1000, h: 1100, label: '10:11 (portrait)', where: 'Panneau de la section « Services »', display: '≈ 560 × 616 px' },
+      collections: { ratio: 16 / 10, w: 1600, h: 1000, label: '16:10', where: 'Vignette de collection', display: '≈ 320 × 200 px' },
+      hero: { ratio: 3 / 2, w: 2400, h: 1600, label: '3:2 (paysage)', where: 'Image d\'accueil plein écran', display: '≈ 1440 × 960 px et plus' },
+    };
+    const specHtml = sp => sp ? `<p class="spec">Format conseillé : <b>${sp.label}</b> · ${sp.where} : affichée en <b>${sp.display}</b> · fichier enregistré en <b>${sp.w} × ${sp.h} px</b></p>` : '';
+    const imgSrc = u => !u ? '' : /^(https?:|data:|blob:)/.test(u) ? u : '../' + String(u).replace(/^\/+/, '');
+
+    /* ══════════════════════════════════════════════
+       Éditeur d'image : recadrer, zoomer, pivoter, régler, filtres, texte
+       openEditor({ source: File|url, spec }) → Promise<File|null>
+    ══════════════════════════════════════════════ */
+    const CAN_FILTER = (() => { try { return 'filter' in document.createElement('canvas').getContext('2d'); } catch (e) { return false; } })();
+    const FILTERS = [
+      { id: 'none', label: 'Original', css: '' },
+      { id: 'vivid', label: 'Vif', css: 'saturate(1.35) contrast(1.08)' },
+      { id: 'warm', label: 'Chaud', css: 'sepia(.25) saturate(1.2) hue-rotate(-8deg)' },
+      { id: 'cool', label: 'Froid', css: 'saturate(.9) hue-rotate(12deg) brightness(1.04)' },
+      { id: 'bw', label: 'N&B', css: 'grayscale(1) contrast(1.1)' },
+      { id: 'soft', label: 'Doux', css: 'brightness(1.08) contrast(.92) saturate(.9)' },
+    ];
+    function loadImg(source) {
+      return new Promise((res, rej) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => res(img);
+        img.onerror = () => rej(new Error('Impossible d\'ouvrir cette image.'));
+        img.src = source instanceof Blob ? URL.createObjectURL(source) : imgSrc(source) + (/^https?:/.test(source) ? (source.includes('?') ? '&' : '?') + 'ed=' + Date.now() : '');
+      });
+    }
+    async function openEditor({ source, spec }) {
+      let img;
+      try { img = await loadImg(source); } catch (e) { toast(esc(e.message), 'bad'); return null; }
+      const iw = img.naturalWidth, ih = img.naturalHeight;
+      const RATIOS = [
+        { id: 'rec', label: `Conseillé ${spec.label.split(' ')[0]}`, r: spec.ratio },
+        { id: 'orig', label: 'Original', r: iw / ih },
+        { id: '1', label: '1:1', r: 1 },
+        { id: '4:5', label: '4:5', r: 4 / 5 },
+        { id: '9:16', label: 'Story 9:16', r: 9 / 16 },
+        { id: '16:9', label: '16:9', r: 16 / 9 },
+      ];
+      const st = { ratioId: 'rec', ratio: spec.ratio, rot: 0, flip: false, zoom: 1, px: 0, py: 0, bri: 100, con: 100, sat: 100, filter: 'none', tool: 'crop',
+        text: { value: '', color: '#ffffff', size: 8, x: .5, y: .82 } };
+      const el = document.createElement('div');
+      el.className = 'ed';
+      el.innerHTML = `
+        <div class="ed-top"><button class="ed-round" data-cancel aria-label="Annuler"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button><b>Modifier l'image</b><button class="ed-round ed-ok" data-ok aria-label="Valider"><svg class="i" viewBox="0 0 24 24" style="stroke-width:2"><path d="M20 6 9 17l-5-5"/></svg></button></div>
+        <div class="ed-stage-wrap"><div class="ed-stage" id="edStage"><canvas id="edCanvas"></canvas><div class="ed-grid"></div></div></div>
+        <div class="ed-info" id="edInfo"></div>
+        <div class="ed-panel" id="edPanel"></div>
+        <div class="ed-tabs">
+          <button class="ed-tab on" data-tool="crop"><svg class="i" viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14M18 22V8a2 2 0 0 0-2-2H2"/></svg>Recadrer</button>
+          ${CAN_FILTER ? `<button class="ed-tab" data-tool="adjust"><svg class="i" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>Réglages</button>
+          <button class="ed-tab" data-tool="filter"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="9" r="6"/><circle cx="15" cy="15" r="6"/></svg>Filtres</button>` : ''}
+          <button class="ed-tab" data-tool="text"><svg class="i" viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>Texte</button>
+        </div>`;
+      document.body.appendChild(el);
+      const stage = el.querySelector('#edStage'), cv = el.querySelector('#edCanvas'), ctx = cv.getContext('2d');
+      let W = 0, H = 0;
+
+      const filterCss = () => {
+        const f = FILTERS.find(x => x.id === st.filter).css;
+        return `brightness(${st.bri}%) contrast(${st.con}%) saturate(${st.sat}%) ${f}`.trim();
+      };
+      const dims = () => { const r90 = st.rot % 180 !== 0; return { rw: r90 ? ih : iw, rh: r90 ? iw : ih }; };
+      const baseScale = (w, h) => { const { rw, rh } = dims(); return Math.max(w / rw, h / rh); };
+      function clampPan() {
+        const { rw, rh } = dims(); const s = baseScale(W, H) * st.zoom;
+        const mx = Math.max(0, (rw * s - W) / 2 / W), my = Math.max(0, (rh * s - H) / 2 / H);
+        st.px = Math.min(mx, Math.max(-mx, st.px)); st.py = Math.min(my, Math.max(-my, st.py));
+      }
+      function paint(c, w, h) {
+        c.save();
+        c.fillStyle = '#fff'; c.fillRect(0, 0, w, h);
+        if (CAN_FILTER) c.filter = filterCss();
+        c.translate(w / 2 + st.px * w, h / 2 + st.py * h);
+        c.rotate(st.rot * Math.PI / 180);
+        if (st.flip) c.scale(-1, 1);
+        const s = baseScale(w, h) * st.zoom;
+        c.drawImage(img, -iw * s / 2, -ih * s / 2, iw * s, ih * s);
+        c.restore();
+        if (st.text.value.trim()) {
+          const fs = st.text.size / 100 * w;
+          c.save();
+          c.font = `600 ${fs}px "Bricolage Grotesque", system-ui, sans-serif`;
+          c.textAlign = 'center'; c.textBaseline = 'middle';
+          c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = fs * .25; c.shadowOffsetY = fs * .05;
+          c.fillStyle = st.text.color;
+          st.text.value.split('\n').forEach((line, i, arr) => c.fillText(line, st.text.x * w, st.text.y * h + (i - (arr.length - 1) / 2) * fs * 1.15));
+          c.restore();
+        }
+      }
+      function layout() {
+        const wrap = el.querySelector('.ed-stage-wrap');
+        const maxW = Math.min(wrap.clientWidth - 32, 900), maxH = wrap.clientHeight - 16;
+        W = maxW; H = W / st.ratio;
+        if (H > maxH) { H = maxH; W = H * st.ratio; }
+        W = Math.round(W); H = Math.round(H);
+        stage.style.width = W + 'px'; stage.style.height = H + 'px';
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        cv.width = W * dpr; cv.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        clampPan(); draw();
+      }
+      const exportSize = () => {
+        if (st.ratioId === 'rec') return { w: spec.w, h: spec.h };
+        const long = Math.max(spec.w, spec.h);
+        return st.ratio >= 1 ? { w: long, h: Math.round(long / st.ratio) } : { w: Math.round(long * st.ratio), h: long };
+      };
+      function info() {
+        const s = baseScale(W, H) * st.zoom, keptW = Math.round(W / s), keptH = Math.round(H / s), ex = exportSize();
+        const low = keptW < ex.w * .6;
+        el.querySelector('#edInfo').innerHTML = `<span>Votre image : <b>${iw} × ${ih} px</b></span><span>Zone gardée : <b>${keptW} × ${keptH} px</b></span><span>Enregistrée en : <b>${ex.w} × ${ex.h} px</b></span><span>Sur le site : <b>${spec.display}</b></span>${low ? '<span class="warn">Image un peu petite pour ce zoom : elle peut paraître floue.</span>' : ''}`;
+      }
+      function draw() { ctx.clearRect(0, 0, W, H); paint(ctx, W, H); info(); }
+
+      /* Panneaux d'outils */
+      function panel() {
+        const p = el.querySelector('#edPanel');
+        if (st.tool === 'crop') {
+          p.innerHTML = `<div class="ed-row">${RATIOS.map(r => `<button class="ed-chip ${st.ratioId === r.id ? 'on' : ''}" data-ratio="${r.id}">${r.label}</button>`).join('')}</div>
+            <div class="ed-row"><button class="ed-chip" data-act="rot">↺ Pivoter</button><button class="ed-chip" data-act="flip">⇋ Miroir</button><button class="ed-chip" data-act="reset">Réinitialiser</button></div>
+            <label class="ed-slider"><span>Zoom</span><input type="range" min="1" max="4" step="0.01" value="${st.zoom}" data-k="zoom" /><output>${Math.round(st.zoom * 100)}%</output></label>`;
+        } else if (st.tool === 'adjust') {
+          p.innerHTML = [['bri', 'Luminosité'], ['con', 'Contraste'], ['sat', 'Saturation']].map(([k, l]) => `<label class="ed-slider"><span>${l}</span><input type="range" min="40" max="160" value="${st[k]}" data-k="${k}" /><output>${st[k] - 100 > 0 ? '+' : ''}${st[k] - 100}</output></label>`).join('');
+        } else if (st.tool === 'filter') {
+          p.innerHTML = `<div class="ed-row">${FILTERS.map(f => `<button class="ed-chip ${st.filter === f.id ? 'on' : ''}" data-filter="${f.id}">${f.label}</button>`).join('')}</div>`;
+        } else {
+          p.innerHTML = `<div class="ed-row"><input class="ed-text-input" id="edText" placeholder="Ajouter un texte…" maxlength="60" value="${esc(st.text.value)}" /></div>
+            <div class="ed-row">${['#ffffff', '#141a2e', '#ff6a00', '#0a1b4d', '#ffd23f', '#22c55e'].map(c => `<button class="ed-sw ${st.text.color === c ? 'on' : ''}" data-color="${c}" style="background:${c}" aria-label="Couleur"></button>`).join('')}</div>
+            <label class="ed-slider"><span>Taille</span><input type="range" min="4" max="18" step="0.5" value="${st.text.size}" data-k="tsize" /><output>${st.text.size}</output></label>`;
+          const t = p.querySelector('#edText');
+          t.oninput = () => { st.text.value = t.value; draw(); };
+          setTimeout(() => t.focus(), 50);
+        }
+        p.querySelectorAll('[data-ratio]').forEach(b => b.onclick = () => { const r = RATIOS.find(x => x.id === b.dataset.ratio); st.ratioId = r.id; st.ratio = r.r; st.px = st.py = 0; layout(); panel(); });
+        p.querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
+          const a = b.dataset.act;
+          if (a === 'rot') { st.rot = (st.rot + 270) % 360; st.px = st.py = 0; }
+          if (a === 'flip') st.flip = !st.flip;
+          if (a === 'reset') Object.assign(st, { rot: 0, flip: false, zoom: 1, px: 0, py: 0, bri: 100, con: 100, sat: 100, filter: 'none' });
+          clampPan(); draw(); panel();
+        });
+        p.querySelectorAll('input[type=range]').forEach(r => r.oninput = () => {
+          const k = r.dataset.k, v = Number(r.value);
+          if (k === 'zoom') { st.zoom = v; clampPan(); r.nextElementSibling.textContent = Math.round(v * 100) + '%'; }
+          else if (k === 'tsize') { st.text.size = v; r.nextElementSibling.textContent = v; }
+          else { st[k] = v; r.nextElementSibling.textContent = (v - 100 > 0 ? '+' : '') + (v - 100); }
+          draw();
+        });
+        p.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => { st.filter = b.dataset.filter; draw(); panel(); });
+        p.querySelectorAll('[data-color]').forEach(b => b.onclick = () => { st.text.color = b.dataset.color; draw(); panel(); });
+        // la hauteur du panneau change selon l'outil : on recalcule la zone de l'image
+        const ph = p.offsetHeight; if (ph !== panel.h) { panel.h = ph; requestAnimationFrame(layout); }
+      }
+      el.querySelectorAll('[data-tool]').forEach(b => b.onclick = () => {
+        st.tool = b.dataset.tool;
+        el.querySelectorAll('[data-tool]').forEach(x => x.classList.toggle('on', x === b));
+        panel();
+      });
+
+      /* Glisser pour déplacer, pincer / molette pour zoomer, glisser le texte */
+      const ptrs = new Map(); let pinch0 = 0, zoom0 = 1, dragText = false;
+      const nearText = (x, y) => st.text.value.trim() && Math.abs(x / W - st.text.x) < .3 && Math.abs(y / H - st.text.y) < st.text.size / 100 * W / H * 1.2;
+      stage.addEventListener('pointerdown', e => {
+        stage.setPointerCapture(e.pointerId);
+        const r = stage.getBoundingClientRect();
+        ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        dragText = ptrs.size === 1 && nearText(e.clientX - r.left, e.clientY - r.top);
+        if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); zoom0 = st.zoom; }
+        stage.classList.add('dragging');
+      });
+      stage.addEventListener('pointermove', e => {
+        if (!ptrs.has(e.pointerId)) return;
+        const prev = ptrs.get(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (ptrs.size === 2) {
+          const [a, b] = [...ptrs.values()];
+          st.zoom = Math.min(4, Math.max(1, zoom0 * Math.hypot(a.x - b.x, a.y - b.y) / pinch0));
+        } else if (dragText) {
+          st.text.x = Math.min(.95, Math.max(.05, st.text.x + (e.clientX - prev.x) / W));
+          st.text.y = Math.min(.95, Math.max(.05, st.text.y + (e.clientY - prev.y) / H));
+        } else {
+          st.px += (e.clientX - prev.x) / W; st.py += (e.clientY - prev.y) / H;
+        }
+        clampPan(); draw();
+      });
+      const up = e => { ptrs.delete(e.pointerId); if (!ptrs.size) { stage.classList.remove('dragging'); if (st.tool === 'crop') panel(); } };
+      stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+      stage.addEventListener('wheel', e => { e.preventDefault(); st.zoom = Math.min(4, Math.max(1, st.zoom * (1 - e.deltaY * .0015))); clampPan(); draw(); if (st.tool === 'crop') panel(); }, { passive: false });
+      window.addEventListener('resize', layout);
+
+      panel(); layout();
+
+      return new Promise(resolve => {
+        const done = val => { window.removeEventListener('resize', layout); el.remove(); resolve(val); };
+        el.querySelector('[data-cancel]').onclick = () => done(null);
+        el.querySelector('[data-ok]').onclick = async () => {
+          const { w, h } = exportSize();
+          const out = document.createElement('canvas'); out.width = w; out.height = h;
+          const saved = { W, H }; W = w; H = h;
+          try {
+            paint(out.getContext('2d'), w, h);
+            W = saved.W; H = saved.H;
+            const blob = await new Promise((r, j) => { try { out.toBlob(r, 'image/webp', .9); } catch (e) { j(e); } });
+            if (!blob) throw new Error('Export impossible');
+            const type = blob.type || 'image/webp';
+            done(new File([blob], 'image.' + (type.split('/')[1] || 'webp'), { type }));
+          } catch (e) {
+            W = saved.W; H = saved.H;
+            toast('Cette image ne peut pas être modifiée (accès refusé). Choisissez le fichier depuis votre appareil.', 'bad');
+          }
+        };
+        document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape' && document.body.contains(el)) { document.removeEventListener('keydown', esc); done(null); } });
+      });
+    }
+
+    /* Formulaire générique (produit, collection, service, réalisation) */
+    function openForm({ title, fields, values = {}, folder, onSave, after, spec }) {
+      spec = spec || SPECS[folder];
       let imageUrl = values.image_url || null, pending = null;
       const fh = f => {
         const v = values[f.name], id = 'f_' + f.name, req = f.required ? ' <em>*</em>' : '';
@@ -845,17 +1109,21 @@
           <div class="card-h"><h2>${esc(title)}</h2><button class="icon-btn" data-x aria-label="Fermer"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
           <form id="mf" novalidate>
             ${rows.join('')}
-            <div class="field"><span>Image</span><div class="upl"><div class="pv" id="pv">${imageUrl ? `<img src="${esc(imageUrl)}" alt="" />` : 'Aucune image'}</div>
+            <div class="field"><span>Image</span><div class="upl"><div class="pv" id="pv" style="aspect-ratio:${spec ? spec.ratio : 4 / 3};height:auto">${imageUrl ? `<img src="${esc(imgSrc(imageUrl))}" alt="" />` : 'Aucune image'}</div>
               <div style="display:grid;gap:8px"><label class="btn btn-outline btn-sm" style="cursor:pointer">Choisir une image<input type="file" accept="image/*" id="mfFile" hidden /></label>
-              <button type="button" class="btn btn-danger btn-sm" id="mfNo" ${imageUrl ? '' : 'hidden'}>Retirer l'image</button></div></div></div>
+              <button type="button" class="btn btn-outline btn-sm" id="mfEdit" ${imageUrl ? '' : 'hidden'}>Modifier l'image</button>
+              <button type="button" class="btn btn-danger btn-sm" id="mfNo" ${imageUrl ? '' : 'hidden'}>Retirer l'image</button></div></div>${specHtml(spec)}</div>
             <div class="err" id="mfErr"></div>
             <div class="m-acts"><button type="button" class="btn btn-outline" data-x>Annuler</button><button type="submit" class="btn btn-primary" id="mfSave">Enregistrer</button></div>
           </form></div></div>`;
       const close = () => { $('#layer').innerHTML = ''; if (after) after(); };
       document.querySelectorAll('#layer [data-x]').forEach(b => b.onclick = close);
       $('#modal').addEventListener('mousedown', e => { if (e.target.id === 'modal') close(); });
-      $('#mfFile').onchange = e => { pending = e.target.files[0] || null; if (pending) { $('#pv').innerHTML = `<img src="${URL.createObjectURL(pending)}" alt="" />`; $('#mfNo').hidden = false; } };
-      $('#mfNo').onclick = () => { pending = null; imageUrl = null; $('#pv').textContent = 'Aucune image'; $('#mfNo').hidden = true; };
+      const showPending = () => { $('#pv').innerHTML = `<img src="${URL.createObjectURL(pending)}" alt="" />`; $('#mfNo').hidden = false; $('#mfEdit').hidden = false; };
+      const edit = async src => { const f = await openEditor({ source: src, spec: spec || SPECS.products }); if (f) { pending = f; pending.edited = true; showPending(); } };
+      $('#mfFile').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) edit(f); };
+      $('#mfEdit').onclick = () => edit(pending || imageUrl);
+      $('#mfNo').onclick = () => { pending = null; imageUrl = null; $('#pv').textContent = 'Aucune image'; $('#mfNo').hidden = true; $('#mfEdit').hidden = true; };
       $('#mf').onsubmit = async e => {
         e.preventDefault();
         const data = {};
@@ -872,7 +1140,7 @@
         $('#mfSave').disabled = true; $('#mfErr').textContent = '';
         try {
           const old = values.image_url || null;
-          if (pending) imageUrl = await uploadImage(pending, folder);
+          if (pending) imageUrl = await uploadImage(pending, folder, pending.edited);
           data.image_url = imageUrl;
           await onSave(data);
           if (old && old !== imageUrl) removeImage(old).catch(() => { });
@@ -927,7 +1195,7 @@
         <div class="filters"><button class="chip ${S.pFilter === 'all' ? 'on' : ''}" data-f="all">Tous<small>${S.products.length}</small></button>
           ${S.collections.map(c => `<button class="chip ${S.pFilter === c.id ? 'on' : ''}" data-f="${c.id}">${esc(c.name)}<small>${S.products.filter(p => p.collection_id === c.id).length}</small></button>`).join('')}</div>
         ${list.length ? `<section class="card"><div class="tbl-wrap"><table class="tbl"><thead><tr><th></th><th>Produit</th><th>Collection</th><th>Prix</th><th>Visible</th><th></th></tr></thead><tbody>
-          ${list.map(p => `<tr><td style="width:72px"><div class="thumb">${p.image_url ? `<img src="${esc(p.image_url)}" alt="" loading="lazy" />` : ''}</div></td>
+          ${list.map(p => `<tr><td style="width:72px"><div class="thumb">${p.image_url ? `<img src="${esc(imgSrc(p.image_url))}" alt="" loading="lazy" />` : ''}</div></td>
             <td><span class="strong">${esc(p.name)}</span><div class="sub">${esc(p.material || '')}</div></td>
             <td>${esc(cname(p.collection_id) || '—')}</td>
             <td class="num">${p.price != null ? 'dès ' + money(p.price) : '<span class="muted">Sur devis</span>'}</td>
@@ -960,7 +1228,7 @@
     }
     function vCollections() {
       setMain(page('Collections', 'Regroupez vos produits par univers (pièces techniques, déco…).', `<button class="btn btn-primary" id="addC">${ico('plus')}Nouvelle collection</button>`) + (S.collections.length ? `<div class="tiles">${S.collections.map(c => `
-        <article class="tile"><div class="img">${c.image_url ? `<img src="${esc(c.image_url)}" alt="" loading="lazy" />` : ico('layers')}</div>
+        <article class="tile"><div class="img">${c.image_url ? `<img src="${esc(imgSrc(c.image_url))}" alt="" loading="lazy" />` : ico('layers')}</div>
           <div class="b"><b>${esc(c.name)}</b><p>${S.products.filter(p => p.collection_id === c.id).length} produit(s)${c.active ? '' : ' · masquée'}</p></div>
           <div class="f"><button class="btn btn-outline btn-sm" data-edit="${c.id}">Modifier</button><button class="btn btn-danger btn-sm" data-del="${c.id}">Supprimer</button></div></article>`).join('')}</div>`
         : `<div class="empty"><b>Aucune collection</b><p>Créez une collection pour organiser le catalogue.</p></div>`));
@@ -989,7 +1257,7 @@
       setMain(page('Services', 'Affichés dans la section « Services » et proposés dans le formulaire de demande.', `<button class="btn btn-primary" id="addS">${ico('plus')}Nouveau service</button>`) + `
         <p class="note">L'image d'un service remplace l'animation de l'imprimante 3D quand le visiteur le sélectionne sur le site.</p>
         ${S.services.length ? `<section class="card"><div class="tbl-wrap"><table class="tbl"><thead><tr><th></th><th>Service</th><th>Étiquettes</th><th>Visible</th><th></th></tr></thead><tbody>
-          ${S.services.map(s => `<tr><td style="width:72px"><div class="thumb">${s.image_url ? `<img src="${esc(s.image_url)}" alt="" />` : ''}</div></td>
+          ${S.services.map(s => `<tr><td style="width:72px"><div class="thumb">${s.image_url ? `<img src="${esc(imgSrc(s.image_url))}" alt="" />` : ''}</div></td>
             <td><span class="strong">${esc(s.name)}</span><div class="sub" style="max-width:420px">${esc(s.description || '')}</div></td>
             <td class="sub">${esc((s.tags || []).join(' · ')) || '—'}</td>
             <td><button class="switch ${s.active ? 'on' : ''}" data-tog="${s.id}" aria-label="Visible"></button></td>
@@ -1002,21 +1270,53 @@
     }
 
     /* ══════════════════════════════════════════════
+       Réalisations (section « Nos réalisations »)
+    ══════════════════════════════════════════════ */
+    function showcaseForm(r = {}) {
+      openForm({
+        title: r.id ? 'Modifier la réalisation' : 'Nouvelle réalisation', folder: 'showcase', values: r,
+        fields: [
+          { name: 'title', label: 'Titre', required: true, ph: 'Ex. : Vase spirale' },
+          { name: 'description', label: 'Description (affichée sous l\'image)', type: 'textarea', ph: 'Matériau, taille, usage…' },
+          { name: 'position', label: 'Ordre d\'affichage', type: 'number', ph: '0' },
+          { name: 'active', label: 'Visible sur le site', type: 'check' },
+        ],
+        onSave: d => save('zy3d_showcase', r.id, d),
+      });
+    }
+    function vShowcase() {
+      const L = S.showcase || [];
+      setMain(page('Réalisations', 'Les images de la section « Nos réalisations », avec leur description.', `<button class="btn btn-primary" id="addR">${ico('plus')}Ajouter une réalisation</button>`) + `
+        <p class="note">Format conseillé : <b>10:9</b> · affichées en ≈ 300 × 270 px sur ordinateur (2 par ligne sur mobile). L'éditeur recadre automatiquement au bon format ; vous pouvez zoomer, pivoter, régler la lumière, appliquer un filtre ou ajouter un texte.</p>
+        ${L.length ? `<div class="tiles">${L.map(r => `
+          <article class="tile"><div class="img" style="aspect-ratio:10/9">${r.image_url ? `<img src="${esc(imgSrc(r.image_url))}" alt="" loading="lazy" />` : ico('img')}</div>
+            <div class="b"><b>${esc(r.title)}</b><p>${esc(r.description || '')}</p>${r.active ? '' : '<p style="color:#b3261e;margin-top:4px">Masquée sur le site</p>'}</div>
+            <div class="f"><button class="btn btn-outline btn-sm" data-edit="${r.id}">Modifier</button><button class="switch ${r.active ? 'on' : ''}" data-tog="${r.id}" aria-label="Visible" style="margin:auto 0 auto auto"></button><button class="btn btn-danger btn-sm" data-del="${r.id}">Supprimer</button></div></article>`).join('')}</div>`
+          : `<div class="empty"><b>Aucune réalisation</b><p>Sans réalisation, la section est masquée sur le site.</p></div>`}`);
+      $('#addR').onclick = () => showcaseForm();
+      document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => showcaseForm(L.find(x => x.id === b.dataset.edit)));
+      document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { const r = L.find(x => x.id === b.dataset.del); del('zy3d_showcase', r, r.title); });
+      document.querySelectorAll('[data-tog]').forEach(b => b.onclick = () => toggleActive('zy3d_showcase', L.find(x => x.id === b.dataset.tog)));
+    }
+
+    /* ══════════════════════════════════════════════
        Images du site
     ══════════════════════════════════════════════ */
     function vImages() {
       setMain(page('Images du site', 'Remplacez les visuels de la page d\'accueil. Sans image, le visuel d\'origine est conservé.') + `<div class="tiles">${MEDIA_SLOTS.map(s => {
         const url = S.media[s.key];
         return `<article class="tile"><div class="img contain">${url ? `<img src="${esc(url)}" alt="" loading="lazy" />` : 'Visuel par défaut'}</div>
-          <div class="b"><b style="font-size:16px">${s.label}</b><p>${s.hint || '&nbsp;'}</p></div>
+          <div class="b"><b style="font-size:16px">${s.label}</b><p>${s.hint || '&nbsp;'}</p>${specHtml(SPECS[s.key])}</div>
           <div class="f"><label class="btn btn-outline btn-sm" style="cursor:pointer">${url ? 'Remplacer' : 'Ajouter une image'}<input type="file" accept="image/*" hidden data-up="${s.key}" /></label>${url ? `<button class="btn btn-danger btn-sm" data-reset="${s.key}">Par défaut</button>` : ''}</div></article>`;
       }).join('')}</div>`);
       document.querySelectorAll('[data-up]').forEach(inp => inp.onchange = async () => {
-        const file = inp.files[0]; if (!file) return;
+        const picked = inp.files[0]; inp.value = ''; if (!picked) return;
         const key = inp.dataset.up;
+        const file = await openEditor({ source: picked, spec: SPECS[key] || SPECS.hero });
+        if (!file) return;
         inp.closest('.tile').querySelector('.img').innerHTML = 'Envoi…';
         try {
-          const url = await uploadImage(file, 'site'), old = S.media[key];
+          const url = await uploadImage(file, 'site', true), old = S.media[key];
           const { error } = await sb.from('zy3d_media').upsert({ key, url, updated_at: new Date().toISOString() });
           if (error) throw error;
           S.media[key] = url; removeImage(old).catch(() => { }); toast('Image mise à jour');

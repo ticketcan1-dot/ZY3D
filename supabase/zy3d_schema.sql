@@ -190,6 +190,33 @@ select * from (values
 where not exists (select 1 from public.zy3d_collections);
 
 -- ---------------------------------------------------------------------
+--  RÉALISATIONS (section « Nos réalisations » de la page d'accueil)
+-- ---------------------------------------------------------------------
+create table if not exists public.zy3d_showcase (
+  id uuid primary key default gen_random_uuid(),
+  title text not null check (char_length(title) between 1 and 120),
+  description text check (description is null or char_length(description) <= 600),
+  image_url text,
+  position int not null default 0,
+  active boolean not null default true,
+  created_at timestamptz not null default now()
+);
+alter table public.zy3d_showcase enable row level security;
+drop policy if exists zy3d_showcase_public_read on public.zy3d_showcase;
+create policy zy3d_showcase_public_read on public.zy3d_showcase for select to anon, authenticated using (active);
+drop policy if exists zy3d_showcase_admin_all on public.zy3d_showcase;
+create policy zy3d_showcase_admin_all on public.zy3d_showcase for all to authenticated using ((select public.zy3d_is_admin())) with check ((select public.zy3d_is_admin()));
+
+insert into public.zy3d_showcase (title, description, image_url, position)
+select * from (values
+  ('Sphère ajourée', 'Structure Voronoï imprimée en PLA, 12 cm. Pièce décorative légère et résistante.', 'images/realisations/1.webp', 1),
+  ('Vase spirale', 'Vase torsadé imprimé en une seule paroi continue, finition mate.', 'images/realisations/2.webp', 2),
+  ('Cube lattice', 'Étude de structure alvéolée : rigidité maximale pour un poids minimal.', 'images/realisations/3.webp', 3),
+  ('Support mécanique', 'Pièce technique sur mesure en PETG, perçages prêts au montage.', 'images/realisations/4.webp', 4)
+) as v(title, description, image_url, position)
+where not exists (select 1 from public.zy3d_showcase);
+
+-- ---------------------------------------------------------------------
 --  COMPTE ADMIN ZY3D
 --  1) Authentication → Users → « Add user » → « Create new user »
 --     (e-mail zy3d@gmail.com + mot de passe, cochez « Auto Confirm User »)

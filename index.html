@@ -500,6 +500,40 @@
     .proc-meta { margin-top: 16px; font-family: var(--font-mono); font-size: 11.5px; color: var(--orange); letter-spacing: .05em; }
 
     /* ─────────────────────────────────────────────
+       NOS RÉALISATIONS (galerie gérée depuis /admin)
+    ───────────────────────────────────────────── */
+    #realisations { position: relative; overflow: hidden; background: #fff; }
+    .real-wave { position: absolute; left: 0; right: 0; top: 0; height: 180px; pointer-events: none; }
+    .real-wave svg { width: 100%; height: 100%; display: block; }
+    .real-head { text-align: center; position: relative; margin-bottom: clamp(40px, 5vw, 64px); }
+    .real-head .sec-label { justify-content: center; }
+    .real-head .sec-label::before { display: none; }
+    .real-head h2 { font-family: var(--font-head); font-weight: 700; font-size: clamp(38px, 5vw, 64px); letter-spacing: -0.03em; line-height: 1.05; color: var(--navy); }
+    .real-head p { font-size: clamp(17px, 1.6vw, 22px); color: var(--gray); margin-top: 10px; }
+    .real-head .bar { width: 64px; height: 4px; border-radius: 4px; background: var(--orange); margin: 22px auto 0; transform-origin: center; }
+    .real-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; position: relative; }
+    .real-card { display: flex; flex-direction: column; gap: 16px; text-align: left; cursor: zoom-in; }
+    .real-img {
+      aspect-ratio: 10 / 9; border-radius: 26px; overflow: hidden; position: relative;
+      background: linear-gradient(160deg, #fde6d2, #fbd5b6);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 24px 50px -32px rgba(232, 78, 10, .55);
+      transition: transform .6s var(--ease), box-shadow .6s;
+    }
+    .real-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+    .real-card:hover .real-img { transform: translateY(-6px); box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 34px 60px -30px rgba(232, 78, 10, .7); }
+    .real-card:hover .real-img img { transform: scale(1.06); }
+    .real-card h3 { font-family: var(--font-head); font-size: 20px; font-weight: 600; color: var(--navy); letter-spacing: -0.01em; }
+    .real-card p { font-size: 14.5px; color: var(--gray); margin-top: -10px; }
+    .real-card.in { animation: prodIn .7s var(--ease-out) both; }
+    .lightbox { position: fixed; inset: 0; z-index: 1000; background: rgba(6, 16, 47, .86); display: grid; place-items: center; padding: 20px; animation: lbIn .3s ease-out; }
+    @keyframes lbIn { from { opacity: 0; } }
+    .lightbox figure { max-width: min(880px, 100%); display: grid; gap: 14px; color: #fff; }
+    .lightbox img { width: 100%; max-height: 72vh; object-fit: contain; border-radius: 20px; background: #fbd9bd; }
+    .lightbox figcaption b { font-family: var(--font-head); font-size: 22px; display: block; }
+    .lightbox figcaption span { color: rgba(255, 255, 255, .7); }
+    .lightbox button { position: absolute; top: 18px; right: 18px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .3); color: #fff; font-size: 18px; }
+
+    /* ─────────────────────────────────────────────
        CATALOGUE — « Ce que nous imprimons » (géré depuis /admin)
     ───────────────────────────────────────────── */
     #apps { background: var(--navy-deep); color: #fff; overflow: hidden; }
@@ -642,6 +676,7 @@
       .svc-visual { position: relative; top: 0; max-width: 560px; width: 100%; margin-inline: auto; order: -1; aspect-ratio: 4 / 3.6; }
       .faq-side { position: static; }
       .cat-grid { grid-template-columns: repeat(3, 1fr); }
+      .real-grid { grid-template-columns: repeat(2, 1fr); gap: 28px 20px; }
       .proc-grid { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
       .proc-line { display: none; }
       .footer-grid { grid-template-columns: 1fr 1fr; }
@@ -684,6 +719,12 @@
       .proc-dot { width: 52px; height: 52px; margin: 0; font-size: 13px; }
       .proc-card { height: auto; padding: 22px 20px; }
       .cat-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .real-grid { gap: 22px 12px; }
+      .real-img { border-radius: 18px; }
+      .real-card { gap: 10px; }
+      .real-card h3 { font-size: 16px; }
+      .real-card p { font-size: 13px; margin-top: -6px; }
+      .real-wave { height: 110px; }
       .prod-body { padding: 12px 12px 14px; }
       .prod-body h3 { font-size: 16px; }
       .prod-body p { display: none; }
@@ -743,7 +784,8 @@
         <ul class="nav-center">
           <li><a href="#services">Services</a></li>
           <li><a href="#process">Processus</a></li>
-          <li class="js-cat-link" hidden><a href="#apps">Réalisations</a></li>
+          <li><a href="#realisations">Réalisations</a></li>
+          <li class="js-cat-link" hidden><a href="#apps">Catalogue</a></li>
           <li><a href="#faq">FAQ</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -768,9 +810,10 @@
     <button class="mob-close" id="mobClose" aria-label="Fermer le menu">✕</button>
     <a class="mlink" href="#services"><small>01</small>Services</a>
     <a class="mlink" href="#process"><small>02</small>Processus</a>
-    <a class="mlink js-cat-link" href="#apps" hidden><small>↳</small>Réalisations</a>
-    <a class="mlink" href="#faq"><small>03</small>FAQ</a>
-    <a class="mlink" href="#contact"><small>04</small>Contact</a>
+    <a class="mlink" href="#realisations"><small>03</small>Réalisations</a>
+    <a class="mlink js-cat-link" href="#apps" hidden><small>↳</small>Catalogue</a>
+    <a class="mlink" href="#faq"><small>04</small>FAQ</a>
+    <a class="mlink" href="#contact"><small>05</small>Contact</a>
     <div class="mob-foot">Une idée à imprimer ?<br /><a href="#contact" class="js-mail">Écrivez-nous →</a></div>
   </div>
 
@@ -1092,13 +1135,57 @@
 
 
   <!-- ══════════════════════════════════════
+       NOS RÉALISATIONS
+  ══════════════════════════════════════ -->
+  <section id="realisations" class="section-pad">
+    <div class="real-wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 180" preserveAspectRatio="none">
+        <defs><linearGradient id="rw" x1="0" x2="1"><stop offset="0" stop-color="#fbd6b8" /><stop offset=".5" stop-color="#fff3ea" /><stop offset="1" stop-color="#fbd6b8" /></linearGradient></defs>
+        <path d="M0 0H1440V150C1320 70 1180 40 1010 60 820 82 700 0 520 18 340 36 180 120 0 100Z" fill="url(#rw)" opacity=".8" />
+        <path d="M980 120C1120 80 1260 50 1440 20" stroke="#ffb27a" stroke-width="2" fill="none" opacity=".6" />
+      </svg>
+    </div>
+    <div class="wrap">
+      <div class="real-head">
+        <div class="sec-label">03 · Réalisations</div>
+        <h2>Nos réalisations</h2>
+        <p>Des projets qui prennent forme</p>
+        <div class="bar"></div>
+      </div>
+      <div class="real-grid" id="realGrid">
+        <figure class="real-card" tabindex="0">
+          <div class="real-img"><img src="images/realisations/1.webp" alt="Sphère ajourée" loading="lazy" width="688" height="612" /></div>
+          <h3>Sphère ajourée</h3>
+          <p>Structure Voronoï imprimée en PLA, 12 cm. Pièce décorative légère et résistante.</p>
+        </figure>
+        <figure class="real-card" tabindex="0">
+          <div class="real-img"><img src="images/realisations/2.webp" alt="Vase spirale" loading="lazy" width="688" height="612" /></div>
+          <h3>Vase spirale</h3>
+          <p>Vase torsadé imprimé en une seule paroi continue, finition mate.</p>
+        </figure>
+        <figure class="real-card" tabindex="0">
+          <div class="real-img"><img src="images/realisations/3.webp" alt="Cube lattice" loading="lazy" width="688" height="612" /></div>
+          <h3>Cube lattice</h3>
+          <p>Étude de structure alvéolée : rigidité maximale pour un poids minimal.</p>
+        </figure>
+        <figure class="real-card" tabindex="0">
+          <div class="real-img"><img src="images/realisations/4.webp" alt="Support mécanique" loading="lazy" width="688" height="612" /></div>
+          <h3>Support mécanique</h3>
+          <p>Pièce technique sur mesure en PETG, perçages prêts au montage.</p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
        APPLICATIONS
   ══════════════════════════════════════ -->
   <section id="apps" class="section-pad" hidden>
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <div class="sec-label">03 · Réalisations</div>
+          <div class="sec-label">04 · Catalogue</div>
           <h2 class="sec-title">Ce que nous<br /><em>imprimons</em></h2>
         </div>
         <p class="sec-sub">Des pièces déjà conçues et testées dans notre atelier. Choisissez un modèle, on l'imprime pour vous — ou on l'adapte à vos dimensions.</p>
@@ -1119,7 +1206,7 @@
     <div class="wrap">
       <div class="faq-layout">
         <div class="faq-side">
-          <div class="sec-label">04 · FAQ</div>
+          <div class="sec-label">05 · FAQ</div>
           <h2 class="sec-title">Questions<br /><em>fréquentes</em></h2>
           <p class="sec-sub">Vous ne trouvez pas votre réponse ? Écrivez-nous, on répond rapidement.</p>
           <a href="#contact" class="btn-ghost magnetic" style="margin-top:30px"><span>Poser une question</span></a>
@@ -1162,7 +1249,7 @@
     <div class="wrap">
       <div class="contact-layout">
         <div>
-          <div class="sec-label">05 · Contact</div>
+          <div class="sec-label">06 · Contact</div>
           <h2 class="sec-title">Parlons de<br /><em>votre projet</em></h2>
           <p class="sec-sub">Décrivez votre idée, joignez un lien vers votre fichier, et recevez un devis personnalisé sous 24 h.</p>
 
@@ -1254,7 +1341,8 @@
           <h4>Navigation</h4>
           <ul>
             <li><a href="#process">Processus</a></li>
-            <li><a href="#apps" class="js-cat-link" hidden>Réalisations</a></li>
+            <li><a href="#realisations">Réalisations</a></li>
+            <li><a href="#apps" class="js-cat-link" hidden>Catalogue</a></li>
             <li><a href="#faq">FAQ</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
@@ -1626,17 +1714,51 @@
     function applyMedia(media) {
       if (media.hero) document.querySelector('#heroMedia img').src = media.hero;
     }
+    function renderShowcase(list) {
+      const sec = document.getElementById('realisations');
+      sec.hidden = !list.length;
+      document.querySelectorAll('a[href="#realisations"]').forEach(a => (a.closest('li') || a).hidden = !list.length);
+      if (!list.length) return;
+      $('realGrid').innerHTML = list.map((r, i) => `
+        <figure class="real-card in" tabindex="0" style="animation-delay:${i * 80}ms">
+          <div class="real-img">${r.image_url ? `<img src="${escHtml(r.image_url)}" alt="${escHtml(r.title)}" loading="lazy" />` : ''}</div>
+          <h3>${escHtml(r.title)}</h3>
+          ${r.description ? `<p>${escHtml(r.description)}</p>` : ''}
+        </figure>`).join('');
+      bindLightbox();
+      if (HAS_GSAP) ScrollTrigger.refresh();
+    }
+    function bindLightbox() {
+      document.querySelectorAll('.real-card').forEach(card => {
+        const open = () => {
+          const img = card.querySelector('img'); if (!img) return;
+          const lb = document.createElement('div');
+          lb.className = 'lightbox'; lb.setAttribute('role', 'dialog');
+          lb.innerHTML = `<button aria-label="Fermer">✕</button><figure><img src="${img.src}" alt="" /><figcaption><b>${escHtml(card.querySelector('h3').textContent)}</b><span>${escHtml((card.querySelector('p') || {}).textContent || '')}</span></figcaption></figure>`;
+          const close = () => { lb.remove(); lenis && lenis.start(); document.removeEventListener('keydown', onKey); };
+          const onKey = e => { if (e.key === 'Escape') close(); };
+          lb.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'BUTTON') close(); });
+          document.addEventListener('keydown', onKey);
+          document.body.appendChild(lb); lenis && lenis.stop();
+        };
+        card.onclick = open;
+        card.onkeydown = e => { if (e.key === 'Enter') open(); };
+      });
+    }
+    bindLightbox();
     async function loadContent() {
       const C = window.ZY3D_CONFIG;
       if (!window.supabase || !C) return;
       const db = window.supabase.createClient(C.supabaseUrl, C.supabaseKey, { auth: { persistSession: false } });
       window.zy3dDb = db;
-      const [sv, pr, co, me] = await Promise.all([
+      const [sv, pr, co, me, rs] = await Promise.all([
         db.from('zy3d_services').select('id,name,description,tags,image_url').order('position').order('created_at'),
         db.from('zy3d_products').select('id,collection_id,name,description,material,price,image_url').order('position').order('created_at'),
         db.from('zy3d_collections').select('id,name').order('position').order('created_at'),
         db.from('zy3d_media').select('key,url'),
+        db.from('zy3d_showcase').select('id,title,description,image_url').order('position').order('created_at'),
       ]);
+      if (rs.data) renderShowcase(rs.data);
       const services = sv.data || [], products = pr.data || [];
       if (services.length) renderServices(services);
       fillChoices(services.length ? services : [], products);
@@ -1770,6 +1892,8 @@
       // Process : ligne + étapes
       const procItems = gsap.utils.toArray('.proc-item');
       gsap.fromTo('#procFill', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.proc-track', start: 'top 75%', end: 'bottom 60%', scrub: .6 } });
+      gsap.from('.real-head > :not(.bar)', { scrollTrigger: { trigger: '.real-head', start: 'top 85%' }, opacity: 0, y: 30, duration: .9, stagger: .1, ease: 'power3.out' });
+      gsap.from('.real-head .bar', { scrollTrigger: { trigger: '.real-head', start: 'top 85%' }, scaleX: 0, duration: 1, delay: .4, ease: 'power3.out' });
       procItems.forEach((item, i) => {
         gsap.from(item, { scrollTrigger: { trigger: item, start: 'top 88%' }, opacity: 0, y: 50, duration: .9, delay: (i % 4) * .08, ease: 'power3.out' });
         ScrollTrigger.create({ trigger: item, start: 'top 70%', onEnter: () => item.classList.add('on'), onLeaveBack: () => item.classList.remove('on') });
