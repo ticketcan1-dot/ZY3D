@@ -14,7 +14,10 @@ Site one-page moderne, animé et responsive pour **ZY3D**, atelier d'impression 
 
 ## Espace admin — `/admin`
 Accessible en ajoutant `/admin` à l'adresse du site (ex. `https://…/ZY3D/admin`).
-- **Commandes** : toutes les demandes du formulaire (nom, téléphone, service ou pièce, description, quantité, lien fichier, estimation). Statuts, note interne, appel / WhatsApp / e-mail en un clic.
+- **Tableau de bord** : revenus du mois (avec évolution), demandes, clients, graphique 30 jours, statuts, dernières demandes, pièces les plus demandées.
+- **Commandes** : toutes les demandes du formulaire, page détail (statut, prix convenu, date de livraison, note interne, appel / WhatsApp / e-mail).
+- **Calendrier** : livraisons par jour, alertes « à livrer dans les 48 h ».
+- **Clients** et **Notifications** : alerte en temps réel avec son et notification du navigateur à chaque nouvelle demande.
 - **Produits** et **Collections** : le catalogue « Ce que nous imprimons » (la section n'apparaît que s'il y a au moins un produit).
 - **Services** : la liste affichée sur le site et proposée dans le formulaire ; une image de service remplace l'animation de l'imprimante.
 - **Images** : remplacer le visuel du hero, de l'estimateur et des matériaux.

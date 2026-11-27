@@ -1,5 +1,7 @@
 # Base de données ZY3D (Supabase partagé)
 
+Installation : exécutez `zy3d_schema.sql` dans **Supabase → SQL Editor** (ré-exécutable sans risque), puis renseignez l'URL et la clé publique du projet dans `assets/config.js`.
+
 ZY3D utilise le même projet Supabase que les autres projets, **sans toucher à leurs tables**.
 Tout ce qui appartient à ZY3D est préfixé `zy3d_` :
 

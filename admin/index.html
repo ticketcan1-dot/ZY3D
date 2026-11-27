@@ -5,358 +5,452 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>ZY3D — Atelier</title>
+  <meta name="theme-color" content="#0a1b4d" />
+  <title>Administration · ZY3D</title>
   <link rel="icon" type="image/png" href="../images/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
   <script src="../assets/config.js"></script>
   <style>
     :root {
-      --paper: #f2f0ea;
-      --paper-2: #e9e6dd;
-      --card: #fbfaf7;
-      --ink: #15171d;
-      --ink-2: #3b3f4a;
-      --mute: #7b7f89;
-      --rule: #d8d4c9;
-      --rule-2: #c7c2b5;
+      --navy-950: #06102f;
+      --navy-900: #0a1b4d;
+      --navy-800: #13286a;
+      --navy-600: #2b47a0;
       --orange: #ff6a00;
-      --orange-ink: #c24f00;
-      --navy: #0a1b4d;
-      --ok: #1f7a44;
-      --warn: #a86400;
-      --bad: #b3261e;
-      --sans: 'IBM Plex Sans', system-ui, sans-serif;
-      --mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --orange-700: #c94f00;
+      --orange-300: #ffb27a;
+      --orange-100: #ffe7d4;
+      --orange-50: #fff5ec;
+      --ivoire: #f7f5f1;
+      --sable: #e7e1d8;
+      --champagne: #f1ece4;
+      --encre: #141a2e;
+      --taupe: #7a7468;
+      --head: 'Bricolage Grotesque', system-ui, sans-serif;
+      --body: 'Inter', system-ui, sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; }
-    body { background: var(--paper); color: var(--ink); font: 14px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+    html, body { min-height: 100%; }
+    body { background: var(--ivoire); color: var(--encre); font: 14px/1.5 var(--body); -webkit-font-smoothing: antialiased; }
     button, input, select, textarea { font: inherit; color: inherit; }
     button { cursor: pointer; background: none; border: none; }
-    a { color: inherit; }
+    a { color: inherit; text-decoration: none; }
     img { display: block; max-width: 100%; }
-    .mono { font-family: var(--mono); }
+    svg.i { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
     [hidden] { display: none !important; }
+    .num { font-variant-numeric: tabular-nums; }
+    .muted { color: var(--taupe); }
 
-    /* ── Login ───────────────────────────── */
-    .login {
-      min-height: 100%; display: grid; grid-template-columns: 1fr 1fr;
-    }
-    .login-art {
-      background: var(--ink); color: #e9e6dd; padding: 48px; display: flex; flex-direction: column; justify-content: space-between;
-      background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
-      background-size: 32px 32px;
-    }
-    .login-art img { height: 34px; width: auto; }
-    .login-art h1 { font-size: 40px; line-height: 1.05; font-weight: 600; letter-spacing: -0.02em; max-width: 420px; }
-    .login-art h1 span { color: var(--orange); }
-    .login-art .meta { font-family: var(--mono); font-size: 12px; color: #8d909a; display: grid; gap: 4px; }
-    .login-form-wrap { display: grid; place-items: center; padding: 32px 20px; }
-    .login-form { width: min(380px, 100%); display: grid; gap: 18px; }
-    .login-form h2 { font-size: 22px; font-weight: 600; }
-    .login-form p.sub { color: var(--mute); margin-top: -10px; }
+    /* ── Login ──────────────────────────────── */
+    .login { min-height: 100svh; display: grid; grid-template-columns: 1.1fr 1fr; }
+    .login-art { background: var(--navy-900); color: #fff; padding: 48px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+    .login-art::after { content: ''; position: absolute; right: -120px; bottom: -120px; width: 420px; height: 420px; border: 1px solid rgba(255,255,255,.08); transform: rotate(45deg); }
+    .login-art img { height: 40px; width: auto; }
+    .login-art h1 { font-family: var(--head); font-weight: 500; font-size: 44px; line-height: 1.05; letter-spacing: -0.02em; max-width: 460px; }
+    .login-art h1 em { font-style: normal; color: var(--orange-300); }
+    .login-art p { color: rgba(255,255,255,.6); font-size: 13px; }
+    .login-side { display: grid; place-items: center; padding: 32px 20px; }
+    .login-card { width: min(380px, 100%); display: grid; gap: 16px; }
+    .login-card h2 { font-family: var(--head); font-size: 30px; font-weight: 500; color: var(--navy-900); }
+    .login-card .sub { color: var(--taupe); margin-top: -8px; }
 
-    /* ── Controls ───────────────────────── */
+    /* ── Controls ───────────────────────────── */
     .field { display: grid; gap: 6px; }
-    .field > span { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
-    .field > span em { color: var(--orange-ink); font-style: normal; }
-    .input, .select, .textarea {
-      width: 100%; background: var(--card); border: 1px solid var(--rule-2); border-radius: 3px;
-      padding: 10px 12px; font-size: 15px; outline: none; transition: border-color .15s, box-shadow .15s;
-    }
-    .textarea { min-height: 96px; resize: vertical; }
-    .input:focus, .select:focus, .textarea:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(21,23,29,.08); }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap;
-      padding: 9px 14px; border-radius: 3px; border: 1px solid var(--ink); background: var(--ink); color: #fff; font-weight: 500;
-      transition: background .15s, color .15s, border-color .15s;
-    }
-    .btn:hover { background: #000; }
-    .btn.orange { background: var(--orange); border-color: var(--orange); color: #fff; }
-    .btn.orange:hover { background: var(--orange-ink); border-color: var(--orange-ink); }
-    .btn.line { background: transparent; color: var(--ink); border-color: var(--rule-2); }
-    .btn.line:hover { border-color: var(--ink); }
-    .btn.danger { background: transparent; color: var(--bad); border-color: #e3b9b5; }
-    .btn.danger:hover { background: var(--bad); color: #fff; border-color: var(--bad); }
-    .btn.sm { padding: 6px 10px; font-size: 13px; }
+    .field > span { font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--taupe); }
+    .field > span em { font-style: normal; color: var(--orange); }
+    .input, .select, .textarea { width: 100%; min-height: 44px; background: #fff; border: 1px solid var(--sable); border-radius: 6px; padding: 10px 12px; font-size: 15px; outline: none; transition: border-color .2s, box-shadow .2s; }
+    .textarea { min-height: 100px; resize: vertical; }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--navy-600); box-shadow: 0 0 0 3px rgba(43,71,160,.12); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 6px; font-weight: 500; white-space: nowrap; transition: background .2s, color .2s, border-color .2s; border: 1px solid transparent; }
+    .btn-primary { background: var(--navy-900); color: #fff; }
+    .btn-primary:hover { background: var(--navy-800); }
+    .btn-accent { background: var(--orange); color: #fff; }
+    .btn-accent:hover { background: var(--orange-700); }
+    .btn-outline { border-color: var(--sable); background: #fff; color: var(--encre); }
+    .btn-outline:hover { border-color: var(--navy-900); }
+    .btn-danger { border-color: #f1cfcb; color: #b3261e; background: #fff; }
+    .btn-danger:hover { background: #b3261e; color: #fff; border-color: #b3261e; }
+    .btn-sm { min-height: 36px; padding: 0 12px; font-size: 13px; }
     .btn[disabled] { opacity: .5; pointer-events: none; }
-    .err { color: var(--bad); font-size: 13px; min-height: 18px; }
+    .link { color: var(--orange-700); font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+    .link:hover { text-decoration: underline; }
+    .err { color: #b3261e; font-size: 13px; min-height: 18px; }
+    .switch { position: relative; width: 40px; height: 22px; border-radius: 22px; background: var(--sable); transition: background .2s; flex-shrink: 0; }
+    .switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.2); transition: transform .2s; }
+    .switch.on { background: #1f8a4c; }
+    .switch.on::after { transform: translateX(18px); }
 
-    /* ── App layout ─────────────────────── */
-    .app { display: grid; grid-template-columns: 232px 1fr; min-height: 100%; }
-    .side { background: var(--ink); color: #c9c7c0; display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; }
-    .side-top { padding: 22px 20px 18px; border-bottom: 1px solid #2a2d35; }
-    .side-top img { height: 26px; width: auto; }
-    .side-top small { display: block; font-family: var(--mono); font-size: 10.5px; color: #7d808a; margin-top: 10px; letter-spacing: .08em; }
-    .nav { display: grid; padding: 12px 10px; gap: 2px; }
-    .nav button {
-      display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 10px; text-align: left;
-      padding: 9px 10px; border-radius: 3px; color: #c9c7c0; font-weight: 500;
-    }
-    .nav button .k { font-family: var(--mono); font-size: 10.5px; color: #6b6e78; }
-    .nav button:hover { background: #1f222a; color: #fff; }
-    .nav button.on { background: #262a33; color: #fff; box-shadow: inset 2px 0 0 var(--orange); }
-    .nav .count { font-family: var(--mono); font-size: 11px; background: var(--orange); color: #fff; padding: 1px 7px; border-radius: 2px; }
-    .side-foot { margin-top: auto; padding: 16px 20px; border-top: 1px solid #2a2d35; font-size: 12.5px; display: grid; gap: 10px; }
-    .side-foot .who { font-family: var(--mono); font-size: 11.5px; color: #8d909a; word-break: break-all; }
-    .side-foot a, .side-foot button { color: #c9c7c0; text-align: left; font-size: 13px; }
-    .side-foot a:hover, .side-foot button:hover { color: var(--orange); }
+    /* ── Shell ──────────────────────────────── */
+    .side { position: fixed; inset: 0 auto 0 0; width: 256px; background: var(--navy-900); color: #fff; z-index: 30; display: flex; flex-direction: column; }
+    .side-brand { display: flex; align-items: center; gap: 12px; padding: 24px 20px; }
+    .side-brand img { height: 30px; width: auto; }
+    .side-brand small { display: block; font-size: 10px; letter-spacing: .25em; text-transform: uppercase; color: var(--orange-300); margin-top: 4px; }
+    .side nav { flex: 1; overflow-y: auto; padding: 8px 12px; }
+    .side nav a { position: relative; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 6px; font-size: 13px; color: rgba(255,255,255,.7); transition: background .2s, color .2s; }
+    .side nav a:hover { background: rgba(255,255,255,.06); color: #fff; }
+    .side nav a.on { background: rgba(255,106,0,.16); color: #fff; }
+    .side nav a.on::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 2px; border-radius: 2px; background: var(--orange); }
+    .side nav a span.t { flex: 1; }
+    .badge { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 20px; background: var(--orange); color: #fff; font-size: 10px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+    .side-foot { border-top: 1px solid rgba(255,255,255,.1); padding: 14px 12px; display: grid; gap: 2px; }
+    .side-foot a, .side-foot button { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 6px; font-size: 13px; color: rgba(255,255,255,.7); text-align: left; width: 100%; }
+    .side-foot a:hover, .side-foot button:hover { background: rgba(255,255,255,.06); color: #fff; }
+    .side-foot p { font-size: 11px; color: rgba(255,255,255,.4); padding: 6px 12px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .shell { padding-left: 256px; min-height: 100svh; }
+    .top { position: sticky; top: 0; z-index: 20; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 32px; background: #fff; border-bottom: 1px solid var(--sable); }
+    .top-left { display: flex; align-items: center; gap: 8px; }
+    .hello { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--taupe); }
+    .hello b { color: var(--navy-900); font-weight: 500; }
+    .icon-btn { position: relative; width: 44px; height: 44px; border-radius: 6px; display: grid; place-items: center; color: var(--navy-900); transition: background .2s; }
+    .icon-btn:hover { background: var(--champagne); }
+    .icon-btn .dot { position: absolute; top: 6px; right: 6px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 18px; background: var(--orange); color: #fff; font-size: 10px; font-weight: 600; display: grid; place-items: center; box-shadow: 0 0 0 2px #fff; }
+    #menuBtn { display: none; }
+    main { padding: 40px 32px 80px; max-width: 1400px; }
 
-    .main { min-width: 0; }
-    .bar {
-      position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--rule);
-      display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 32px;
-    }
-    .bar h1 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
-    .bar h1 small { font-family: var(--mono); font-size: 12px; color: var(--mute); font-weight: 400; margin-left: 10px; }
-    .bar-actions { display: flex; gap: 8px; align-items: center; }
-    .page { padding: 24px 32px 80px; }
+    /* ── Page parts ─────────────────────────── */
+    .ph { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
+    .ph h1 { font-family: var(--head); font-weight: 500; font-size: 38px; line-height: 1.1; letter-spacing: -0.02em; color: var(--navy-900); }
+    .ph p { color: var(--taupe); margin-top: 4px; }
+    .ph .acts { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 12px; letter-spacing: .15em; text-transform: uppercase; color: var(--taupe); margin-bottom: 8px; }
+    .back:hover { color: var(--navy-900); }
+    .card { background: #fff; border: 1px solid var(--sable); border-radius: 10px; }
+    .card-h { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--sable); }
+    .card-h h2 { font-family: var(--head); font-weight: 500; font-size: 20px; color: var(--navy-900); }
+    .card-b { padding: 20px; }
+    .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .grid3 { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; margin-top: 24px; }
+    .stack { display: grid; gap: 24px; align-content: start; }
+    .stat { border: 1px solid var(--sable); background: #fff; border-radius: 10px; padding: 20px; }
+    .stat.hl { background: var(--navy-900); border-color: var(--navy-900); color: #fff; }
+    .stat-top { display: flex; justify-content: space-between; gap: 12px; }
+    .stat-top p { font-size: 11px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--taupe); }
+    .stat.hl .stat-top p { color: var(--orange-300); }
+    .stat-ic { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--champagne); color: var(--orange-700); }
+    .stat.hl .stat-ic { background: rgba(255,255,255,.1); color: var(--orange-300); }
+    .stat-v { font-family: var(--head); font-size: 32px; font-weight: 500; line-height: 1; margin-top: 14px; color: var(--navy-900); }
+    .stat.hl .stat-v { color: #fff; }
+    .stat-hint { margin-top: 12px; font-size: 12px; color: var(--taupe); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .stat.hl .stat-hint { color: rgba(255,255,255,.7); }
+    .delta { display: inline-flex; align-items: center; gap: 4px; font-weight: 500; }
+    .delta svg.i { width: 14px; height: 14px; }
+    .delta.up { color: #1f8a4c; } .stat.hl .delta.up { color: #6ee7a8; }
+    .delta.down { color: #b3261e; } .stat.hl .delta.down { color: #ffb4ab; }
+    .banner { margin-top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 20px; border-radius: 10px; font-size: 14px; border: 1px solid; transition: background .2s; }
+    .banner span { display: flex; align-items: center; gap: 12px; }
+    .banner.dark { background: var(--navy-900); border-color: var(--navy-900); color: #fff; }
+    .banner.dark:hover { background: var(--navy-800); }
+    .banner.warm { background: var(--orange-50); border-color: var(--orange-300); color: var(--orange-700); }
+    .banner.warm:hover { background: var(--orange-100); }
+    .bars { list-style: none; display: grid; gap: 16px; }
+    .bars .row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+    .bars .track { height: 8px; border-radius: 8px; background: var(--champagne); overflow: hidden; }
+    .bars .fill { height: 100%; border-radius: 8px; background: var(--navy-600); }
+    .chart { width: 100%; height: 220px; display: block; }
+    .chart .bar { fill: var(--navy-900); transition: fill .2s; }
+    .chart .bar:hover { fill: var(--orange); }
+    .chart .bar.rev { fill: var(--orange); opacity: .85; }
+    .chart text { font-size: 10px; fill: var(--taupe); font-family: var(--body); }
+    .legend { display: flex; gap: 16px; font-size: 12px; color: var(--taupe); margin-top: 10px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
 
-    /* ── Stat strip ─────────────────────── */
-    .strip { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--rule); background: var(--card); margin-bottom: 20px; }
-    .strip div { padding: 14px 18px; }
-    .strip div + div { border-left: 1px solid var(--rule); }
-    .strip b { display: block; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; }
-    .strip span { font-family: var(--mono); font-size: 11px; color: var(--mute); text-transform: uppercase; letter-spacing: .06em; }
+    /* ── Tables ─────────────────────────────── */
+    .tbl-wrap { overflow-x: auto; }
+    table.tbl { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; min-width: 620px; }
+    .tbl th { background: var(--ivoire); font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--taupe); padding: 12px 20px; }
+    .tbl td { padding: 12px 20px; border-top: 1px solid var(--sable); vertical-align: middle; }
+    .tbl tr.click { cursor: pointer; }
+    .tbl tr.click:hover td { background: var(--ivoire); }
+    .tbl .strong { font-weight: 500; color: var(--navy-900); }
+    .tbl .sub { font-size: 12px; color: var(--taupe); }
+    .tbl .thumb { width: 48px; height: 48px; border-radius: 6px; background: var(--champagne); overflow: hidden; }
+    .tbl .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .unread-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); margin-right: 8px; vertical-align: 1px; }
+    .status { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 500; white-space: nowrap; }
+    .status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .s-nouveau { background: var(--orange-50); color: var(--orange-700); }
+    .s-en_cours { background: #eaf0ff; color: #1d4ed8; }
+    .s-pret { background: #f3ecff; color: #6d28d9; }
+    .s-livre { background: #e8f6ee; color: #1f7a44; }
+    .s-annule { background: #f1efec; color: #6b665d; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+    .chip { min-height: 36px; padding: 0 14px; border-radius: 20px; border: 1px solid var(--sable); background: #fff; font-size: 13px; color: var(--encre); }
+    .chip.on { background: var(--navy-900); border-color: var(--navy-900); color: #fff; }
+    .chip small { opacity: .6; margin-left: 4px; }
+    .filters .input { max-width: 280px; margin-left: auto; min-height: 40px; }
+    .empty { border: 1px dashed var(--sable); border-radius: 10px; background: #fff; padding: 64px 24px; text-align: center; }
+    .empty b { display: block; font-family: var(--head); font-weight: 500; font-size: 24px; color: var(--navy-900); }
+    .empty p { color: var(--taupe); max-width: 420px; margin: 8px auto 0; }
+    .empty .btn { margin-top: 20px; }
 
-    /* ── Filters ────────────────────────── */
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
-    .tab { padding: 6px 11px; border: 1px solid var(--rule-2); border-radius: 2px; font-size: 13px; background: transparent; }
-    .tab.on { background: var(--ink); color: #fff; border-color: var(--ink); }
-    .tab .n { font-family: var(--mono); font-size: 11px; opacity: .65; margin-left: 4px; }
-    .filters .input { max-width: 260px; padding: 7px 10px; font-size: 14px; margin-left: auto; }
+    /* ── Detail ─────────────────────────────── */
+    .dl { display: grid; gap: 14px; }
+    .dl div { display: grid; gap: 2px; }
+    .dl dt { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--taupe); }
+    .dl dd { font-size: 14px; }
+    .msg { white-space: pre-wrap; line-height: 1.6; font-size: 14px; word-break: break-word; }
+    .contact a { display: flex; align-items: center; gap: 12px; min-height: 40px; color: var(--encre); word-break: break-all; }
+    .contact a:hover { color: var(--orange-700); }
+    .contact a svg.i { color: var(--orange); }
+    .item-row { display: flex; gap: 16px; align-items: center; }
+    .item-row .thumb { width: 72px; height: 72px; border-radius: 8px; background: var(--champagne); overflow: hidden; flex-shrink: 0; display: grid; place-items: center; color: var(--taupe); }
+    .item-row .thumb img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* ── Orders table ───────────────────── */
-    .table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--rule); }
-    .table th { text-align: left; font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); padding: 10px 14px; border-bottom: 1px solid var(--rule); background: var(--paper-2); }
-    .table td { padding: 12px 14px; border-bottom: 1px solid #e7e3d9; vertical-align: top; }
-    .table tr.row { cursor: pointer; }
-    .table tr.row:hover td { background: #f6f4ee; }
-    .table tr.row.unread td:first-child { box-shadow: inset 3px 0 0 var(--orange); }
-    .table .no { font-family: var(--mono); color: var(--mute); white-space: nowrap; }
-    .table .who b { display: block; font-weight: 600; }
-    .table .who span { font-family: var(--mono); font-size: 12.5px; color: var(--ink-2); }
-    .table .item { max-width: 340px; }
-    .table .item b { font-weight: 500; }
-    .table .item p { color: var(--mute); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 340px; }
-    .table .date { font-family: var(--mono); font-size: 12px; color: var(--ink-2); white-space: nowrap; }
-    .pill { display: inline-block; font-family: var(--mono); font-size: 11px; padding: 2px 8px; border-radius: 2px; border: 1px solid; white-space: nowrap; text-transform: uppercase; letter-spacing: .04em; }
-    .st-nouveau { color: var(--orange-ink); border-color: #f3c49f; background: #fff3e8; }
-    .st-en_cours { color: #1d4ed8; border-color: #bcccf3; background: #eef2fd; }
-    .st-pret { color: var(--warn); border-color: #ecd3a6; background: #fdf6e8; }
-    .st-livre { color: var(--ok); border-color: #b8dcc6; background: #edf7f1; }
-    .st-annule { color: var(--mute); border-color: var(--rule-2); background: var(--paper-2); }
-    .empty { border: 1px dashed var(--rule-2); padding: 48px 20px; text-align: center; color: var(--mute); background: var(--card); }
-    .empty b { display: block; color: var(--ink); font-size: 16px; margin-bottom: 4px; }
+    /* ── Calendar ───────────────────────────── */
+    .cal-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .cal-head h2 { text-transform: capitalize; }
+    .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .cal .wd { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--taupe); text-align: center; padding: 6px 0; }
+    .cal button.d { min-height: 76px; border: 1px solid var(--sable); border-radius: 6px; background: #fff; padding: 6px 8px; text-align: left; display: flex; flex-direction: column; justify-content: space-between; transition: border-color .2s; }
+    .cal button.d:hover { border-color: var(--navy-600); }
+    .cal button.d.today { border-color: var(--orange); }
+    .cal button.d.sel { background: var(--navy-900); border-color: var(--navy-900); color: #fff; }
+    .cal button.d .n { font-size: 13px; font-weight: 500; }
+    .cal button.d .c { align-self: flex-end; font-size: 11px; font-weight: 600; background: var(--orange); color: #fff; border-radius: 10px; padding: 1px 7px; }
+    .cal .pad { min-height: 76px; }
+    .soon { background: var(--navy-900); color: #fff; border-radius: 10px; padding: 20px 24px; margin-bottom: 24px; }
+    .soon h2 { font-family: var(--head); font-weight: 500; font-size: 22px; display: flex; align-items: center; gap: 12px; }
+    .soon ul { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+    .soon li a { display: block; border: 1px solid rgba(255,255,255,.15); border-radius: 8px; padding: 12px 14px; transition: background .2s; }
+    .soon li a:hover { background: rgba(255,255,255,.06); }
+    .soon li small { color: var(--orange-300); font-size: 12px; }
+    .late { background: #ffb4ab; color: #5c0d07; font-size: 11px; font-weight: 600; border-radius: 4px; padding: 1px 6px; margin-left: 6px; }
+    .mini { list-style: none; }
+    .mini li + li { border-top: 1px solid var(--sable); }
+    .mini a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; }
+    .mini a:hover b { color: var(--orange-700); }
 
-    /* ── Drawer ─────────────────────────── */
-    .scrim { position: fixed; inset: 0; background: rgba(21,23,29,.35); z-index: 40; }
-    .drawer {
-      position: fixed; top: 0; right: 0; bottom: 0; width: min(520px, 100%); background: var(--card); z-index: 41;
-      border-left: 1px solid var(--rule-2); display: flex; flex-direction: column; animation: slide .22s ease-out;
-    }
-    @keyframes slide { from { transform: translateX(24px); opacity: 0; } }
-    .drawer-head { display: flex; justify-content: space-between; align-items: flex-start; padding: 20px 24px; border-bottom: 1px solid var(--rule); gap: 12px; }
-    .drawer-head h3 { font-size: 18px; font-weight: 600; }
-    .drawer-head .mono { color: var(--mute); font-size: 12px; }
-    .x { width: 34px; height: 34px; border: 1px solid var(--rule-2); border-radius: 3px; font-size: 16px; flex-shrink: 0; }
-    .x:hover { border-color: var(--ink); }
-    .drawer-body { padding: 20px 24px; overflow: auto; display: grid; gap: 18px; align-content: start; flex: 1; }
-    .kv { display: grid; grid-template-columns: 120px 1fr; border-top: 1px solid var(--rule); }
-    .kv > div { padding: 9px 0; border-bottom: 1px solid var(--rule); }
-    .kv > div:nth-child(odd) { font-family: var(--mono); font-size: 11.5px; color: var(--mute); text-transform: uppercase; letter-spacing: .05em; padding-top: 11px; }
-    .kv a { color: var(--navy); }
-    .quote { background: var(--paper); border: 1px solid var(--rule); padding: 14px 16px; white-space: pre-wrap; word-break: break-word; }
-    .contact-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    .drawer-foot { padding: 16px 24px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 10px; }
+    /* ── Cards grid (collections, media) ────── */
+    .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+    .tile { background: #fff; border: 1px solid var(--sable); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+    .tile .img { aspect-ratio: 16 / 10; background: var(--champagne); position: relative; display: grid; place-items: center; color: var(--taupe); font-size: 12px; }
+    .tile .img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .tile .img.contain img { object-fit: contain; }
+    .tile .b { padding: 14px 16px; flex: 1; }
+    .tile .b b { display: block; font-family: var(--head); font-weight: 500; font-size: 18px; color: var(--navy-900); }
+    .tile .b p { font-size: 13px; color: var(--taupe); }
+    .tile .f { display: flex; gap: 8px; padding: 0 16px 16px; }
+    .note { background: var(--orange-50); border: 1px solid var(--orange-100); color: #6b3a12; border-radius: 10px; padding: 14px 18px; margin-bottom: 20px; font-size: 13.5px; }
 
-    /* ── Grids (products etc.) ──────────── */
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
-    .tile { background: var(--card); border: 1px solid var(--rule); display: flex; flex-direction: column; }
-    .tile .ph { aspect-ratio: 4 / 3; background: var(--paper-2); border-bottom: 1px solid var(--rule); position: relative; overflow: hidden; }
-    .tile .ph img { width: 100%; height: 100%; object-fit: cover; }
-    .tile .ph .none { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--mono); font-size: 11px; color: var(--mute);
-      background-image: repeating-linear-gradient(-45deg, transparent 0 9px, rgba(21,23,29,.05) 9px 10px); }
-    .tile .ph .off { position: absolute; top: 8px; left: 8px; }
-    .tile .body { padding: 12px 14px; display: grid; gap: 2px; flex: 1; }
-    .tile .body small { font-family: var(--mono); font-size: 11px; color: var(--mute); text-transform: uppercase; letter-spacing: .05em; }
-    .tile .body b { font-weight: 600; }
-    .tile .body p { color: var(--ink-2); font-size: 13px; }
-    .tile .foot { display: flex; gap: 6px; padding: 10px 14px; border-top: 1px solid var(--rule); }
-    .tile .foot .btn { flex: 1; }
+    /* ── Bell dropdown ──────────────────────── */
+    .bell-wrap { position: relative; }
+    .bell-panel { position: absolute; right: 0; top: calc(100% + 8px); width: min(92vw, 380px); background: #fff; border: 1px solid var(--sable); border-radius: 10px; box-shadow: 0 20px 40px -16px rgba(10,27,77,.25); overflow: hidden; z-index: 40; animation: pop .2s ease-out; }
+    @keyframes pop { from { opacity: 0; transform: translateY(-6px) scale(.98); } }
+    .bell-panel .h { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--sable); }
+    .bell-panel .h b { font-family: var(--head); font-weight: 500; font-size: 18px; color: var(--navy-900); }
+    .bell-panel .h button { font-size: 12px; color: var(--orange-700); }
+    .bell-panel .perm { display: block; width: 100%; text-align: left; padding: 10px 16px; background: var(--orange-50); color: var(--orange-700); font-size: 12px; }
+    .bell-panel ul { list-style: none; max-height: 60vh; overflow-y: auto; }
+    .bell-panel li + li { border-top: 1px solid var(--sable); }
+    .bell-panel li a { display: flex; gap: 12px; padding: 12px 16px; }
+    .bell-panel li a:hover { background: var(--ivoire); }
+    .bell-panel li a.unread { background: var(--orange-50); }
+    .bell-panel li p { font-size: 13px; }
+    .bell-panel li small { color: var(--taupe); font-size: 12px; }
+    .bell-panel .all { display: block; text-align: center; padding: 12px; border-top: 1px solid var(--sable); font-size: 12px; color: var(--orange-700); letter-spacing: .12em; text-transform: uppercase; }
 
-    .list { background: var(--card); border: 1px solid var(--rule); }
-    .li { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: center; padding: 12px 14px; }
-    .li + .li { border-top: 1px solid var(--rule); }
-    .li .thumb { width: 64px; height: 48px; background: var(--paper-2); border: 1px solid var(--rule); overflow: hidden; }
-    .li .thumb img { width: 100%; height: 100%; object-fit: cover; }
-    .li b { font-weight: 600; }
-    .li p { color: var(--mute); font-size: 13px; }
-    .li .acts { display: flex; gap: 6px; }
-
-    /* ── Media slots ────────────────────── */
-    .slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
-    .slot { background: var(--card); border: 1px solid var(--rule); }
-    .slot .ph { aspect-ratio: 16 / 10; background: var(--paper-2); border-bottom: 1px solid var(--rule); display: grid; place-items: center; overflow: hidden; position: relative; }
-    .slot .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-    .slot .ph span { font-family: var(--mono); font-size: 11px; color: var(--mute); }
-    .slot .body { padding: 12px 14px; }
-    .slot .body b { display: block; font-weight: 600; }
-    .slot .body p { font-size: 12.5px; color: var(--mute); }
-    .slot .foot { display: flex; gap: 6px; padding: 0 14px 14px; }
-    .note { font-size: 13px; color: var(--ink-2); background: #fff7ef; border: 1px solid #f1d6bf; padding: 10px 14px; margin-bottom: 16px; }
-
-    /* ── Modal ──────────────────────────── */
-    .modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px; background: rgba(21,23,29,.4); }
-    .modal-card { width: min(560px, 100%); max-height: calc(100vh - 32px); overflow: auto; background: var(--card); border: 1px solid var(--rule-2); border-radius: 3px; }
-    .modal-card form { display: grid; gap: 14px; padding: 20px 22px; }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; border-bottom: 1px solid var(--rule); }
-    .modal-head h3 { font-size: 17px; font-weight: 600; }
+    /* ── Modal & toasts ─────────────────────── */
+    .modal { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; background: rgba(6,16,47,.55); }
+    .modal-card { width: min(580px, 100%); max-height: calc(100svh - 32px); overflow: auto; background: #fff; border-radius: 12px; animation: pop .2s ease-out; }
+    .modal-card .card-h { position: sticky; top: 0; background: #fff; z-index: 1; }
+    .modal-card form { padding: 20px; display: grid; gap: 14px; }
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .upload { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: center; }
-    .upload .pv { width: 96px; height: 72px; background: var(--paper-2); border: 1px solid var(--rule); overflow: hidden; display: grid; place-items: center; font-family: var(--mono); font-size: 10px; color: var(--mute); }
-    .upload .pv img { width: 100%; height: 100%; object-fit: cover; }
-    .upload label.btn { width: fit-content; }
-    .check { display: flex; align-items: center; gap: 8px; font-size: 14px; }
-    .check input { width: 16px; height: 16px; accent-color: var(--ink); }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 4px; }
+    .upl { display: flex; gap: 14px; align-items: center; }
+    .upl .pv { width: 110px; height: 82px; border-radius: 8px; background: var(--champagne); overflow: hidden; display: grid; place-items: center; font-size: 11px; color: var(--taupe); flex-shrink: 0; }
+    .upl .pv img { width: 100%; height: 100%; object-fit: cover; }
+    .check { display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer; }
+    .m-acts { display: flex; justify-content: flex-end; gap: 10px; }
+    .toasts { position: fixed; right: 20px; bottom: 20px; z-index: 70; display: grid; gap: 8px; }
+    .toast { background: var(--navy-900); color: #fff; padding: 12px 16px; border-radius: 8px; font-size: 14px; box-shadow: 0 12px 30px -12px rgba(0,0,0,.4); animation: pop .2s ease-out; max-width: 360px; }
+    .toast.bad { background: #b3261e; }
+    .toast.order { background: #fff; color: var(--encre); border: 1px solid var(--sable); border-left: 4px solid var(--orange); cursor: pointer; }
+    .toast.order b { display: block; color: var(--navy-900); }
+    .loading { padding: 60px; text-align: center; color: var(--taupe); }
+    .scrim { position: fixed; inset: 0; background: rgba(6,16,47,.6); z-index: 29; }
 
-    .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 60; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 3px; font-size: 14px; box-shadow: 0 10px 30px -10px rgba(0,0,0,.4); }
-    .toast.bad { background: var(--bad); }
-    .loading { padding: 40px; text-align: center; color: var(--mute); font-family: var(--mono); font-size: 12px; }
-
-    /* ── Responsive ─────────────────────── */
-    @media (max-width: 900px) {
-      .login { grid-template-columns: 1fr; }
-      .login-art { padding: 28px 22px; gap: 26px; }
-      .login-art h1 { font-size: 30px; }
-      .app { grid-template-columns: 1fr; }
-      .side { position: fixed; top: auto; bottom: 0; left: 0; right: 0; height: auto; z-index: 30; flex-direction: row; border-top: 1px solid #2a2d35; padding-bottom: env(safe-area-inset-bottom); }
-      .side-top, .side-foot { display: none; }
-      .nav { grid-auto-flow: column; grid-auto-columns: 1fr; padding: 6px; width: 100%; }
-      .nav button { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 2px; padding: 6px 2px; font-size: 11px; position: relative; }
-      .nav button .k { display: none; }
-      .nav .count { position: absolute; top: 2px; right: 8px; font-size: 10px; padding: 0 5px; }
-      .nav button.on { box-shadow: inset 0 2px 0 var(--orange); }
-      .bar { padding: 14px 16px; }
-      .bar h1 small { display: none; }
-      .page { padding: 16px 16px 110px; }
-      .strip { grid-template-columns: 1fr 1fr; }
-      .strip div:nth-child(3) { border-left: none; }
-      .strip div:nth-child(n+3) { border-top: 1px solid var(--rule); }
-      .filters .input { max-width: none; width: 100%; margin-left: 0; }
-      .table thead { display: none; }
-      .table, .table tbody, .table tr, .table td { display: block; width: 100%; }
-      .table tr.row { border-bottom: 1px solid var(--rule); padding: 12px 14px; display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; }
-      .table td { padding: 0; border: none; }
-      .table tr.row:hover td { background: none; }
-      .table .no { grid-column: 1; }
-      .table .st { grid-column: 2; grid-row: 1; }
-      .table .who, .table .item, .table .date { grid-column: 1 / -1; }
-      .table .item p { white-space: normal; }
-      .row2 { grid-template-columns: 1fr; }
-      .kv { grid-template-columns: 96px 1fr; }
-      .side-mob-actions { display: flex !important; }
+    /* ── Responsive ─────────────────────────── */
+    @media (max-width: 1100px) {
+      .grid4 { grid-template-columns: 1fr 1fr; }
+      .grid3 { grid-template-columns: 1fr; }
+      .soon ul { grid-template-columns: 1fr 1fr; }
     }
-    .side-mob-actions { display: none; }
+    @media (max-width: 1023px) {
+      .side { transform: translateX(-100%); transition: transform .35s cubic-bezier(.22,1,.36,1); width: 288px; }
+      body.menu-open .side { transform: none; }
+      .shell { padding-left: 0; }
+      #menuBtn { display: grid; }
+      .top { padding: 0 12px; }
+      main { padding: 28px 16px 80px; }
+    }
+    @media (max-width: 640px) {
+      .login { grid-template-columns: 1fr; }
+      .login-art { padding: 28px 22px; gap: 28px; }
+      .login-art h1 { font-size: 32px; }
+      .hello { display: none; }
+      .ph h1 { font-size: 30px; }
+      .grid4 { grid-template-columns: 1fr; }
+      .soon ul { grid-template-columns: 1fr; }
+      .row2 { grid-template-columns: 1fr; }
+      .filters .input { max-width: none; margin-left: 0; width: 100%; }
+      .cal button.d, .cal .pad { min-height: 52px; padding: 4px; }
+      .cal button.d .c { padding: 0 5px; font-size: 10px; }
+      .toasts { left: 16px; right: 16px; }
+      /* listes en cartes sur mobile */
+      table.tbl.cards { min-width: 0; }
+      .tbl.cards thead { display: none; }
+      .tbl.cards, .tbl.cards tbody, .tbl.cards tr, .tbl.cards td { display: block; width: 100%; }
+      .tbl.cards tr { padding: 12px 16px; border-top: 1px solid var(--sable); }
+      .tbl.cards td { border: none; padding: 2px 0; }
+      .tbl.cards td.r { text-align: left !important; }
+    }
   </style>
 </head>
 
 <body>
 
-  <!-- ═════════ LOGIN ═════════ -->
+  <!-- ═════════ CONNEXION ═════════ -->
   <section class="login" id="loginView" hidden>
     <div class="login-art">
       <img src="../images/logo-light.webp" alt="ZY3D" />
-      <h1>Atelier ZY3D<br /><span>file d'impression</span> &amp; catalogue.</h1>
-      <div class="meta">
-        <span>Accès réservé à l'équipe.</span>
-        <a href="../" style="color:#c9c7c0">← Retour au site</a>
-      </div>
+      <h1>Administration<br /><em>ZY3D</em></h1>
+      <p>Demandes, catalogue et contenus du site. <a href="../" style="text-decoration:underline">Retour au site</a></p>
     </div>
-    <div class="login-form-wrap">
-      <form class="login-form" id="loginForm" autocomplete="on">
+    <div class="login-side">
+      <form class="login-card" id="loginForm">
         <h2>Connexion</h2>
-        <p class="sub">Entrez vos identifiants administrateur.</p>
+        <p class="sub">Espace réservé à l'équipe ZY3D.</p>
         <label class="field"><span>E-mail</span><input class="input" type="email" id="lgEmail" autocomplete="username" required /></label>
         <label class="field"><span>Mot de passe</span><input class="input" type="password" id="lgPass" autocomplete="current-password" required /></label>
         <div class="err" id="lgErr"></div>
-        <button class="btn orange" type="submit" id="lgBtn">Se connecter</button>
+        <button class="btn btn-primary" type="submit" id="lgBtn">Se connecter</button>
       </form>
     </div>
   </section>
 
-  <!-- ═════════ APP ═════════ -->
-  <div class="app" id="appView" hidden>
-    <aside class="side">
-      <div class="side-top">
+  <!-- ═════════ APPLICATION ═════════ -->
+  <div id="appView" hidden>
+    <aside class="side" id="side">
+      <div class="side-brand">
         <img src="../images/logo-light.webp" alt="ZY3D" />
-        <small>ATELIER · ADMIN</small>
       </div>
-      <nav class="nav" id="nav">
-        <button data-view="orders" class="on"><span class="k">01</span><span>Commandes</span><span class="count" id="newCount" hidden>0</span></button>
-        <button data-view="products"><span class="k">02</span><span>Produits</span></button>
-        <button data-view="collections"><span class="k">03</span><span>Collections</span></button>
-        <button data-view="services"><span class="k">04</span><span>Services</span></button>
-        <button data-view="media"><span class="k">05</span><span>Images</span></button>
-      </nav>
+      <nav id="nav" aria-label="Administration"></nav>
       <div class="side-foot">
-        <span class="who" id="who"></span>
-        <a href="../" target="_blank" rel="noopener">Voir le site ↗</a>
-        <button id="logout">Se déconnecter</button>
+        <a href="../" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>Voir le site</a>
+        <button id="logout"><svg class="i" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" /></svg>Se déconnecter</button>
+        <p id="who"></p>
       </div>
     </aside>
+    <div class="scrim" id="scrim" hidden></div>
 
-    <main class="main">
-      <header class="bar">
-        <h1 id="viewTitle">Commandes</h1>
-        <div class="bar-actions" id="barActions"></div>
+    <div class="shell">
+      <header class="top">
+        <div class="top-left">
+          <button class="icon-btn" id="menuBtn" aria-label="Ouvrir le menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></svg></button>
+          <p class="hello">Bonjour, <b>ZY3D</b></p>
+        </div>
+        <div class="bell-wrap" id="bellWrap">
+          <button class="icon-btn" id="bellBtn" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0" /></svg><span class="dot" id="bellDot" hidden>0</span></button>
+          <div class="bell-panel" id="bellPanel" hidden></div>
+        </div>
       </header>
-      <div class="page" id="page"><div class="loading">Chargement…</div></div>
-    </main>
+      <main id="main"><div class="loading">Chargement…</div></main>
+    </div>
   </div>
 
   <div id="layer"></div>
+  <div class="toasts" id="toasts"></div>
 
   <script>
-    /* ═══════════════════════════════════════════
-       Supabase
-    ═══════════════════════════════════════════ */
+    /* ══════════════════════════════════════════════
+       Supabase (tables zy3d_*)
+    ══════════════════════════════════════════════ */
     const CFG = window.ZY3D_CONFIG;
     const sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey, { auth: { persistSession: true, storageKey: 'zy3d-admin-auth' } });
     const $ = s => document.querySelector(s);
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const DAY = 86400000;
+
+    /* Icônes (traits fins, style Lucide) */
+    const IC = {
+      dash: '<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
+      cart: '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
+      cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/>',
+      pkg: '<path d="M16.5 9.4 7.55 4.24M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.29 7 12 12l8.71-5M12 22V12"/>',
+      layers: '<path d="m12 2-10 5 10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>',
+      tool: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+      users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+      bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+      img: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>',
+      wallet: '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+      truck: '<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
+      hour: '<path d="M5 22h14M5 2h14M17 22v-4.17a2 2 0 0 0-.59-1.42L12 12l-4.41 4.41A2 2 0 0 0 7 17.83V22M7 2v4.17a2 2 0 0 0 .59 1.42L12 12l4.41-4.41A2 2 0 0 0 17 6.17V2"/>',
+      right: '<path d="M5 12h14M12 5l7 7-7 7"/>',
+      left: '<path d="m12 19-7-7 7-7M19 12H5"/>',
+      up: '<path d="m22 7-8.5 8.5-5-5L2 17M16 7h6v6"/>',
+      down: '<path d="m22 17-8.5-8.5-5 5L2 7M16 17h6v-6"/>',
+      phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+      mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
+      chat: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/>',
+      link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+      plus: '<path d="M12 5v14M5 12h14"/>',
+    };
+    const ico = (n, cls = '') => `<svg class="i ${cls}" viewBox="0 0 24 24">${IC[n]}</svg>`;
 
     const STATUS = {
-      nouveau: 'Nouveau', en_cours: 'En cours', pret: 'Prêt', livre: 'Livré', annule: 'Annulé'
+      nouveau: { label: 'Nouvelle', open: true },
+      en_cours: { label: 'En production', open: true },
+      pret: { label: 'Prête', open: true },
+      livre: { label: 'Livrée', open: false },
+      annule: { label: 'Annulée', open: false },
     };
     const MEDIA_SLOTS = [
-      { key: 'hero', label: 'Image principale (hero)', hint: 'Grande image d\'accueil. Format paysage conseillé.' },
-      { key: 'estimator', label: 'Visuel de l\'estimateur', hint: 'Remplace le cube animé dans « Estimez votre prix ». PNG transparent idéal.' },
-      { key: 'mat_pla', label: 'Matériau — PLA', hint: 'Photo d\'une pièce ou d\'une bobine PLA.' },
-      { key: 'mat_petg', label: 'Matériau — PETG', hint: '' },
-      { key: 'mat_abs', label: 'Matériau — ABS', hint: '' },
-      { key: 'mat_tpu', label: 'Matériau — TPU', hint: '' },
-      { key: 'mat_resin', label: 'Matériau — Résine standard', hint: '' },
-      { key: 'mat_tough', label: 'Matériau — Résine tough', hint: '' },
+      { key: 'hero', label: 'Image d\'accueil (hero)', hint: 'Grande image en haut du site. Format paysage.' },
+      { key: 'estimator', label: 'Visuel de l\'estimateur', hint: 'Remplace le cube animé de « Estimez votre prix ». PNG transparent idéal.' },
+      { key: 'mat_pla', label: 'Matériau · PLA', hint: '' },
+      { key: 'mat_petg', label: 'Matériau · PETG', hint: '' },
+      { key: 'mat_abs', label: 'Matériau · ABS', hint: '' },
+      { key: 'mat_tpu', label: 'Matériau · TPU', hint: '' },
+      { key: 'mat_resin', label: 'Matériau · Résine standard', hint: '' },
+      { key: 'mat_tough', label: 'Matériau · Résine tough', hint: '' },
+    ];
+    const NAV = [
+      { r: 'dashboard', label: 'Tableau de bord', icon: 'dash' },
+      { r: 'commandes', label: 'Commandes', icon: 'cart', badge: () => count('nouveau') },
+      { r: 'calendrier', label: 'Calendrier', icon: 'cal', badge: () => soonDeliveries().length },
+      { r: 'produits', label: 'Produits', icon: 'pkg' },
+      { r: 'collections', label: 'Collections', icon: 'layers' },
+      { r: 'services', label: 'Services', icon: 'tool' },
+      { r: 'images', label: 'Images du site', icon: 'img' },
+      { r: 'clients', label: 'Clients', icon: 'users' },
+      { r: 'notifications', label: 'Notifications', icon: 'bell', badge: () => unread().length },
     ];
 
-    const state = { view: 'orders', orders: [], products: [], collections: [], services: [], media: {}, filter: 'all', q: '', prodFilter: 'all', seen: new Set() };
+    const S = { orders: [], products: [], collections: [], services: [], media: {}, oFilter: 'all', oQuery: '', pFilter: 'all', calMonth: null, calDay: null };
 
-    function toast(msg, bad) {
-      document.querySelectorAll('.toast').forEach(x => x.remove());
-      const t = document.createElement('div');
-      t.className = 'toast' + (bad ? ' bad' : '');
-      t.textContent = msg;
-      document.body.appendChild(t);
-      setTimeout(() => t.remove(), 2600);
-    }
-    function fmtDate(d) {
+    /* ── Utilitaires ─────────────────────────────── */
+    const money = n => Number(n || 0).toLocaleString('fr-FR', { maximumFractionDigits: 2 }) + ' DH';
+    const no = o => '#' + String(o.order_no).padStart(4, '0');
+    const count = st => S.orders.filter(o => o.status === st).length;
+    const unread = () => S.orders.filter(o => !o.seen_at);
+    const todayISO = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+    const isoAdd = (iso, n) => { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+    const daysFrom = iso => Math.round((new Date(iso + 'T12:00:00Z') - new Date(todayISO() + 'T12:00:00Z')) / DAY);
+    const soonDeliveries = () => S.orders.filter(o => o.delivery_date && STATUS[o.status].open && daysFrom(o.delivery_date) <= 2).sort((a, b) => a.delivery_date.localeCompare(b.delivery_date));
+    function fmtDate(d, time) {
       const x = new Date(d);
-      return x.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: '2-digit' }) + ' ' + x.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+      return x.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) + (time ? ' à ' + x.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) : '');
+    }
+    function fmtDay(iso) { return new Date(iso + 'T12:00:00Z').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }); }
+    function timeAgo(d) {
+      const s = (Date.now() - new Date(d)) / 1000;
+      if (s < 60) return 'à l\'instant';
+      if (s < 3600) return `il y a ${Math.floor(s / 60)} min`;
+      if (s < 86400) return `il y a ${Math.floor(s / 3600)} h`;
+      if (s < 86400 * 7) return `il y a ${Math.floor(s / 86400)} j`;
+      return new Date(d).toLocaleDateString('fr-FR');
     }
     function waLink(phone) {
       let p = String(phone).replace(/[^\d+]/g, '');
@@ -364,226 +458,370 @@
       if (p.startsWith('0')) p = '+212' + p.slice(1);
       return 'https://wa.me/' + p.replace('+', '');
     }
+    const statusBadge = st => `<span class="status s-${st}">${STATUS[st].label}</span>`;
+    function toast(msg, kind = '', onClick) {
+      const t = document.createElement('div');
+      t.className = 'toast ' + kind;
+      t.innerHTML = msg;
+      if (onClick) t.onclick = () => { onClick(); t.remove(); };
+      $('#toasts').appendChild(t);
+      setTimeout(() => t.remove(), kind === 'order' ? 7000 : 2800);
+    }
 
-    /* ═══════════════════════════════════════════
-       Auth
-    ═══════════════════════════════════════════ */
+    /* ══════════════════════════════════════════════
+       Authentification
+    ══════════════════════════════════════════════ */
     async function boot() {
       const { data: { session } } = await sb.auth.getSession();
       if (!session) return showLogin();
       const { data: ok, error } = await sb.rpc('zy3d_is_admin');
-      if (error || !ok) {
-        await sb.auth.signOut();
-        return showLogin('Ce compte n\'a pas accès à l\'atelier ZY3D.');
-      }
+      if (error || !ok) { await sb.auth.signOut(); return showLogin('Ce compte n\'a pas accès à l\'administration ZY3D.'); }
       $('#who').textContent = session.user.email;
       $('#loginView').hidden = true;
       $('#appView').hidden = false;
-      try { state.seen = new Set(JSON.parse(localStorage.getItem('zy3d-seen') || '[]')); } catch (e) { }
       await loadAll();
-      go(location.hash.slice(1) || 'orders');
-      setInterval(refreshOrders, 30000);
+      route();
+      listenRealtime();
+      setInterval(async () => { await loadOrders(); refreshChrome(); }, 60000);
     }
     function showLogin(msg) {
-      $('#appView').hidden = true;
-      $('#loginView').hidden = false;
-      $('#lgErr').textContent = msg || '';
-      $('#lgEmail').focus();
+      $('#appView').hidden = true; $('#loginView').hidden = false;
+      $('#lgErr').textContent = msg || ''; $('#lgEmail').focus();
     }
     $('#loginForm').addEventListener('submit', async e => {
       e.preventDefault();
       $('#lgBtn').disabled = true; $('#lgErr').textContent = '';
       const { error } = await sb.auth.signInWithPassword({ email: $('#lgEmail').value.trim(), password: $('#lgPass').value });
       $('#lgBtn').disabled = false;
-      if (error) { $('#lgErr').textContent = 'E-mail ou mot de passe incorrect.'; return; }
+      if (error) return void ($('#lgErr').textContent = 'E-mail ou mot de passe incorrect.');
       boot();
     });
-    $('#logout').addEventListener('click', async () => { await sb.auth.signOut(); location.hash = ''; location.reload(); });
+    $('#logout').onclick = async () => { await sb.auth.signOut(); location.hash = ''; location.reload(); };
 
-    /* ═══════════════════════════════════════════
-       Data
-    ═══════════════════════════════════════════ */
+    /* ══════════════════════════════════════════════
+       Données
+    ══════════════════════════════════════════════ */
+    async function loadOrders() {
+      const { data, error } = await sb.from('zy3d_orders').select('*').order('created_at', { ascending: false }).limit(2000);
+      if (error) return toast(esc(error.message), 'bad');
+      S.orders = data;
+    }
     async function loadAll() {
-      const [o, p, c, s, m] = await Promise.all([
-        sb.from('zy3d_orders').select('*').order('created_at', { ascending: false }).limit(500),
+      const [p, c, s, m] = await Promise.all([
         sb.from('zy3d_products').select('*').order('position').order('created_at'),
         sb.from('zy3d_collections').select('*').order('position').order('created_at'),
         sb.from('zy3d_services').select('*').order('position').order('created_at'),
         sb.from('zy3d_media').select('*'),
+        loadOrders(),
       ]);
-      [o, p, c, s, m].forEach(r => r.error && toast(r.error.message, true));
-      state.orders = o.data || [];
-      state.products = p.data || [];
-      state.collections = c.data || [];
-      state.services = s.data || [];
-      state.media = Object.fromEntries((m.data || []).map(x => [x.key, x.url]));
-      updateBadge();
-    }
-    async function refreshOrders() {
-      const before = new Set(state.orders.map(o => o.id));
-      const { data } = await sb.from('zy3d_orders').select('*').order('created_at', { ascending: false }).limit(500);
-      if (!data) return;
-      state.orders = data;
-      const fresh = data.filter(o => !before.has(o.id)).length;
-      if (fresh) toast(fresh + ' nouvelle(s) demande(s)');
-      updateBadge();
-      if (state.view === 'orders' && !document.querySelector('.drawer')) renderOrders();
-    }
-    function updateBadge() {
-      const n = state.orders.filter(o => o.status === 'nouveau').length;
-      $('#newCount').hidden = !n;
-      $('#newCount').textContent = n;
-      document.title = (n ? `(${n}) ` : '') + 'ZY3D — Atelier';
+      [p, c, s, m].forEach(r => r.error && toast(esc(r.error.message), 'bad'));
+      S.products = p.data || []; S.collections = c.data || []; S.services = s.data || [];
+      S.media = Object.fromEntries((m.data || []).map(x => [x.key, x.url]));
     }
 
-    /* ═══════════════════════════════════════════
+    /* Temps réel : nouvelle demande → carillon + alerte */
+    function chime() {
+      try {
+        const ctx = new AudioContext();
+        [880, 1318.5].forEach((f, i) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sine'; o.frequency.value = f;
+          const t = ctx.currentTime + i * .14;
+          g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.12, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .9);
+          o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + 1);
+        });
+      } catch (e) { }
+    }
+    function onNewOrder(o) {
+      if (S.orders.some(x => x.id === o.id)) return;
+      S.orders.unshift(o);
+      chime();
+      toast(`<b>Nouvelle demande ${no(o)}</b>${esc(o.name)} · ${esc(o.item_label)}`, 'order', () => go('commande/' + o.id));
+      if ('Notification' in window && Notification.permission === 'granted' && document.hidden) {
+        new Notification('Nouvelle demande ' + no(o), { body: `${o.name} · ${o.item_label}`, icon: '../images/apple-touch-icon.png' });
+      }
+      refreshChrome();
+      if (['dashboard', 'commandes', 'notifications', 'clients'].includes(currentRoute())) render();
+    }
+    function listenRealtime() {
+      sb.channel('zy3d-orders')
+        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'zy3d_orders' }, p => onNewOrder(p.new))
+        .subscribe();
+    }
+
+    /* ══════════════════════════════════════════════
        Navigation
-    ═══════════════════════════════════════════ */
-    const VIEWS = {
-      orders: ['Commandes', renderOrders],
-      products: ['Produits', renderProducts],
-      collections: ['Collections', renderCollections],
-      services: ['Services', renderServices],
-      media: ['Images du site', renderMedia],
-    };
-    function go(view) {
-      if (!VIEWS[view]) view = 'orders';
-      state.view = view;
-      history.replaceState(null, '', '#' + view);
-      document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.view === view));
-      $('#viewTitle').innerHTML = VIEWS[view][0];
-      $('#barActions').innerHTML = '';
-      VIEWS[view][1]();
-      window.scrollTo(0, 0);
+    ══════════════════════════════════════════════ */
+    const currentRoute = () => (location.hash.slice(1) || 'dashboard').split('/')[0];
+    function go(r) { location.hash = r; }
+    window.addEventListener('hashchange', route);
+    function route() { closeMenu(); $('#bellPanel').hidden = true; render(); window.scrollTo(0, 0); }
+    function render() {
+      const [r, id] = (location.hash.slice(1) || 'dashboard').split('/');
+      const views = { dashboard: vDashboard, commandes: vOrders, commande: () => vOrder(id), calendrier: vCalendar, produits: vProducts, collections: vCollections, services: vServices, images: vImages, clients: vClients, notifications: vNotifications };
+      (views[r] || vDashboard)();
+      refreshChrome();
     }
-    document.querySelectorAll('#nav button').forEach(b => b.addEventListener('click', () => go(b.dataset.view)));
+    function refreshChrome() {
+      const r = currentRoute() === 'commande' ? 'commandes' : currentRoute();
+      $('#nav').innerHTML = NAV.map(n => {
+        const b = n.badge ? n.badge() : 0;
+        return `<a href="#${n.r}" class="${r === n.r ? 'on' : ''}">${ico(n.icon)}<span class="t">${n.label}</span>${b ? `<span class="badge">${b}</span>` : ''}</a>`;
+      }).join('');
+      const u = unread().length;
+      $('#bellDot').hidden = !u; $('#bellDot').textContent = u > 99 ? '99+' : u;
+      document.title = (u ? `(${u}) ` : '') + 'Administration · ZY3D';
+      if (!$('#bellPanel').hidden) renderBell();
+    }
+    const page = (title, desc, acts = '', back = '') => `${back}<div class="ph"><div><h1>${title}</h1>${desc ? `<p>${desc}</p>` : ''}</div>${acts ? `<div class="acts">${acts}</div>` : ''}</div>`;
+    const setMain = html => { $('#main').innerHTML = html; };
 
-    /* ═══════════════════════════════════════════
-       Orders
-    ═══════════════════════════════════════════ */
-    function renderOrders() {
-      $('#barActions').innerHTML = `<button class="btn line sm" id="refresh">Actualiser</button>`;
-      $('#refresh').onclick = async () => { await refreshOrders(); renderOrders(); toast('À jour'); };
-      const all = state.orders;
-      const counts = Object.fromEntries(Object.keys(STATUS).map(k => [k, all.filter(o => o.status === k).length]));
-      const today = new Date(); today.setHours(0, 0, 0, 0);
-      const todayN = all.filter(o => new Date(o.created_at) >= today).length;
-      let list = state.filter === 'all' ? all : all.filter(o => o.status === state.filter);
-      const q = state.q.toLowerCase().trim();
-      if (q) list = list.filter(o => [o.name, o.phone, o.email, o.item_label, o.description, '#' + o.order_no].join(' ').toLowerCase().includes(q));
+    /* Menu mobile */
+    $('#menuBtn').onclick = () => { document.body.classList.add('menu-open'); $('#scrim').hidden = false; };
+    function closeMenu() { document.body.classList.remove('menu-open'); $('#scrim').hidden = true; }
+    $('#scrim').onclick = closeMenu;
 
-      $('#page').innerHTML = `
-        <div class="strip">
-          <div><b>${counts.nouveau}</b><span>À traiter</span></div>
-          <div><b>${counts.en_cours}</b><span>En cours</span></div>
-          <div><b>${counts.pret}</b><span>Prêtes</span></div>
-          <div><b>${todayN}</b><span>Reçues aujourd'hui</span></div>
+    /* Cloche */
+    function renderBell() {
+      const list = S.orders.slice(0, 12);
+      const u = unread().length;
+      $('#bellPanel').innerHTML = `
+        <div class="h"><b>Notifications</b>${u ? '<button id="bellRead">Tout marquer comme lu</button>' : ''}</div>
+        ${'Notification' in window && Notification.permission === 'default' ? '<button class="perm" id="bellPerm">Activer les alertes du navigateur pour être prévenu(e) même onglet en arrière-plan →</button>' : ''}
+        <ul>${list.length ? list.map(o => `<li><a href="#commande/${o.id}" class="${o.seen_at ? '' : 'unread'}">${ico('cart')}<span><p><b>Nouvelle demande ${no(o)}</b> — ${esc(o.name)}</p><small>${esc(o.item_label)} · ${timeAgo(o.created_at)}</small></span></a></li>`).join('') : '<li style="padding:40px 16px;text-align:center;color:var(--taupe)">Aucune notification pour le moment.</li>'}</ul>
+        <a class="all" href="#notifications">Voir toutes les notifications</a>`;
+      const r = $('#bellRead'); if (r) r.onclick = markAllRead;
+      const p = $('#bellPerm'); if (p) p.onclick = async () => { await Notification.requestPermission(); renderBell(); };
+    }
+    $('#bellBtn').onclick = e => { e.stopPropagation(); const p = $('#bellPanel'); p.hidden = !p.hidden; if (!p.hidden) renderBell(); };
+    document.addEventListener('mousedown', e => { if (!$('#bellWrap').contains(e.target)) $('#bellPanel').hidden = true; });
+    async function markAllRead() {
+      const now = new Date().toISOString();
+      const { error } = await sb.from('zy3d_orders').update({ seen_at: now }).is('seen_at', null);
+      if (error) return toast(esc(error.message), 'bad');
+      S.orders.forEach(o => o.seen_at = o.seen_at || now);
+      refreshChrome(); if (currentRoute() === 'notifications') render();
+    }
+
+    /* ══════════════════════════════════════════════
+       Tableau de bord
+    ══════════════════════════════════════════════ */
+    function statCard({ label, value, hint, delta, icon, hl }) {
+      const d = delta == null || !isFinite(delta) ? '' : `<span class="delta ${delta >= 0 ? 'up' : 'down'}">${ico(delta >= 0 ? 'up' : 'down')}${delta >= 0 ? '+' : ''}${delta.toFixed(0)} %</span>`;
+      return `<div class="stat ${hl ? 'hl' : ''}"><div class="stat-top"><p>${label}</p><span class="stat-ic">${ico(icon)}</span></div><p class="stat-v num">${value}</p><div class="stat-hint">${d}${hint ? `<span>${hint}</span>` : ''}</div></div>`;
+    }
+    function vDashboard() {
+      const O = S.orders, valid = O.filter(o => o.status !== 'annule');
+      const now = new Date(), m0 = new Date(now.getFullYear(), now.getMonth(), 1), pm0 = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+      const rev = list => list.filter(o => o.price != null).reduce((s, o) => s + Number(o.price), 0);
+      const revMonth = rev(valid.filter(o => new Date(o.created_at) >= m0));
+      const revPrev = rev(valid.filter(o => new Date(o.created_at) >= pm0 && new Date(o.created_at) < m0));
+      const delta = revPrev > 0 ? (revMonth - revPrev) / revPrev * 100 : null;
+      const priced = valid.filter(o => o.price != null);
+      const nMonth = O.filter(o => new Date(o.created_at) >= m0).length;
+      const clients = new Set(O.map(o => o.phone.replace(/\D/g, ''))).size;
+      const pending = count('nouveau'), soon = soonDeliveries();
+
+      // 30 derniers jours
+      const series = [];
+      for (let i = 29; i >= 0; i--) {
+        const d = new Date(now.getTime() - i * DAY), k = d.toDateString();
+        const day = O.filter(o => new Date(o.created_at).toDateString() === k);
+        series.push({ label: d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }), n: day.length, rev: rev(day.filter(o => o.status !== 'annule')) });
+      }
+      const n30 = series.reduce((s, d) => s + d.n, 0);
+      const maxN = Math.max(1, ...series.map(d => d.n));
+      const W = 600, H = 200, bw = W / 30;
+      const chart = `<svg class="chart" viewBox="0 0 ${W} ${H + 18}" preserveAspectRatio="none" role="img" aria-label="Demandes des 30 derniers jours">
+        ${[0.25, .5, .75, 1].map(f => `<line x1="0" x2="${W}" y1="${H - f * (H - 10)}" y2="${H - f * (H - 10)}" stroke="#efe9e0" stroke-width="1"/>`).join('')}
+        ${series.map((d, i) => { const h = d.n / maxN * (H - 10); return `<rect class="bar" x="${i * bw + bw * .18}" y="${H - h}" width="${bw * .64}" height="${Math.max(h, d.n ? 2 : 0)}" rx="2"><title>${d.label} : ${d.n} demande(s)${d.rev ? ' · ' + money(d.rev) : ''}</title></rect>`; }).join('')}
+        ${series.map((d, i) => i % 5 === 0 || i === 29 ? `<text x="${i * bw + bw / 2}" y="${H + 14}" text-anchor="middle">${d.label}</text>` : '').join('')}
+      </svg>`;
+      const sc = Object.keys(STATUS).map(k => ({ k, n: count(k) })), maxS = Math.max(1, ...sc.map(s => s.n));
+
+      // Les plus demandés
+      const top = new Map();
+      for (const o of valid) {
+        const c = top.get(o.item_label) || { name: o.item_label, n: 0, product: o.product_id };
+        c.n += o.quantity || 1; top.set(o.item_label, c);
+      }
+      const best = [...top.values()].sort((a, b) => b.n - a.n).slice(0, 5);
+      const imgOf = id => (S.products.find(p => p.id === id) || {}).image_url;
+
+      setMain(page('Tableau de bord', 'Vue d\'ensemble de l\'activité de l\'atelier.', `<a class="btn btn-primary" href="#produits/nouveau">${ico('plus')}Ajouter un produit</a>`) + `
+        <div class="grid4">
+          ${statCard({ hl: true, label: 'Revenus du mois', value: money(revMonth), delta, hint: 'vs mois dernier', icon: 'wallet' })}
+          ${statCard({ label: 'Revenus totaux', value: money(rev(valid)), hint: priced.length ? 'Montant moyen ' + money(rev(priced) / priced.length) : 'Saisissez le prix convenu sur chaque demande', icon: 'wallet' })}
+          ${statCard({ label: 'Demandes', value: O.length, hint: `${pending} à traiter · ${nMonth} ce mois-ci`, icon: 'cart' })}
+          ${statCard({ label: 'Clients', value: clients, hint: 'numéros de téléphone distincts', icon: 'users' })}
         </div>
+        ${soon.length ? `<a class="banner dark" href="#calendrier"><span>${ico('truck')}${soon.length} demande${soon.length > 1 ? 's' : ''} à livrer dans les 48 h${soon.some(o => daysFrom(o.delivery_date) < 0) ? '<span class="late">dont en retard</span>' : ''}</span>${ico('right')}</a>` : ''}
+        ${pending ? `<a class="banner warm" href="#commandes" data-f="nouveau" id="pendBanner"><span>${ico('hour')}${pending} demande${pending > 1 ? 's' : ''} en attente de traitement</span>${ico('right')}</a>` : ''}
+        <div class="grid3">
+          <section class="card"><div class="card-h"><h2>Demandes — 30 derniers jours</h2><span class="num" style="font-family:var(--head);font-size:20px;color:var(--navy-900)">${n30}</span></div><div class="card-b">${chart}</div></section>
+          <section class="card"><div class="card-h"><h2>Statut des demandes</h2></div><div class="card-b"><ul class="bars">${sc.map(s => `<li><div class="row"><span>${STATUS[s.k].label}</span><span class="num muted">${s.n}</span></div><div class="track"><div class="fill" style="width:${s.n / maxS * 100}%"></div></div></li>`).join('')}</ul></div></section>
+        </div>
+        <div class="grid3">
+          <section class="card"><div class="card-h"><h2>Dernières demandes</h2><a class="link" href="#commandes">Tout voir</a></div>
+            ${O.length ? `<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>Demande</th><th>Client</th><th>Statut</th><th style="text-align:right">Montant</th></tr></thead><tbody>
+              ${O.slice(0, 7).map(o => `<tr class="click" data-go="commande/${o.id}"><td><span class="strong">${o.seen_at ? '' : '<span class="unread-dot"></span>'}${no(o)}</span><div class="sub">${timeAgo(o.created_at)}</div></td><td>${esc(o.name)}<div class="sub">${esc(o.item_label)}</div></td><td>${statusBadge(o.status)}</td><td class="num r" style="text-align:right">${o.price != null ? money(o.price) : '<span class="muted">—</span>'}</td></tr>`).join('')}
+            </tbody></table></div>` : '<p class="card-b muted" style="text-align:center;padding:40px 20px">Aucune demande pour le moment. Elles apparaîtront ici en temps réel.</p>'}
+          </section>
+          <section class="card"><div class="card-h"><h2>Les plus demandés</h2></div><div class="card-b">
+            ${best.length ? `<ol class="mini">${best.map((b, i) => `<li><a href="#commandes"><span style="display:flex;gap:12px;align-items:center"><span class="muted num" style="width:14px">${i + 1}</span><span class="item-row"><span class="thumb" style="width:40px;height:40px;border-radius:6px">${imgOf(b.product) ? `<img src="${esc(imgOf(b.product))}" alt="" />` : ''}</span></span><b style="font-weight:500">${esc(b.name)}</b></span><span class="num muted">${b.n}</span></a></li>`).join('')}</ol>` : '<p class="muted" style="text-align:center;padding:20px 0">Pas encore de demandes.</p>'}
+          </div></section>
+        </div>`);
+      bindRows();
+      const pb = $('#pendBanner'); if (pb) pb.onclick = () => { S.oFilter = 'nouveau'; };
+    }
+    function bindRows() { document.querySelectorAll('[data-go]').forEach(r => r.onclick = () => go(r.dataset.go)); }
+
+    /* ══════════════════════════════════════════════
+       Commandes
+    ══════════════════════════════════════════════ */
+    function vOrders() {
+      const all = S.orders;
+      let list = S.oFilter === 'all' ? all : all.filter(o => o.status === S.oFilter);
+      const q = S.oQuery.toLowerCase().trim();
+      if (q) list = list.filter(o => [o.name, o.phone, o.phone.replace(/\D/g, ''), o.email, o.item_label, o.description, no(o)].join(' ').toLowerCase().includes(q));
+      setMain(page('Commandes', 'Demandes envoyées depuis le site : suivez-les et changez leur statut.') + `
         <div class="filters">
-          <button class="tab ${state.filter === 'all' ? 'on' : ''}" data-f="all">Toutes<span class="n">${all.length}</span></button>
-          ${Object.entries(STATUS).map(([k, v]) => `<button class="tab ${state.filter === k ? 'on' : ''}" data-f="${k}">${v}<span class="n">${counts[k]}</span></button>`).join('')}
-          <input class="input" id="q" placeholder="Rechercher nom, téléphone, n°…" value="${esc(state.q)}" />
+          <button class="chip ${S.oFilter === 'all' ? 'on' : ''}" data-f="all">Toutes<small>${all.length}</small></button>
+          ${Object.entries(STATUS).map(([k, v]) => `<button class="chip ${S.oFilter === k ? 'on' : ''}" data-f="${k}">${v.label}<small>${count(k)}</small></button>`).join('')}
+          <input class="input" id="oq" placeholder="Nom, téléphone, n°…" value="${esc(S.oQuery)}" />
         </div>
-        ${list.length ? `
-        <table class="table">
-          <thead><tr><th>N°</th><th>Client</th><th>Demande</th><th>Reçue</th><th>Statut</th></tr></thead>
-          <tbody>
-            ${list.map(o => `
-              <tr class="row ${o.status === 'nouveau' && !state.seen.has(o.id) ? 'unread' : ''}" data-id="${o.id}">
-                <td class="no">#${String(o.order_no).padStart(4, '0')}</td>
-                <td class="who"><b>${esc(o.name)}</b><span>${esc(o.phone)}</span></td>
-                <td class="item"><b>${esc(o.item_label)}${o.quantity > 1 ? ' × ' + o.quantity : ''}</b><p>${esc(o.description)}</p></td>
-                <td class="date">${fmtDate(o.created_at)}</td>
-                <td class="st"><span class="pill st-${o.status}">${STATUS[o.status]}</span></td>
-              </tr>`).join('')}
-          </tbody>
-        </table>` : `<div class="empty"><b>Aucune demande${state.filter !== 'all' || q ? ' pour ce filtre' : ''}</b>Les demandes envoyées depuis le formulaire du site apparaîtront ici.</div>`}
-      `;
-      document.querySelectorAll('.tab[data-f]').forEach(t => t.onclick = () => { state.filter = t.dataset.f; renderOrders(); });
-      const qi = $('#q');
-      qi.oninput = () => { state.q = qi.value; const pos = qi.selectionStart; renderOrders(); const n = $('#q'); n.focus(); n.setSelectionRange(pos, pos); };
-      document.querySelectorAll('tr.row').forEach(r => r.onclick = () => openOrder(r.dataset.id));
+        ${list.length ? `<section class="card"><div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>Demande</th><th>Client</th><th>Service / pièce</th><th>Livraison</th><th>Statut</th><th style="text-align:right">Montant</th></tr></thead><tbody>
+          ${list.map(o => `<tr class="click" data-go="commande/${o.id}">
+            <td><span class="strong">${o.seen_at ? '' : '<span class="unread-dot"></span>'}${no(o)}</span><div class="sub">${fmtDate(o.created_at)}</div></td>
+            <td>${esc(o.name)}<div class="sub num">${esc(o.phone)}</div></td>
+            <td>${esc(o.item_label)}${o.quantity > 1 ? ` <span class="muted">× ${o.quantity}</span>` : ''}</td>
+            <td class="sub">${o.delivery_date ? fmtDay(o.delivery_date) : '—'}</td>
+            <td>${statusBadge(o.status)}</td>
+            <td class="num r" style="text-align:right">${o.price != null ? money(o.price) : '<span class="muted">—</span>'}</td></tr>`).join('')}
+        </tbody></table></div></section>` : `<div class="empty"><b>Aucune demande${S.oFilter !== 'all' || q ? ' pour ce filtre' : ''}</b><p>Les demandes envoyées depuis le formulaire du site apparaissent ici en temps réel.</p></div>`}`);
+      document.querySelectorAll('.chip[data-f]').forEach(c => c.onclick = () => { S.oFilter = c.dataset.f; vOrders(); });
+      const qi = $('#oq');
+      qi.oninput = () => { S.oQuery = qi.value; const p = qi.selectionStart; vOrders(); const n = $('#oq'); n.focus(); n.setSelectionRange(p, p); };
+      bindRows();
     }
 
-    function openOrder(id) {
-      const o = state.orders.find(x => x.id === id);
-      if (!o) return;
-      state.seen.add(id);
-      try { localStorage.setItem('zy3d-seen', JSON.stringify([...state.seen].slice(-1000))); } catch (e) { }
-      const est = o.estimate || null;
-      $('#layer').innerHTML = `
-        <div class="scrim" data-close></div>
-        <aside class="drawer" role="dialog" aria-label="Demande #${o.order_no}">
-          <div class="drawer-head">
-            <div><div class="mono">#${String(o.order_no).padStart(4, '0')} · ${fmtDate(o.created_at)}</div><h3>${esc(o.name)}</h3></div>
-            <button class="x" data-close aria-label="Fermer">✕</button>
+    async function vOrder(id) {
+      const o = S.orders.find(x => x.id === id);
+      if (!o) { setMain(page('Demande introuvable', 'Elle a peut-être été supprimée.', '', `<a class="back" href="#commandes">${ico('left')}Commandes</a>`)); return; }
+      if (!o.seen_at) {
+        o.seen_at = new Date().toISOString();
+        sb.from('zy3d_orders').update({ seen_at: o.seen_at }).eq('id', id).then(() => refreshChrome());
+      }
+      const prod = S.products.find(p => p.id === o.product_id);
+      const est = o.estimate;
+      setMain(page(`Demande ${no(o)}`, `Reçue le ${fmtDate(o.created_at, true)}`, `${statusBadge(o.status)}<button class="btn btn-danger btn-sm" id="oDel">Supprimer</button>`, `<a class="back" href="#commandes">${ico('left')}Commandes</a>`) + `
+        <div class="grid3" style="margin-top:0">
+          <div class="stack">
+            <section class="card"><div class="card-h"><h2>${o.product_id ? 'Pièce du catalogue' : 'Service demandé'}</h2></div><div class="card-b">
+              <div class="item-row"><span class="thumb">${prod && prod.image_url ? `<img src="${esc(prod.image_url)}" alt="" />` : ico(o.product_id ? 'pkg' : 'tool')}</span>
+                <div><p style="font-size:16px;font-weight:500;color:var(--navy-900)">${esc(o.item_label)}</p><p class="muted">Quantité : <span class="num">${o.quantity}</span>${prod && prod.price != null ? ' · Prix catalogue à partir de ' + money(prod.price) : ''}</p></div></div>
+              ${est ? `<div style="margin-top:18px;padding:14px 16px;border-radius:8px;background:var(--ivoire)"><p class="field" style="margin-bottom:6px"><span>Estimation faite sur le site</span></p><p class="num">≈ <b>${esc(est.price)} DH</b> · ${esc(est.material)} · ${esc(est.size)} cm${est.infill ? ' · remplissage ' + esc(est.infill) : ''} · finition ${esc(String(est.finish).toLowerCase())} · ${esc(est.speed)}</p></div>` : ''}
+            </div></section>
+            <section class="card"><div class="card-h"><h2>Message du client</h2></div><div class="card-b"><p class="msg">${esc(o.description)}</p>
+              ${o.file_url ? `<p style="margin-top:16px"><a class="btn btn-outline btn-sm" href="${esc(o.file_url)}" target="_blank" rel="noopener noreferrer">${ico('link')}Ouvrir le fichier joint</a></p>` : ''}</div></section>
           </div>
-          <div class="drawer-body">
-            <div class="contact-actions">
-              <a class="btn sm" href="tel:${esc(o.phone)}">Appeler</a>
-              <a class="btn line sm" href="${waLink(o.phone)}" target="_blank" rel="noopener">WhatsApp</a>
-              ${o.email ? `<a class="btn line sm" href="mailto:${esc(o.email)}?subject=${encodeURIComponent('Votre demande ZY3D #' + o.order_no)}">E-mail</a>` : ''}
-            </div>
-            <div class="kv">
-              <div>Téléphone</div><div class="mono">${esc(o.phone)}</div>
-              <div>E-mail</div><div>${o.email ? esc(o.email) : '—'}</div>
-              <div>${o.product_id ? 'Produit' : 'Service'}</div><div><b>${esc(o.item_label)}</b></div>
-              <div>Quantité</div><div class="mono">${o.quantity}</div>
-              <div>Fichier</div><div>${o.file_url ? `<a href="${esc(o.file_url)}" target="_blank" rel="noopener noreferrer">${esc(o.file_url.length > 48 ? o.file_url.slice(0, 48) + '…' : o.file_url)}</a>` : '—'}</div>
-              ${est ? `<div>Estimation</div><div class="mono">≈ ${esc(est.price)} DH · ${esc(est.material)} · ${esc(est.size)} cm${est.infill ? ' · ' + esc(est.infill) : ''} · ${esc(est.finish)} · ${esc(est.speed)}</div>` : ''}
-            </div>
-            <div class="field"><span>Description du client</span><div class="quote">${esc(o.description)}</div></div>
-            <label class="field"><span>Statut</span>
-              <select class="select" id="oStatus">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${o.status === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
-            </label>
-            <label class="field"><span>Note interne</span><textarea class="textarea" id="oNote" placeholder="Prix proposé, matériau, date de livraison…">${esc(o.admin_note || '')}</textarea></label>
+          <div class="stack">
+            <section class="card"><div class="card-h"><h2>Traitement</h2></div><div class="card-b">
+              <form id="oForm" style="display:grid;gap:14px">
+                <label class="field"><span>Statut</span><select class="select" id="oStatus">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${o.status === k ? 'selected' : ''}>${v.label}</option>`).join('')}</select></label>
+                <label class="field"><span>Prix convenu (DH)</span><input class="input num" type="number" min="0" step="any" id="oPrice" value="${o.price ?? ''}" placeholder="Compté dans les revenus" /></label>
+                <label class="field"><span>Date de livraison</span><input class="input" type="date" id="oDate" value="${o.delivery_date || ''}" /></label>
+                <label class="field"><span>Note interne</span><textarea class="textarea" id="oNote" placeholder="Matériau retenu, couleur, acompte…">${esc(o.admin_note || '')}</textarea></label>
+                <button class="btn btn-primary" type="submit" id="oSave">Enregistrer</button>
+              </form>
+            </div></section>
+            <section class="card"><div class="card-h"><h2>Client</h2></div><div class="card-b contact">
+              <p style="font-size:15px;font-weight:500;margin-bottom:8px">${esc(o.name)}</p>
+              <a href="tel:${esc(o.phone)}">${ico('phone')}<span class="num">${esc(o.phone)}</span></a>
+              <a href="${waLink(o.phone)}" target="_blank" rel="noopener">${ico('chat')}WhatsApp</a>
+              ${o.email ? `<a href="mailto:${esc(o.email)}?subject=${encodeURIComponent('Votre demande ZY3D ' + no(o))}">${ico('mail')}${esc(o.email)}</a>` : ''}
+              <p class="muted" style="font-size:12px;margin-top:8px">${S.orders.filter(x => x.phone.replace(/\D/g, '') === o.phone.replace(/\D/g, '')).length} demande(s) avec ce numéro</p>
+            </div></section>
           </div>
-          <div class="drawer-foot">
-            <button class="btn danger sm" id="oDel">Supprimer</button>
-            <button class="btn orange" id="oSave">Enregistrer</button>
-          </div>
-        </aside>`;
-      bindClose();
-      $('#oSave').onclick = async () => {
+        </div>`);
+      $('#oForm').onsubmit = async e => {
+        e.preventDefault();
+        const pv = $('#oPrice').value;
+        const patch = { status: $('#oStatus').value, price: pv === '' ? null : Number(pv), delivery_date: $('#oDate').value || null, admin_note: $('#oNote').value.trim() || null };
         $('#oSave').disabled = true;
-        const patch = { status: $('#oStatus').value, admin_note: $('#oNote').value.trim() || null };
         const { error } = await sb.from('zy3d_orders').update(patch).eq('id', id);
         $('#oSave').disabled = false;
-        if (error) return toast(error.message, true);
-        Object.assign(o, patch);
-        updateBadge(); closeLayer(); renderOrders(); toast('Demande mise à jour');
+        if (error) return toast(esc(error.message), 'bad');
+        Object.assign(o, patch); vOrder(id); refreshChrome(); toast('Demande mise à jour');
       };
       $('#oDel').onclick = async () => {
-        if (!confirm(`Supprimer définitivement la demande #${o.order_no} ?`)) return;
+        if (!confirm(`Supprimer définitivement la demande ${no(o)} ?`)) return;
         const { error } = await sb.from('zy3d_orders').delete().eq('id', id);
-        if (error) return toast(error.message, true);
-        state.orders = state.orders.filter(x => x.id !== id);
-        updateBadge(); closeLayer(); renderOrders(); toast('Demande supprimée');
+        if (error) return toast(esc(error.message), 'bad');
+        S.orders = S.orders.filter(x => x.id !== id); go('commandes'); toast('Demande supprimée');
       };
     }
 
-    function bindClose() {
-      document.querySelectorAll('#layer [data-close]').forEach(b => b.onclick = closeLayer);
+    /* ══════════════════════════════════════════════
+       Calendrier des livraisons
+    ══════════════════════════════════════════════ */
+    function vCalendar() {
+      const today = todayISO();
+      S.calDay = S.calDay || today;
+      S.calMonth = S.calMonth || S.calDay.slice(0, 7);
+      const first = S.calMonth + '-01';
+      const [y, m] = S.calMonth.split('-').map(Number);
+      const dim = new Date(Date.UTC(y, m, 0)).getUTCDate();
+      const offset = (new Date(first + 'T12:00:00Z').getUTCDay() + 6) % 7;
+      const label = new Date(first + 'T12:00:00Z').toLocaleDateString('fr-FR', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+      const dated = S.orders.filter(o => o.delivery_date && o.status !== 'annule');
+      const byDay = d => dated.filter(o => o.delivery_date === d);
+      const soon = soonDeliveries();
+      const undated = S.orders.filter(o => !o.delivery_date && STATUS[o.status].open).slice(0, 20);
+      const cells = [...Array(offset).fill(null), ...Array.from({ length: dim }, (_, i) => `${S.calMonth}-${String(i + 1).padStart(2, '0')}`)];
+      while (cells.length % 7) cells.push(null);
+      const dayList = byDay(S.calDay);
+      setMain(page('Calendrier des livraisons', 'Fixez une date de livraison sur chaque demande et suivez-les jour par jour.') + `
+        <section class="soon"><h2>${ico('truck')}À livrer dans les 48 h <span class="badge" style="font-size:12px">${soon.length}</span></h2>
+          ${soon.length ? `<ul>${soon.map(o => `<li><a href="#commande/${o.id}"><b>${no(o)}</b> — ${esc(o.name)}${daysFrom(o.delivery_date) < 0 ? '<span class="late">en retard</span>' : ''}<br /><small>${fmtDay(o.delivery_date)} · ${esc(o.item_label)}</small></a></li>`).join('')}</ul>` : '<p style="margin-top:10px;color:rgba(255,255,255,.75)">Aucune livraison prévue dans les 48 prochaines heures.</p>'}
+        </section>
+        <div class="grid3" style="margin-top:0">
+          <section class="card"><div class="card-h cal-head"><button class="icon-btn" id="calPrev" aria-label="Mois précédent">${ico('left')}</button><h2>${label}</h2><button class="icon-btn" id="calNext" aria-label="Mois suivant">${ico('right')}</button></div>
+            <div class="card-b"><div class="cal">
+              ${['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'].map(d => `<div class="wd">${d}</div>`).join('')}
+              ${cells.map(d => d ? `<button class="d ${d === today ? 'today' : ''} ${d === S.calDay ? 'sel' : ''}" data-d="${d}"><span class="n">${Number(d.slice(8))}</span>${byDay(d).length ? `<span class="c">${byDay(d).length}</span>` : ''}</button>` : '<div class="pad"></div>').join('')}
+            </div></div></section>
+          <div class="stack">
+            <section class="card"><div class="card-h"><h2 style="text-transform:capitalize">${fmtDay(S.calDay)}</h2></div><div class="card-b">
+              ${dayList.length ? `<ul class="mini">${dayList.map(o => `<li><a href="#commande/${o.id}"><span><b style="font-weight:500">${no(o)} — ${esc(o.name)}</b><br /><small class="muted">${esc(o.item_label)}</small></span>${statusBadge(o.status)}</a></li>`).join('')}</ul>` : '<p class="muted">Aucune livraison ce jour-là.</p>'}
+            </div></section>
+            <section class="card"><div class="card-h"><h2>Sans date de livraison</h2><span class="badge">${undated.length}</span></div><div class="card-b">
+              ${undated.length ? `<ul class="mini">${undated.map(o => `<li><a href="#commande/${o.id}"><span><b style="font-weight:500">${no(o)} — ${esc(o.name)}</b><br /><small class="muted">${esc(o.item_label)}</small></span>${statusBadge(o.status)}</a></li>`).join('')}</ul>` : '<p class="muted">Toutes les demandes en cours ont une date.</p>'}
+            </div></section>
+          </div>
+        </div>`);
+      const shift = n => { const d = new Date(Date.UTC(y, m - 1 + n, 1)); S.calMonth = d.toISOString().slice(0, 7); vCalendar(); };
+      $('#calPrev').onclick = () => shift(-1);
+      $('#calNext').onclick = () => shift(1);
+      document.querySelectorAll('.cal button.d').forEach(b => b.onclick = () => { S.calDay = b.dataset.d; vCalendar(); });
     }
-    function closeLayer() { $('#layer').innerHTML = ''; if (state.view === 'orders') renderOrders(); }
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#layer').innerHTML) closeLayer(); });
 
-    /* ═══════════════════════════════════════════
-       Images — compression + envoi au bucket zy3d
-    ═══════════════════════════════════════════ */
+    /* ══════════════════════════════════════════════
+       Images : compression + envoi au stockage « zy3d »
+    ══════════════════════════════════════════════ */
     async function compress(file, max = 1600) {
       if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return file;
       const bmp = await createImageBitmap(file).catch(() => null);
       if (!bmp) return file;
-      const scale = Math.min(1, max / Math.max(bmp.width, bmp.height));
+      const k = Math.min(1, max / Math.max(bmp.width, bmp.height));
       const c = document.createElement('canvas');
-      c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+      c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
       c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
-      const blob = await new Promise(r => c.toBlob(r, 'image/webp', 0.86));
+      const blob = await new Promise(r => c.toBlob(r, 'image/webp', .86));
       return blob && blob.size < file.size ? new File([blob], 'img.webp', { type: 'image/webp' }) : file;
     }
     async function uploadImage(file, folder) {
-      if (file.size > 8 * 1024 * 1024) throw new Error('Image trop lourde (8 Mo max).');
+      if (file.size > 8 * 1024 * 1024) throw new Error('Image trop lourde (8 Mo maximum).');
       const f = await compress(file);
       const ext = (f.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg');
       const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
@@ -592,180 +830,158 @@
       return sb.storage.from(CFG.bucket).getPublicUrl(path).data.publicUrl;
     }
     async function removeImage(url) {
-      if (!url) return;
-      const marker = `/storage/v1/object/public/${CFG.bucket}/`;
-      const i = url.indexOf(marker);
-      if (i === -1) return;
-      await sb.storage.from(CFG.bucket).remove([decodeURIComponent(url.slice(i + marker.length))]);
+      const mk = `/storage/v1/object/public/${CFG.bucket}/`;
+      if (!url || url.indexOf(mk) === -1) return;
+      await sb.storage.from(CFG.bucket).remove([decodeURIComponent(url.slice(url.indexOf(mk) + mk.length))]);
     }
 
-    /* Formulaire générique (produit / collection / service) */
-    function openForm({ title, fields, values = {}, folder, onSave }) {
-      let imageUrl = values.image_url || null;
-      let pendingFile = null;
-      $('#layer').innerHTML = `
-        <div class="modal" data-close-bg>
-          <div class="modal-card" role="dialog" aria-label="${esc(title)}">
-            <div class="modal-head"><h3>${esc(title)}</h3><button class="x" data-close aria-label="Fermer">✕</button></div>
-            <form id="mf" novalidate>
-              ${fields.map(f => fieldHtml(f, values[f.name])).join('')}
-              <div class="field"><span>Image</span>
-                <div class="upload">
-                  <div class="pv" id="pv">${imageUrl ? `<img src="${esc(imageUrl)}" alt="" />` : 'AUCUNE'}</div>
-                  <div style="display:grid;gap:6px">
-                    <label class="btn line sm">Choisir une image<input type="file" accept="image/*" id="mfFile" hidden /></label>
-                    <button type="button" class="btn line sm" id="mfNoImg" ${imageUrl ? '' : 'hidden'} style="width:fit-content">Retirer l'image</button>
-                  </div>
-                </div>
-              </div>
-              <div class="err" id="mfErr"></div>
-              <div class="modal-actions">
-                <button type="button" class="btn line" data-close>Annuler</button>
-                <button type="submit" class="btn orange" id="mfSave">Enregistrer</button>
-              </div>
-            </form>
-          </div>
-        </div>`;
-      bindClose();
-      $('.modal').addEventListener('mousedown', e => { if (e.target.classList.contains('modal')) closeLayer(); });
-      $('#mfFile').onchange = e => {
-        pendingFile = e.target.files[0] || null;
-        if (pendingFile) { $('#pv').innerHTML = `<img src="${URL.createObjectURL(pendingFile)}" alt="" />`; $('#mfNoImg').hidden = false; }
+    /* Formulaire générique (produit, collection, service) */
+    function openForm({ title, fields, values = {}, folder, onSave, after }) {
+      let imageUrl = values.image_url || null, pending = null;
+      const fh = f => {
+        const v = values[f.name], id = 'f_' + f.name, req = f.required ? ' <em>*</em>' : '';
+        if (f.type === 'textarea') return `<label class="field"><span>${f.label}${req}</span><textarea class="textarea" id="${id}" placeholder="${esc(f.ph || '')}">${esc(v || '')}</textarea></label>`;
+        if (f.type === 'select') return `<label class="field"><span>${f.label}${req}</span><select class="select" id="${id}">${f.options.map(o => `<option value="${esc(o.value)}" ${String(v ?? '') === String(o.value) ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select></label>`;
+        if (f.type === 'check') return `<label class="check"><input type="checkbox" id="${id}" ${v !== false ? 'checked' : ''} style="width:18px;height:18px;accent-color:var(--navy-900)" />${f.label}</label>`;
+        const val = f.type === 'tags' ? (v || []).join(', ') : (v ?? '');
+        return `<label class="field"><span>${f.label}${req}</span><input class="input" id="${id}" type="${f.type === 'number' ? 'number' : 'text'}" ${f.type === 'number' ? 'step="any" min="0"' : ''} value="${esc(val)}" placeholder="${esc(f.ph || '')}" /></label>`;
       };
-      $('#mfNoImg').onclick = () => { pendingFile = null; imageUrl = null; $('#pv').textContent = 'AUCUNE'; $('#mfNoImg').hidden = true; };
-      $('#mf').addEventListener('submit', async e => {
+      const rows = []; for (let i = 0; i < fields.length; i++) { const f = fields[i]; if (f.half && fields[i + 1] && fields[i + 1].half) { rows.push(`<div class="row2">${fh(f)}${fh(fields[i + 1])}</div>`); i++; } else rows.push(fh(f)); }
+      $('#layer').innerHTML = `
+        <div class="modal" id="modal"><div class="modal-card" role="dialog" aria-label="${esc(title)}">
+          <div class="card-h"><h2>${esc(title)}</h2><button class="icon-btn" data-x aria-label="Fermer"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+          <form id="mf" novalidate>
+            ${rows.join('')}
+            <div class="field"><span>Image</span><div class="upl"><div class="pv" id="pv">${imageUrl ? `<img src="${esc(imageUrl)}" alt="" />` : 'Aucune image'}</div>
+              <div style="display:grid;gap:8px"><label class="btn btn-outline btn-sm" style="cursor:pointer">Choisir une image<input type="file" accept="image/*" id="mfFile" hidden /></label>
+              <button type="button" class="btn btn-danger btn-sm" id="mfNo" ${imageUrl ? '' : 'hidden'}>Retirer l'image</button></div></div></div>
+            <div class="err" id="mfErr"></div>
+            <div class="m-acts"><button type="button" class="btn btn-outline" data-x>Annuler</button><button type="submit" class="btn btn-primary" id="mfSave">Enregistrer</button></div>
+          </form></div></div>`;
+      const close = () => { $('#layer').innerHTML = ''; if (after) after(); };
+      document.querySelectorAll('#layer [data-x]').forEach(b => b.onclick = close);
+      $('#modal').addEventListener('mousedown', e => { if (e.target.id === 'modal') close(); });
+      $('#mfFile').onchange = e => { pending = e.target.files[0] || null; if (pending) { $('#pv').innerHTML = `<img src="${URL.createObjectURL(pending)}" alt="" />`; $('#mfNo').hidden = false; } };
+      $('#mfNo').onclick = () => { pending = null; imageUrl = null; $('#pv').textContent = 'Aucune image'; $('#mfNo').hidden = true; };
+      $('#mf').onsubmit = async e => {
         e.preventDefault();
         const data = {};
         for (const f of fields) {
-          const el = document.getElementById('f_' + f.name);
+          const el = $('#f_' + f.name);
           let v = f.type === 'check' ? el.checked : el.value.trim();
           if (f.required && !v) { $('#mfErr').textContent = `Le champ « ${f.label} » est obligatoire.`; el.focus(); return; }
           if (f.type === 'number') v = v === '' ? null : Number(v);
-          if (f.type === 'tags') v = v ? v.split(',').map(s => s.trim()).filter(Boolean) : [];
-          if (f.type === 'select' && v === '') v = null;
-          if (v === '' && !f.required) v = null;
+          else if (f.type === 'tags') v = v ? v.split(',').map(s => s.trim()).filter(Boolean) : [];
+          else if (v === '') v = null;
           data[f.name] = v;
         }
+        if ('position' in data && data.position == null) data.position = 0;
         $('#mfSave').disabled = true; $('#mfErr').textContent = '';
         try {
           const old = values.image_url || null;
-          if (pendingFile) imageUrl = await uploadImage(pendingFile, folder);
+          if (pending) imageUrl = await uploadImage(pending, folder);
           data.image_url = imageUrl;
           await onSave(data);
           if (old && old !== imageUrl) removeImage(old).catch(() => { });
-          closeLayer();
-          VIEWS[state.view][1]();
-          toast('Enregistré');
-        } catch (err) {
-          $('#mfErr').textContent = err.message || 'Erreur lors de l\'enregistrement.';
-          $('#mfSave').disabled = false;
-        }
-      });
-      setTimeout(() => { const first = document.querySelector('#mf .input'); first && first.focus(); }, 50);
+          $('#layer').innerHTML = '';
+          if (after) after();
+          render(); toast('Enregistré');
+        } catch (err) { $('#mfErr').textContent = err.message || 'Erreur lors de l\'enregistrement.'; $('#mfSave').disabled = false; }
+      };
+      setTimeout(() => { const i = document.querySelector('#mf .input'); i && i.focus(); }, 50);
     }
-    function fieldHtml(f, v) {
-      const req = f.required ? ' <em>*</em>' : '';
-      const id = 'f_' + f.name;
-      if (f.type === 'textarea') return `<label class="field"><span>${f.label}${req}</span><textarea class="textarea" id="${id}" placeholder="${esc(f.ph || '')}">${esc(v || '')}</textarea></label>`;
-      if (f.type === 'select') return `<label class="field"><span>${f.label}${req}</span><select class="select" id="${id}">${f.options.map(o => `<option value="${esc(o.value)}" ${String(v ?? '') === String(o.value) ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select></label>`;
-      if (f.type === 'check') return `<label class="check"><input type="checkbox" id="${id}" ${v !== false ? 'checked' : ''} />${f.label}</label>`;
-      if (f.type === 'tags') v = (v || []).join(', ');
-      return `<label class="field"><span>${f.label}${req}</span><input class="input" id="${id}" type="${f.type === 'number' ? 'number' : 'text'}" ${f.type === 'number' ? 'step="any" min="0"' : ''} value="${esc(v ?? '')}" placeholder="${esc(f.ph || '')}" /></label>`;
-    }
-
     async function save(table, id, data) {
-      const q = id ? sb.from(table).update(data).eq('id', id) : sb.from(table).insert(data);
-      const { error } = await q;
+      const { error } = id ? await sb.from(table).update(data).eq('id', id) : await sb.from(table).insert(data);
       if (error) throw error;
       await loadAll();
     }
     async function del(table, row, label) {
       if (!confirm(`Supprimer « ${label} » ?`)) return;
       const { error } = await sb.from(table).delete().eq('id', row.id);
-      if (error) return toast(error.message, true);
+      if (error) return toast(esc(error.message), 'bad');
       removeImage(row.image_url).catch(() => { });
-      await loadAll();
-      VIEWS[state.view][1]();
-      toast('Supprimé');
+      await loadAll(); render(); toast('Supprimé');
+    }
+    async function toggleActive(table, row) {
+      const { error } = await sb.from(table).update({ active: !row.active }).eq('id', row.id);
+      if (error) return toast(esc(error.message), 'bad');
+      row.active = !row.active; render();
     }
 
-    /* ═══════════════════════════════════════════
-       Products
-    ═══════════════════════════════════════════ */
+    /* ══════════════════════════════════════════════
+       Produits
+    ══════════════════════════════════════════════ */
     function productForm(p = {}) {
       openForm({
-        title: p.id ? 'Modifier le produit' : 'Nouveau produit',
-        folder: 'products', values: p,
+        title: p.id ? 'Modifier le produit' : 'Nouveau produit', folder: 'products', values: p,
+        after: () => { if (location.hash === '#produits/nouveau') history.replaceState(null, '', '#produits'); },
         fields: [
           { name: 'name', label: 'Nom', required: true, ph: 'Ex. : Lampe lithophane' },
-          { name: 'collection_id', label: 'Collection', type: 'select', options: [{ value: '', label: '— Sans collection —' }, ...state.collections.map(c => ({ value: c.id, label: c.name }))] },
+          { name: 'collection_id', label: 'Collection', type: 'select', options: [{ value: '', label: '— Sans collection —' }, ...S.collections.map(c => ({ value: c.id, label: c.name }))] },
           { name: 'description', label: 'Description', type: 'textarea', ph: 'Dimensions, usage, couleurs disponibles…' },
-          { name: 'material', label: 'Matériau', ph: 'PLA, Résine…' },
-          { name: 'price', label: 'Prix à partir de (DH)', type: 'number', ph: 'Laisser vide = sur devis' },
+          { name: 'material', label: 'Matériau', ph: 'PLA, Résine…', half: true },
+          { name: 'price', label: 'Prix à partir de (DH)', type: 'number', ph: 'Vide = sur devis', half: true },
           { name: 'position', label: 'Ordre d\'affichage', type: 'number', ph: '0' },
           { name: 'active', label: 'Visible sur le site', type: 'check' },
         ],
-        onSave: d => { d.position = d.position ?? 0; return save('zy3d_products', p.id, d); },
+        onSave: d => save('zy3d_products', p.id, d),
       });
     }
-    function renderProducts() {
-      $('#barActions').innerHTML = `<button class="btn orange" id="addP">+ Nouveau produit</button>`;
+    function vProducts() {
+      const cname = id => (S.collections.find(c => c.id === id) || {}).name;
+      const list = S.pFilter === 'all' ? S.products : S.products.filter(p => p.collection_id === S.pFilter);
+      setMain(page('Produits', 'Pièces affichées dans « Ce que nous imprimons » et proposées dans le formulaire.', `<button class="btn btn-primary" id="addP">${ico('plus')}Ajouter un produit</button>`) + `
+        <div class="filters"><button class="chip ${S.pFilter === 'all' ? 'on' : ''}" data-f="all">Tous<small>${S.products.length}</small></button>
+          ${S.collections.map(c => `<button class="chip ${S.pFilter === c.id ? 'on' : ''}" data-f="${c.id}">${esc(c.name)}<small>${S.products.filter(p => p.collection_id === c.id).length}</small></button>`).join('')}</div>
+        ${list.length ? `<section class="card"><div class="tbl-wrap"><table class="tbl"><thead><tr><th></th><th>Produit</th><th>Collection</th><th>Prix</th><th>Visible</th><th></th></tr></thead><tbody>
+          ${list.map(p => `<tr><td style="width:72px"><div class="thumb">${p.image_url ? `<img src="${esc(p.image_url)}" alt="" loading="lazy" />` : ''}</div></td>
+            <td><span class="strong">${esc(p.name)}</span><div class="sub">${esc(p.material || '')}</div></td>
+            <td>${esc(cname(p.collection_id) || '—')}</td>
+            <td class="num">${p.price != null ? 'dès ' + money(p.price) : '<span class="muted">Sur devis</span>'}</td>
+            <td><button class="switch ${p.active ? 'on' : ''}" data-tog="${p.id}" aria-label="Visible sur le site"></button></td>
+            <td style="text-align:right;white-space:nowrap"><button class="btn btn-outline btn-sm" data-edit="${p.id}">Modifier</button> <button class="btn btn-danger btn-sm" data-del="${p.id}">Supprimer</button></td></tr>`).join('')}
+        </tbody></table></div></section>` : `<div class="empty"><b>Aucun produit</b><p>Ajoutez vos réalisations : elles s'afficheront sur le site et pourront être commandées.</p><button class="btn btn-primary" id="addP2">${ico('plus')}Ajouter un produit</button></div>`}`);
       $('#addP').onclick = () => productForm();
-      const cname = id => (state.collections.find(c => c.id === id) || {}).name || 'Sans collection';
-      const list = state.prodFilter === 'all' ? state.products : state.products.filter(p => (p.collection_id || 'none') === state.prodFilter);
-      $('#page').innerHTML = `
-        <div class="filters">
-          <button class="tab ${state.prodFilter === 'all' ? 'on' : ''}" data-f="all">Tous<span class="n">${state.products.length}</span></button>
-          ${state.collections.map(c => `<button class="tab ${state.prodFilter === c.id ? 'on' : ''}" data-f="${c.id}">${esc(c.name)}<span class="n">${state.products.filter(p => p.collection_id === c.id).length}</span></button>`).join('')}
-        </div>
-        ${list.length ? `<div class="grid">${list.map(p => `
-          <article class="tile">
-            <div class="ph">${p.image_url ? `<img src="${esc(p.image_url)}" alt="" loading="lazy" />` : '<div class="none">SANS IMAGE</div>'}${p.active ? '' : '<span class="pill st-annule off">Masqué</span>'}</div>
-            <div class="body"><small>${esc(cname(p.collection_id))}${p.material ? ' · ' + esc(p.material) : ''}</small><b>${esc(p.name)}</b><p>${p.price != null ? 'À partir de ' + Number(p.price).toLocaleString('fr-FR') + ' DH' : 'Sur devis'}</p></div>
-            <div class="foot"><button class="btn line sm" data-edit="${p.id}">Modifier</button><button class="btn danger sm" data-del="${p.id}">Suppr.</button></div>
-          </article>`).join('')}</div>`
-          : `<div class="empty"><b>Aucun produit</b>Ajoutez vos réalisations : elles s'afficheront dans « Ce que nous imprimons » et pourront être commandées.</div>`}`;
-      document.querySelectorAll('.tab[data-f]').forEach(t => t.onclick = () => { state.prodFilter = t.dataset.f; renderProducts(); });
-      document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => productForm(state.products.find(p => p.id === b.dataset.edit)));
-      document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { const p = state.products.find(x => x.id === b.dataset.del); del('zy3d_products', p, p.name); });
+      const a2 = $('#addP2'); if (a2) a2.onclick = () => productForm();
+      document.querySelectorAll('.chip[data-f]').forEach(c => c.onclick = () => { S.pFilter = c.dataset.f; vProducts(); });
+      document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => productForm(S.products.find(p => p.id === b.dataset.edit)));
+      document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { const p = S.products.find(x => x.id === b.dataset.del); del('zy3d_products', p, p.name); });
+      document.querySelectorAll('[data-tog]').forEach(b => b.onclick = () => toggleActive('zy3d_products', S.products.find(x => x.id === b.dataset.tog)));
+      if (location.hash === '#produits/nouveau') productForm();
     }
 
-    /* ═══════════════════════════════════════════
+    /* ══════════════════════════════════════════════
        Collections
-    ═══════════════════════════════════════════ */
+    ══════════════════════════════════════════════ */
     function collectionForm(c = {}) {
       openForm({
-        title: c.id ? 'Modifier la collection' : 'Nouvelle collection',
-        folder: 'collections', values: c,
+        title: c.id ? 'Modifier la collection' : 'Nouvelle collection', folder: 'collections', values: c,
         fields: [
           { name: 'name', label: 'Nom', required: true, ph: 'Ex. : Déco & figurines' },
           { name: 'description', label: 'Description', type: 'textarea' },
           { name: 'position', label: 'Ordre d\'affichage', type: 'number', ph: '0' },
           { name: 'active', label: 'Visible sur le site', type: 'check' },
         ],
-        onSave: d => { d.position = d.position ?? 0; return save('zy3d_collections', c.id, d); },
+        onSave: d => save('zy3d_collections', c.id, d),
       });
     }
-    function renderCollections() {
-      $('#barActions').innerHTML = `<button class="btn orange" id="addC">+ Nouvelle collection</button>`;
+    function vCollections() {
+      setMain(page('Collections', 'Regroupez vos produits par univers (pièces techniques, déco…).', `<button class="btn btn-primary" id="addC">${ico('plus')}Nouvelle collection</button>`) + (S.collections.length ? `<div class="tiles">${S.collections.map(c => `
+        <article class="tile"><div class="img">${c.image_url ? `<img src="${esc(c.image_url)}" alt="" loading="lazy" />` : ico('layers')}</div>
+          <div class="b"><b>${esc(c.name)}</b><p>${S.products.filter(p => p.collection_id === c.id).length} produit(s)${c.active ? '' : ' · masquée'}</p></div>
+          <div class="f"><button class="btn btn-outline btn-sm" data-edit="${c.id}">Modifier</button><button class="btn btn-danger btn-sm" data-del="${c.id}">Supprimer</button></div></article>`).join('')}</div>`
+        : `<div class="empty"><b>Aucune collection</b><p>Créez une collection pour organiser le catalogue.</p></div>`));
       $('#addC').onclick = () => collectionForm();
-      $('#page').innerHTML = state.collections.length ? `<div class="list">${state.collections.map(c => `
-        <div class="li">
-          <div class="thumb">${c.image_url ? `<img src="${esc(c.image_url)}" alt="" />` : ''}</div>
-          <div><b>${esc(c.name)}</b> ${c.active ? '' : '<span class="pill st-annule">Masquée</span>'}<p>${state.products.filter(p => p.collection_id === c.id).length} produit(s)${c.description ? ' · ' + esc(c.description) : ''}</p></div>
-          <div class="acts"><button class="btn line sm" data-edit="${c.id}">Modifier</button><button class="btn danger sm" data-del="${c.id}">Suppr.</button></div>
-        </div>`).join('')}</div>` : `<div class="empty"><b>Aucune collection</b>Les collections regroupent vos produits (ex. : pièces techniques, déco…).</div>`;
-      document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => collectionForm(state.collections.find(c => c.id === b.dataset.edit)));
-      document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { const c = state.collections.find(x => x.id === b.dataset.del); del('zy3d_collections', c, c.name + ' (les produits seront conservés sans collection)'); });
+      document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => collectionForm(S.collections.find(c => c.id === b.dataset.edit)));
+      document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { const c = S.collections.find(x => x.id === b.dataset.del); del('zy3d_collections', c, c.name + ' (ses produits sont conservés)'); });
     }
 
-    /* ═══════════════════════════════════════════
+    /* ══════════════════════════════════════════════
        Services
-    ═══════════════════════════════════════════ */
+    ══════════════════════════════════════════════ */
     function serviceForm(s = {}) {
       openForm({
-        title: s.id ? 'Modifier le service' : 'Nouveau service',
-        folder: 'services', values: s,
+        title: s.id ? 'Modifier le service' : 'Nouveau service', folder: 'services', values: s,
         fields: [
           { name: 'name', label: 'Nom', required: true, ph: 'Ex. : Impression FDM' },
           { name: 'description', label: 'Description', type: 'textarea' },
@@ -773,67 +989,89 @@
           { name: 'position', label: 'Ordre d\'affichage', type: 'number', ph: '0' },
           { name: 'active', label: 'Proposé aux clients (site + formulaire)', type: 'check' },
         ],
-        onSave: d => { d.position = d.position ?? 0; return save('zy3d_services', s.id, d); },
+        onSave: d => save('zy3d_services', s.id, d),
       });
     }
-    function renderServices() {
-      $('#barActions').innerHTML = `<button class="btn orange" id="addS">+ Nouveau service</button>`;
+    function vServices() {
+      setMain(page('Services', 'Affichés dans la section « Services » et proposés dans le formulaire de demande.', `<button class="btn btn-primary" id="addS">${ico('plus')}Nouveau service</button>`) + `
+        <p class="note">L'image d'un service remplace l'animation de l'imprimante 3D quand le visiteur le sélectionne sur le site.</p>
+        ${S.services.length ? `<section class="card"><div class="tbl-wrap"><table class="tbl"><thead><tr><th></th><th>Service</th><th>Étiquettes</th><th>Visible</th><th></th></tr></thead><tbody>
+          ${S.services.map(s => `<tr><td style="width:72px"><div class="thumb">${s.image_url ? `<img src="${esc(s.image_url)}" alt="" />` : ''}</div></td>
+            <td><span class="strong">${esc(s.name)}</span><div class="sub" style="max-width:420px">${esc(s.description || '')}</div></td>
+            <td class="sub">${esc((s.tags || []).join(' · ')) || '—'}</td>
+            <td><button class="switch ${s.active ? 'on' : ''}" data-tog="${s.id}" aria-label="Visible"></button></td>
+            <td style="text-align:right;white-space:nowrap"><button class="btn btn-outline btn-sm" data-edit="${s.id}">Modifier</button> <button class="btn btn-danger btn-sm" data-del="${s.id}">Supprimer</button></td></tr>`).join('')}
+        </tbody></table></div></section>` : `<div class="empty"><b>Aucun service</b><p>Ajoutez au moins un service pour que les clients puissent envoyer une demande.</p></div>`}`);
       $('#addS').onclick = () => serviceForm();
-      $('#page').innerHTML = `
-        <p class="note">Ces services s'affichent dans la section « Services » du site et dans la liste du formulaire de demande. L'image d'un service remplace l'animation de l'imprimante quand le visiteur le sélectionne.</p>
-        ${state.services.length ? `<div class="list">${state.services.map(s => `
-        <div class="li">
-          <div class="thumb">${s.image_url ? `<img src="${esc(s.image_url)}" alt="" />` : ''}</div>
-          <div><b>${esc(s.name)}</b> ${s.active ? '' : '<span class="pill st-annule">Masqué</span>'}<p>${esc((s.tags || []).join(' · ')) || '—'}</p></div>
-          <div class="acts"><button class="btn line sm" data-edit="${s.id}">Modifier</button><button class="btn danger sm" data-del="${s.id}">Suppr.</button></div>
-        </div>`).join('')}</div>` : `<div class="empty"><b>Aucun service</b>Ajoutez au moins un service pour que les clients puissent envoyer une demande.</div>`}`;
-      document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => serviceForm(state.services.find(s => s.id === b.dataset.edit)));
-      document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { const s = state.services.find(x => x.id === b.dataset.del); del('zy3d_services', s, s.name); });
+      document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => serviceForm(S.services.find(s => s.id === b.dataset.edit)));
+      document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { const s = S.services.find(x => x.id === b.dataset.del); del('zy3d_services', s, s.name); });
+      document.querySelectorAll('[data-tog]').forEach(b => b.onclick = () => toggleActive('zy3d_services', S.services.find(x => x.id === b.dataset.tog)));
     }
 
-    /* ═══════════════════════════════════════════
-       Media (images du site)
-    ═══════════════════════════════════════════ */
-    function renderMedia() {
-      $('#page').innerHTML = `
-        <p class="note">Remplacez les visuels du site. Sans image, le site garde son visuel d'origine (animation, sphère de couleur…). Les images des services se gèrent dans l'onglet « Services ».</p>
-        <div class="slots">${MEDIA_SLOTS.map(s => {
-          const url = state.media[s.key];
-          return `<div class="slot">
-            <div class="ph">${url ? `<img src="${esc(url)}" alt="" loading="lazy" />` : '<span>VISUEL PAR DÉFAUT</span>'}</div>
-            <div class="body"><b>${s.label}</b><p>${s.hint || '&nbsp;'}</p></div>
-            <div class="foot">
-              <label class="btn line sm">${url ? 'Remplacer' : 'Ajouter'}<input type="file" accept="image/*" hidden data-up="${s.key}" /></label>
-              ${url ? `<button class="btn danger sm" data-reset="${s.key}">Par défaut</button>` : ''}
-            </div>
-          </div>`;
-        }).join('')}</div>`;
+    /* ══════════════════════════════════════════════
+       Images du site
+    ══════════════════════════════════════════════ */
+    function vImages() {
+      setMain(page('Images du site', 'Remplacez les visuels de la page d\'accueil. Sans image, le visuel d\'origine est conservé.') + `<div class="tiles">${MEDIA_SLOTS.map(s => {
+        const url = S.media[s.key];
+        return `<article class="tile"><div class="img contain">${url ? `<img src="${esc(url)}" alt="" loading="lazy" />` : 'Visuel par défaut'}</div>
+          <div class="b"><b style="font-size:16px">${s.label}</b><p>${s.hint || '&nbsp;'}</p></div>
+          <div class="f"><label class="btn btn-outline btn-sm" style="cursor:pointer">${url ? 'Remplacer' : 'Ajouter une image'}<input type="file" accept="image/*" hidden data-up="${s.key}" /></label>${url ? `<button class="btn btn-danger btn-sm" data-reset="${s.key}">Par défaut</button>` : ''}</div></article>`;
+      }).join('')}</div>`);
       document.querySelectorAll('[data-up]').forEach(inp => inp.onchange = async () => {
         const file = inp.files[0]; if (!file) return;
         const key = inp.dataset.up;
-        inp.closest('.slot').querySelector('.ph').innerHTML = '<span>ENVOI…</span>';
+        inp.closest('.tile').querySelector('.img').innerHTML = 'Envoi…';
         try {
-          const url = await uploadImage(file, 'site');
-          const old = state.media[key];
+          const url = await uploadImage(file, 'site'), old = S.media[key];
           const { error } = await sb.from('zy3d_media').upsert({ key, url, updated_at: new Date().toISOString() });
           if (error) throw error;
-          state.media[key] = url;
-          removeImage(old).catch(() => { });
-          toast('Image mise à jour');
-        } catch (e) { toast(e.message || 'Échec de l\'envoi', true); }
-        renderMedia();
+          S.media[key] = url; removeImage(old).catch(() => { }); toast('Image mise à jour');
+        } catch (e) { toast(esc(e.message || 'Échec de l\'envoi'), 'bad'); }
+        vImages();
       });
       document.querySelectorAll('[data-reset]').forEach(b => b.onclick = async () => {
-        const key = b.dataset.reset;
         if (!confirm('Revenir au visuel par défaut ?')) return;
+        const key = b.dataset.reset;
         const { error } = await sb.from('zy3d_media').delete().eq('key', key);
-        if (error) return toast(error.message, true);
-        removeImage(state.media[key]).catch(() => { });
-        delete state.media[key];
-        renderMedia(); toast('Visuel par défaut rétabli');
+        if (error) return toast(esc(error.message), 'bad');
+        removeImage(S.media[key]).catch(() => { }); delete S.media[key]; vImages(); toast('Visuel par défaut rétabli');
       });
     }
 
+    /* ══════════════════════════════════════════════
+       Clients (regroupés par numéro de téléphone)
+    ══════════════════════════════════════════════ */
+    function vClients() {
+      const map = new Map();
+      for (const o of [...S.orders].reverse()) {
+        const k = o.phone.replace(/\D/g, '');
+        const c = map.get(k) || { name: o.name, phone: o.phone, email: null, n: 0, spent: 0, last: o.created_at };
+        c.name = o.name; c.email = o.email || c.email; c.n++; c.last = o.created_at;
+        if (o.price != null && o.status !== 'annule') c.spent += Number(o.price);
+        map.set(k, c);
+      }
+      const list = [...map.values()].sort((a, b) => new Date(b.last) - new Date(a.last));
+      setMain(page('Clients', `${list.length} client(s) ayant envoyé au moins une demande.`) + (list.length ? `<section class="card"><div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>Client</th><th>Contact</th><th>Demandes</th><th>Montant total</th><th>Dernière demande</th></tr></thead><tbody>
+        ${list.map(c => `<tr class="click" data-q="${esc(c.phone)}"><td class="strong">${esc(c.name)}</td><td><span class="num">${esc(c.phone)}</span><div class="sub">${esc(c.email || '')}</div></td><td class="num">${c.n}</td><td class="num">${c.spent ? money(c.spent) : '—'}</td><td class="sub">${timeAgo(c.last)}</td></tr>`).join('')}
+      </tbody></table></div></section>` : `<div class="empty"><b>Aucun client pour le moment</b><p>Chaque personne qui envoie une demande apparaît ici.</p></div>`));
+      document.querySelectorAll('[data-q]').forEach(r => r.onclick = () => { S.oQuery = r.dataset.q; S.oFilter = 'all'; go('commandes'); });
+    }
+
+    /* ══════════════════════════════════════════════
+       Notifications
+    ══════════════════════════════════════════════ */
+    function vNotifications() {
+      const u = unread().length;
+      setMain(page('Notifications', 'Chaque nouvelle demande crée une notification, avec un son et une alerte du navigateur.', u ? '<button class="btn btn-outline" id="readAll">Tout marquer comme lu</button>' : '') + `
+        ${'Notification' in window && Notification.permission !== 'granted' ? `<p class="note">${Notification.permission === 'denied' ? 'Les alertes du navigateur sont bloquées pour ce site : autorisez-les dans les réglages du navigateur.' : '<button class="link" id="permBtn" style="font-size:13px">Activer les alertes du navigateur</button> pour être prévenu(e) même si l\'onglet est en arrière-plan.'}</p>` : ''}
+        ${S.orders.length ? `<section class="card"><ul class="mini" style="padding:0 20px">${S.orders.slice(0, 100).map(o => `<li><a href="#commande/${o.id}"><span style="display:flex;gap:12px;align-items:flex-start">${o.seen_at ? '<span style="width:8px"></span>' : '<span class="unread-dot" style="margin-top:7px"></span>'}<span><b style="font-weight:${o.seen_at ? 400 : 600}">Nouvelle demande ${no(o)}</b> — ${esc(o.name)}<br /><small class="muted">${esc(o.item_label)} · ${fmtDate(o.created_at, true)}</small></span></span>${statusBadge(o.status)}</a></li>`).join('')}</ul></section>`
+          : `<div class="empty"><b>Aucune notification</b><p>Vous serez prévenu(e) ici dès qu'une demande arrive.</p></div>`}`);
+      const r = $('#readAll'); if (r) r.onclick = markAllRead;
+      const p = $('#permBtn'); if (p) p.onclick = async () => { await Notification.requestPermission(); vNotifications(); };
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { $('#layer').innerHTML = ''; $('#bellPanel').hidden = true; closeMenu(); } });
     boot();
   </script>
 </body>
