@@ -27,7 +27,7 @@ Les données sont dans Supabase (tables `zy3d_*`, voir `supabase/README.md`).
 
 ## Personnalisation
 Tout se règle en haut du `<script>` de `index.html` :
-- `CONFIG` : e-mail et téléphone / WhatsApp affichés sur le site
+- `CONFIG` : e-mail, numéro WhatsApp, message WhatsApp pré-rempli et lien Instagram (vide = masqué)
 
 
 ## Lancer en local
