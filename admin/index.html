@@ -1180,7 +1180,7 @@
           { name: 'name', label: 'Nom', required: true, ph: 'Ex. : Lampe lithophane' },
           { name: 'collection_id', label: 'Collection', type: 'select', options: [{ value: '', label: '— Sans collection —' }, ...S.collections.map(c => ({ value: c.id, label: c.name }))] },
           { name: 'description', label: 'Description', type: 'textarea', ph: 'Dimensions, usage, couleurs disponibles…' },
-          { name: 'material', label: 'Matériau', ph: 'PLA, Résine…', half: true },
+          { name: 'material', label: 'Matériau', ph: 'PLA, PETG, ABS…', half: true },
           { name: 'price', label: 'Prix à partir de (DH)', type: 'number', ph: 'Vide = sur devis', half: true },
           { name: 'position', label: 'Ordre d\'affichage', type: 'number', ph: '0' },
           { name: 'active', label: 'Visible sur le site', type: 'check' },

@@ -174,7 +174,6 @@ create policy zy3d_storage_admin_delete on storage.objects for delete to authent
 insert into public.zy3d_services (name, description, tags, position)
 select * from (values
   ('Impression FDM', 'Robuste et économique, idéale pour les pièces fonctionnelles, supports, boîtiers et grandes pièces. Large choix de couleurs et de matériaux techniques.', array['PLA · PETG · ABS · TPU','Jusqu''à 30 cm','Couche 0,1 – 0,3 mm'], 1),
-  ('Impression résine', 'Détails ultra-fins et surfaces lisses : figurines, bijoux, maquettes, dentaire et pièces de précision. Post-traitement UV inclus.', array['Précision 0,05 mm','Résine standard & tough','Finition lisse'], 2),
   ('Modélisation 3D', 'À partir d''un croquis, d''une photo ou d''une pièce cassée, nous créons un modèle 3D prêt à imprimer. Optimisation et réparation de fichiers existants.', array['Croquis → 3D','Rétro-conception','Réparation STL'], 3),
   ('Prototypage & petites séries', 'Testez vos concepts rapidement puis produisez de 1 à plusieurs centaines d''unités, sans moule ni minimum de commande.', array['Itérations rapides','Sans moule','Tarif dégressif'], 4),
   ('Finition & peinture', 'Ponçage, apprêt, peinture et vernis pour un rendu professionnel : vos pièces sont prêtes à être exposées, offertes ou vendues.', array['Ponçage','Peinture','Vernis'], 5)
