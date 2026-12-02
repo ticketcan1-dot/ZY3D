@@ -557,8 +557,9 @@
     .prod:hover { border-color: rgba(255, 106, 0, .55); transform: translateY(-4px); }
     .prod-img { aspect-ratio: 1; background: #e9e6df; overflow: hidden; position: relative; }
     .prod-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+    .prod-img .ph small { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: rgba(10, 27, 77, .45); }
     .prod:hover .prod-img img { transform: scale(1.05); }
-    .prod-img .ph { position: absolute; inset: 0; display: grid; place-items: center; color: rgba(10, 27, 77, .35); font-family: var(--font-head); font-weight: 800; font-size: 54px; letter-spacing: -0.04em;
+    .prod-img .ph { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 10px; align-items: center; justify-content: center; color: rgba(232, 78, 10, .55);
       background: repeating-linear-gradient(0deg, #f1eee7 0 5px, #e8e4db 5px 6px); }
     .prod-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
     .prod-ref { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--orange-2); }
@@ -1683,7 +1684,7 @@
       const colName = id => (cat.collections.find(c => c.id === id) || {}).name;
       $('catGrid').innerHTML = list.slice(0, cat.shown).map((p, i) => `
         <article class="prod" style="animation-delay:${(i % CAT_PAGE) * 60}ms">
-          <div class="prod-img">${p.image_url ? `<img src="${escHtml(p.image_url)}" alt="${escHtml(p.name)}" loading="lazy" />` : `<div class="ph">${escHtml(p.name.slice(0, 2).toUpperCase())}</div>`}</div>
+          <div class="prod-img">${p.image_url ? `<img src="${escHtml(p.image_url)}" alt="${escHtml(p.name)}" loading="lazy" />` : `<div class="ph"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg><small>Photo à venir</small></div>`}</div>
           <div class="prod-body">
             <span class="prod-ref">${escHtml([colName(p.collection_id), p.material].filter(Boolean).join(' · ') || 'Pièce ZY3D')}</span>
             <h3>${escHtml(p.name)}</h3>
