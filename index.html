@@ -747,7 +747,10 @@
     /* Accessibilité — mouvement réduit */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
-      .marquee-track { animation: none; }
+      /* Les bandeaux défilent quand même (lentement) : c'est un mouvement doux et continu */
+      .marquee-track { animation: marquee 70s linear infinite !important; animation-iteration-count: infinite !important; }
+      .marquee-wrap.alt .marquee-track { animation-duration: 84s !important; animation-direction: reverse !important; }
+      .proc-dot { transition-duration: .4s !important; }
     }
     :focus-visible { outline: 2.5px solid var(--orange); outline-offset: 3px; border-radius: 8px; }
   </style>
@@ -1448,6 +1451,16 @@
     }
     window.addEventListener('scroll', onScroll, { passive: true });
 
+    /* Étapes du processus : le numéro s'allume quand l'étape arrive dans l'écran.
+       Indépendant de GSAP, donc identique sur iPhone, Android et ordinateur. */
+    if ('IntersectionObserver' in window) {
+      const stepObs = new IntersectionObserver(entries => entries.forEach(en => {
+        if (en.isIntersecting) en.target.classList.add('on');
+        else if (en.boundingClientRect.top > (en.rootBounds ? en.rootBounds.bottom : innerHeight)) en.target.classList.remove('on');
+      }), { rootMargin: '0px 0px -30% 0px', threshold: 0 });
+      document.querySelectorAll('.proc-item').forEach(el => stepObs.observe(el));
+    } else document.querySelectorAll('.proc-item').forEach(el => el.classList.add('on'));
+
     const navLinks = [...document.querySelectorAll('.nav-center a')];
     const spy = new IntersectionObserver(entries => {
       entries.forEach(en => {
@@ -1894,7 +1907,6 @@
       gsap.from('.real-head .bar', { scrollTrigger: { trigger: '.real-head', start: 'top 85%' }, scaleX: 0, duration: 1, delay: .4, ease: 'power3.out' });
       procItems.forEach((item, i) => {
         gsap.from(item, { scrollTrigger: { trigger: item, start: 'top 88%' }, opacity: 0, y: 50, duration: .9, delay: (i % 4) * .08, ease: 'power3.out' });
-        ScrollTrigger.create({ trigger: item, start: 'top 70%', onEnter: () => item.classList.add('on'), onLeaveBack: () => item.classList.remove('on') });
       });
 
       // FAQ & contact
